@@ -74,4 +74,16 @@ reports/                       results and university submission material
 
 ## Interpretation boundary
 
+### Phase B research baseline
+
+Run `python -m experiments.run_var_foundation` to fit an unweighted multivariate
+OLS VAR(2) on 2,000 seeded synthetic observations. Company 0 affects company 1
+after two steps with coefficient −0.7. Both companies receive independent
+Gaussian innovations and the reverse effect is zero. The JSON output reports
+signed coefficients in both directions and the estimated forward delay. This
+single example checks lag alignment and orientation before sparse estimation
+and event weighting. The Phase A prototype is available at Git tag `phase-a`.
+
+### Prototype results
+
 The prototype establishes whether the method recovers edges in a controlled synthetic setting. The real-data phase provides ranked candidates and event-level traces for inspection. Common news, sector exposure, nonsynchronous trading, volatility clustering, model misspecification and multiple testing can all produce high scores. Independent economic evidence is required before describing any candidate as a real business connection.
