@@ -10,7 +10,7 @@ from src.link_screen import profiles
 from experiments.large_network import DATA, OUT, SECTOR
 
 
-def chart_panel():
+def chart_panel(sector_adjust=False):
     records = []
     for path in sorted((DATA/"supplier_charts").glob("*.json")):
         item = json.loads(path.read_text())
@@ -35,9 +35,11 @@ def chart_panel():
     cal = r.loc["2024"]
     eligible = sorted(set(cal.columns[cal.count()>=230])-set([*SECTOR,"SPY"]))
     corr = cal[eligible].apply(lambda x: cal[SECTOR].corrwith(x))
-    x = np.column_stack([np.ones(len(r)),r.SPY])
+    market_design = np.column_stack([np.ones(len(r)),r.SPY])
     residuals = {}
     for name in eligible:
+        x = (np.column_stack([market_design,r[corr[name].idxmax()]]) if sector_adjust
+             else market_design)
         y = r[name].to_numpy()
         use = (r.index.year==2024) & np.isfinite(x).all(axis=1) & np.isfinite(y)
         residual = y - x @ np.linalg.lstsq(x[use],y[use],rcond=None)[0]

@@ -89,3 +89,20 @@ This exploratory analysis uses the existing locked predictions for 131 held-out 
 Within each supplier with multiple labeled customers, we compared the matched-control win fractions for customers with unequal revenue shares. A tie earns half credit, and each supplier has equal weight across its eligible comparisons. In the largest cohort, the customer with the greater revenue share had the better result 50.3% of the time (40 comparisons across 25 suppliers; 95% supplier-bootstrap interval 34.7–65.7%). The event component alone gave 52.7%. The other cohorts yielded only three and six comparable suppliers. Each customer's comparison set can differ, and reported revenue shares are annual aggregates.
 
 The apparent exposure gradient in the 2026 blend has little support across cohorts. It provides no validated revenue threshold for deploying the screen. High scores can generate leads for verification; score differences have not been shown to measure dependence in dollars or percentage of revenue. Run `python -m experiments.customer_exposure` for the per-link and within-supplier results.
+
+## Sector-adjusted shocks on previously excluded fiscal-year links
+
+We evaluated FY2025 labels with a dated fiscal end other than December 31 and at least 60 available trading sessions in 2025 by fiscal end. The earlier calendar-year validation excluded these edges. The follow-up shares the underlying market period and may reuse firms. Each stock's 2024 returns selected the most correlated of 11 sector ETFs. Regression on that ETF and SPY, plus pre-period residual scaling, defined each firm's abnormal return. The original market-only calculation served as a paired control. Across 47 evaluable links from 24 customers, each search ranked 679–680 candidates. The median link had 17 qualifying origin shocks.
+
+The standalone event score equally weights the within-origin percentile ranks of signed same-session and next-session responses to absolute two-standard-deviation origin shocks. The peer comparisons use up to ten unlabeled candidates matched on sector proxy, pre-period volatility and dollar turnover.
+
+| Adjustment | Event-only matched win | Correlation | 90% correlation + 10% response |
+|---|---:|---:|---:|
+| Broad market | 57.9% | 71.4% | 69.8% |
+| Broad market and sector ETF | 63.3% | 72.9% | 72.3% |
+
+For Lam Research, the sector-adjusted event score ranked Ichor Holdings first out of 679 candidates; for Applied Materials it ranked Ichor sixth. Ichor's annual filing names both companies among its three largest customers by 2025 sales. [Ichor annual filing](https://www.sec.gov/Archives/edgar/data/1652535/000165253526000012/ichr-20251226.htm)
+
+The sector-adjusted event-only win rate had a 95% customer-bootstrap interval of 50.4–75.4%. The paired increase from sector adjustment was 5.4 percentage points, interval −4.2 to +14.6. The adjusted blend trailed adjusted correlation by 0.6 points, interval −2.0 to +0.5. Seven of 99 rotated calendars matched or exceeded the actual event-only result. The rotations use common fractional shifts across windows and are dependent; this follow-up is a timing sensitivity check. The two-session score includes contemporaneous co-movement. It cannot establish causal ordering.
+
+Run `python -m experiments.sector_shock_holdout`. The output files retain peer tickers, each method's full-universe rank, dated filing URL, shock counts and calendar checks. The endpoint and sector-proxy selections introduce assumptions; this is evidence that the event-only screen can prioritize real links in one cohort, with substantial uncertainty about improvement over simpler alternatives.
