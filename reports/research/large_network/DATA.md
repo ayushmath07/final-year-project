@@ -18,6 +18,14 @@ All relationship scores are retrospective. An edge links two ticker labels. Mult
 
 ## Screen a company using a new price panel
 
+The local `data/real/counterparty_test_prices.csv` contains the assembled adjusted-close panel for the sector-adjusted experiment. To rebuild it from the cached inputs with the research dependencies installed, run `python -c "from experiments.supplier_replication import chart_prices, DATA; chart_prices()[0].to_csv(DATA/'counterparty_test_prices.csv',index_label='Date')"`. The inference command reads only prices. Filing URLs and test labels remain in `sector_shock_holdout.csv` for subsequent scoring.
+
+```powershell
+python -m experiments.screen_company data/real/counterparty_test_prices.csv LRCX --market SPY --sector-etfs XLB XLC XLE XLF XLI XLK XLP XLRE XLU XLV XLY --method event --start 2025-01-01 --end 2025-12-26
+```
+
+This reproduces the Lam Research ranking. The sector-adjusted event model was checked against all 47 archived filing-pair ranks, candidate counts and shock counts. Sector selection and scaling use only calibration returns.
+
 From the repository root, run the command below with a trading-session CSV containing a Date column, the market benchmark and one adjusted-close column per company. Select the origin and candidates before inspecting scores. Supply the whole preceding calendar year for calibration. The tool requires 230 paired calibration returns and 90% individual evaluation-period coverage. Use a consistent trading calendar across firms.
 
 ```powershell

@@ -18,7 +18,7 @@ def profiles(sample, origin, take=None):
                          "lag":response(shock,1),"placebo":response(shifted,0)})
 
 
-def rank_candidates(sample, origin):
+def rank_candidates(sample, origin, method="blend"):
     """Rank a user-supplied universe of standardized market residuals."""
     sample = sample.loc[:, sample.count() >= .90 * len(sample)]
     if origin not in sample or sample[origin].nunique() < 2:
@@ -27,13 +27,19 @@ def rank_candidates(sample, origin):
     if result.empty:
         raise ValueError("no eligible candidates")
     pct = result.rank(pct=True)
-    result["score"] = .90 * pct["corr"] + .10 * (pct.instant + pct.lag) / 2
+    event = (pct.instant + pct.lag) / 2
+    if method == "event":
+        result["score"] = event
+    elif method == "blend":
+        result["score"] = .90 * pct["corr"] + .10 * event
+    else:
+        raise ValueError("method must be 'event' or 'blend'")
     result["rank"] = result.score.rank(ascending=False)
     result["origin_shocks"] = int((sample[origin].abs() >= 2).sum())
     return result.sort_values("rank",kind="stable").rename_axis("candidate")
 
 
-def price_residuals(prices, benchmark, start, end):
+def price_residuals(prices, benchmark, start, end, sector_etfs=()):
     """Fit the market model on the calendar year preceding the evaluation year."""
     start, end = pd.Timestamp(start), pd.Timestamp(end)
     if end < start or prices.index.has_duplicates or not prices.index.is_monotonic_increasing:
@@ -48,12 +54,22 @@ def price_residuals(prices, benchmark, start, end):
     market = returns[benchmark]
     x = np.column_stack([np.ones(len(market)),market])
     result = {}
-    for ticker in returns.columns.drop(benchmark):
+    sector_etfs = list(sector_etfs)
+    if not set(sector_etfs) <= set(prices.columns) or benchmark in sector_etfs:
+        raise ValueError("sector ETF columns must exist and differ from the market benchmark")
+    calibration = returns.loc[history]
+    for ticker in returns.columns.drop([benchmark,*sector_etfs]):
         y = returns[ticker].to_numpy()
-        use = history & np.isfinite(y) & np.isfinite(market)
+        design = x
+        if sector_etfs:
+            correlations = calibration[sector_etfs].corrwith(calibration[ticker]).dropna()
+            if correlations.empty:
+                continue
+            design = np.column_stack([x,returns[correlations.idxmax()]])
+        use = history & np.isfinite(y) & np.isfinite(design).all(axis=1)
         if use.sum() < 230 or market[use].nunique() < 2:
             continue
-        residual = y - x @ np.linalg.lstsq(x[use], y[use], rcond=None)[0]
+        residual = y - design @ np.linalg.lstsq(design[use], y[use], rcond=None)[0]
         scale = residual[use].std()
         if scale > 0:
             result[ticker] = residual / scale

@@ -19,6 +19,8 @@ The first test scored 242,556 ordered pairs among 493 covered securities. The se
 
 ## Six hypotheses
 
+**Identifiability limit.** Consider two possible markets. In the first, a customer shock determines its observed return (X_t=Z_t), and a commercial link transmits that shock to the supplier with (Y_{t+1}=bX_t+e_{t+1}). In the second, there is no link: external news (Z_t) moves the first firm immediately and the second one session later, with (Y_{t+1}=bZ_t+e_{t+1}). Give the innovations the same joint law in both markets. Every observed pair of return paths then has the same distribution, even with a nonzero lagged response and unlimited observations. Any rule using only these returns therefore makes the same decision in distribution in both worlds. With equal prior probabilities its average accuracy for distinguishing these two worlds is exactly one half. Observing a valid firm-specific intervention or checking external commercial records can supply information missing from prices. This explains why a perfect return-only detector is mathematically unavailable and why success here is measured through independently corroborated rankings.
+
 | Hypothesis | Answer from these experiments |
 |---|---|
 | H1. Recover planted connections better than correlation | Supported in the source-triggered simulator. Across 20 base networks, source-aware average precision was 1.000 versus 0.138 for correlation. The real-data comparison above shows the advantage does not transfer directly. |

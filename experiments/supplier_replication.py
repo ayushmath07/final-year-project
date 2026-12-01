@@ -10,7 +10,7 @@ from src.link_screen import profiles
 from experiments.large_network import DATA, OUT, SECTOR
 
 
-def chart_panel(sector_adjust=False):
+def chart_prices():
     records = []
     for path in sorted((DATA/"supplier_charts").glob("*.json")):
         item = json.loads(path.read_text())
@@ -31,6 +31,12 @@ def chart_panel(sector_adjust=False):
     raw = pd.concat([base[base.ticker.isin([*index,"SPY",*SECTOR])],*records],ignore_index=True)
     p = raw.pivot(index="date",columns="ticker",values="adj_close")
     p = p.loc[p.SPY.notna()].loc[:"2025"]
+    turnover = raw.loc[raw.date.dt.year==2024].groupby("ticker").turnover.median()
+    return p,turnover,set(index)
+
+
+def chart_panel(sector_adjust=False):
+    p,turnover,index = chart_prices()
     r = np.log(p.where(p>0)).diff()
     cal = r.loc["2024"]
     eligible = sorted(set(cal.columns[cal.count()>=230])-set([*SECTOR,"SPY"]))
@@ -44,7 +50,6 @@ def chart_panel(sector_adjust=False):
         use = (r.index.year==2024) & np.isfinite(x).all(axis=1) & np.isfinite(y)
         residual = y - x @ np.linalg.lstsq(x[use],y[use],rcond=None)[0]
         residuals[name] = residual / residual[use].std()
-    turnover = raw.loc[raw.date.dt.year==2024].groupby("ticker").turnover.median()
     features = pd.DataFrame({"sector":corr.idxmax(),"vol":cal[eligible].std(),"turnover":turnover.reindex(eligible)})
     return pd.DataFrame(residuals,index=r.index).loc["2025"],features,set(index)
 
