@@ -1,0 +1,16 @@
+{
+  "experiment_id": "source_shock_recovery_v1",
+  "development_seeds": [100, 108],
+  "evaluation_seeds": [1000, 1030],
+  "companies": 8,
+  "edges": 8,
+  "lags": 2,
+  "steps": 600,
+  "calibration_steps": 200,
+  "event_probability": 0.12,
+  "strengths": [0.25, 0.45],
+  "penalties": [0.02, 0.06],
+  "windows": [1, 2, 3],
+  "event_bonus": 5,
+  "missing_probability": 0.30
+}
