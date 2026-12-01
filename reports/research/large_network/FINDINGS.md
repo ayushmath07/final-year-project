@@ -75,3 +75,17 @@ We applied the frozen 90/5/5 model to 502 candidates on January–September 2023
 This single-customer network provides a counterexample to broad claims of reliable supplier recovery. It also illustrates why matched enrichment in the earlier filing cohorts cannot be extrapolated to every origin or supplier list. Same-sector comparisons here do not additionally match volatility and turnover, so differences between cohorts cannot be attributed to disclosure type alone.
 
 Run `python -m experiments.apple_supplier_recovery` to regenerate `apple_fy2023_rankings.csv` and `apple_fy2023_calendar.csv`.
+
+## Does stronger revenue dependence make a link easier to detect?
+
+This exploratory analysis uses the existing locked predictions for 131 held-out links and the supplier-reported revenue or sales share in the filing-derived dataset. Purchases and customer-reported shares are ineligible. The 25% threshold was chosen for this diagnostic after the original studies. Each entry below averages the links' matched-control win fractions equally. Earlier headline results instead give customers equal weight.
+
+| Cohort | Below 25% of supplier revenue | At least 25% of supplier revenue |
+|---|---:|---:|
+| 2025 index, delayed-shock screen | 45.7% (14 links) | 48.0% (5 links) |
+| 2025 non-index suppliers, blended screen | 58.6% (57 links) | 58.6% (22 links) |
+| 2026 overnight study, blended screen | 68.5% (26 links) | 82.9% (7 links) |
+
+Within each supplier with multiple labeled customers, we compared the matched-control win fractions for customers with unequal revenue shares. A tie earns half credit, and each supplier has equal weight across its eligible comparisons. In the largest cohort, the customer with the greater revenue share had the better result 50.3% of the time (40 comparisons across 25 suppliers; 95% supplier-bootstrap interval 34.7–65.7%). The event component alone gave 52.7%. The other cohorts yielded only three and six comparable suppliers. Each customer's comparison set can differ, and reported revenue shares are annual aggregates.
+
+The apparent exposure gradient in the 2026 blend has little support across cohorts. It provides no validated revenue threshold for deploying the screen. High scores can generate leads for verification; score differences have not been shown to measure dependence in dollars or percentage of revenue. Run `python -m experiments.customer_exposure` for the per-link and within-supplier results.
