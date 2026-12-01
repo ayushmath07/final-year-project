@@ -15,3 +15,13 @@ Install the packages in `requirements-research.txt`. Place the bulk file at `dat
 3. `python -m experiments.download_supplier_prices` caches daily adjusted-close records for filing-network endpoints outside the index sample. `python -m experiments.supplier_replication` evaluates a second family of scores among non-index suppliers. It tunes only the share (10%, 25% or 50%) of a blend contributed by immediate and next-day event responses. The remaining weight comes from ordinary correlation. The second-half test has disjoint supplier labels from development and from the index-supplier experiment. Customers can recur. The candidate universe is conditioned on appearance somewhere in the filing dataset. That study evaluates reranking within a screened universe.
 
 All relationship scores are retrospective. An edge links two ticker labels. Multiple share classes, renamed companies, stale symbols, missing prices or misextracted disclosures can affect results. No missing price is forward-filled. A confirmed business relationship is independent evidence for the label. Causal transmission requires additional identification.
+
+## Screen a company using a new price panel
+
+From the repository root, run the command below with a trading-session CSV containing a Date column, the market benchmark and one adjusted-close column per company. Select the origin and candidates before inspecting scores. Supply the whole preceding calendar year for calibration. The tool requires 230 paired calibration returns and 90% individual evaluation-period coverage. Use a consistent trading calendar across firms.
+
+```powershell
+python -m experiments.screen_company data/real/us_large_caps_2022_2025.csv NVDA --market SPY --start 2025-07-01 --end 2025-12-31
+```
+
+Add `--output ranks.csv` to save the full table. The console displays up to ten rows. The score combines within-universe percentile ranks of absolute market-adjusted correlation (90%), same-session event response (5%) and next-session event response (5%). Changing the candidate universe can change the ranks. The event count is shared across candidates for one origin; missing candidate observations may reduce the usable pairwise count. A small event count weakens interpretation of either response component. The score estimates relative priority for investigation rather than a probability of a supply agreement. On the archived evaluation residuals and identical candidate rosters, the screening function reproduced all 7,882 ranks across 54 origins.

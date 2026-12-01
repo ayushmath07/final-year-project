@@ -6,6 +6,7 @@ import duckdb
 import numpy as np
 import pandas as pd
 
+from src.link_screen import profiles
 from experiments.large_network import DATA, OUT, SECTOR
 
 
@@ -44,21 +45,6 @@ def chart_panel():
     turnover = raw.loc[raw.date.dt.year==2024].groupby("ticker").turnover.median()
     features = pd.DataFrame({"sector":corr.idxmax(),"vol":cal[eligible].std(),"turnover":turnover.reindex(eligible)})
     return pd.DataFrame(residuals,index=r.index).loc["2025"],features,set(index)
-
-
-def profiles(sample, origin, take=None):
-    z = sample.clip(-8,8)
-    x = z[origin]
-    shock = x.where(x.abs()>=2).apply(np.sign)
-    take = np.arange(len(z)) if take is None else take
-    sampled = z.iloc[take]
-    contemporaneous = sampled.corrwith(x.iloc[take]).abs()
-    def response(tag, delay):
-        product = sampled.mul(tag.shift(delay).iloc[take],axis=0)
-        return product.sum().abs() / (5 + product.count())
-    shifted = pd.Series(np.roll(shock.to_numpy(),len(z)//2),index=z.index)
-    return pd.DataFrame({"corr":contemporaneous,"instant":response(shock,0),
-                         "lag":response(shock,1),"placebo":response(shifted,0)})
 
 
 def main():
