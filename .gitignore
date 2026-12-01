@@ -9,4 +9,8 @@ __pycache__/
 reports/_build/
 .chart-data-*/
 *.egg-info/
+data/real/prices.parquet
+data/real/mendeley_main.xlsx
+data/real/mendeley_additional.xlsx
+data/real/supplier_charts/
 

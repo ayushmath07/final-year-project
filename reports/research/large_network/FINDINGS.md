@@ -1,0 +1,42 @@
+# Recovering disclosed commercial links from daily stock returns
+
+## Main finding
+
+In the second held-out test, the selected screening model placed 30 of 79 filing-documented partners among the first ten candidates. Median rank was 31. For both Carnival and Royal Caribbean, OneSpaWorld ranked first among 146 screened suppliers. The supplier reported that these cruise groups accounted for 39.6% and 28.2% of its 2025 revenue respectively. Other links were difficult to recover. For Walmart, Newell Brands ranked 140th. The filings corroborate relationships during the observation period; this experiment does not establish when the relationships first became publicly known. [OneSpaWorld annual filing](https://www.sec.gov/Archives/edgar/data/1758488/000119312526062456/osw-20251231.htm)
+
+The second model uses market-adjusted returns. Within each customer’s candidate pool it combines three percentile rankings: 90% absolute correlation, 5% signed response on a two-standard-deviation customer shock day and 5% signed response one session later. Response magnitudes aggregate both positive and negative shocks, with five pseudo-observations of shrinkage. Development selected the smallest event weight in the grid. Candidate enrollment uses the supply-chain dataset; the specific test relationships were withheld from parameter selection. This is a retrospective ranking study among possible counterparties.
+
+## Real test results
+
+Win rate is the probability that a labeled supplier scores above an unlabeled matched candidate, averaging first within customer and then across customers. A tie contributes half a win. Intervals resample whole customers 10,000 times and do not account for every dependency involving shared suppliers.
+
+| Test | Documented pairs / customers | Selected method | Correlation | Difference [95% interval] |
+|---|---:|---:|---:|---:|
+| Index companies, delayed shocks | 19 / 11 | 39.2% | 77.7% | −38.5 pp [−60.9, −16.4] |
+| Suppliers outside the index panel, blended score | 79 / 54 | 62.4% | 62.2% | +0.2 pp [−1.6, +1.9] |
+
+The first test scored 242,556 ordered pairs among 493 covered securities. The second tested distinct supplier labels on the same calendar half, so the two tests share market conditions. Comparison firms were matched on a sector ETF proxy, volatility and dollar turnover. True industries, business mix and market capitalization can still differ. A strong score can arise from common exposures. The 2025 sample favors disclosed major customers, firms with retrievable prices and sufficiently complete histories.
+
+## Six hypotheses
+
+| Hypothesis | Answer from these experiments |
+|---|---|
+| H1. Recover planted connections better than correlation | Supported in the source-triggered simulator. Across 20 base networks, source-aware average precision was 1.000 versus 0.138 for correlation. The real-data comparison above shows the advantage does not transfer directly. |
+| H2. Sensitivity to signal, shocks, density and noise | Partly supported. Weakening edges reduced source-aware AP to 0.759; rare events to 0.899; leaving half of sources unshocked to 0.496. Doubling edge count barely changed base AP, and heavy-tailed innovations gave 0.988. |
+| H3. Event conditioning adds predictive information | Supported under known localized propagation. No reliable incremental benefit was detected on the two real cohorts. Same-day and next-day event scores alone achieved matched win rates of 51.0% and 52.0% on the second test. |
+| H4. Documented links rank above matched controls | Supported for the blended real-data screen in the non-index supplier cohort: 62.4%, 95% interval 53.6–70.8%. Correlation produced a similar result. Controls may contain genuine undocumented links. |
+| H5. Direction is recoverable under asymmetry | On one-way synthetic edges the stronger direction was recovered in 100% of base cases. Adding reverse effects at 90% of the forward strength reduced accuracy to 69.6%. A dated commercial link confirms neither price-transmission direction nor causation. |
+| H6. Stable edges contain more true connections | Supported as enrichment in these samples. Base synthetic true edges entered the fixed selection budget in 96.4% of resamples versus 0.4% for absent edges. In real ten-session block resampling, documented partners reached the top decile 44.5% of the time versus 26.0% for their matched controls (customer-weighted). These are selection frequencies, not calibrated probabilities that a contract exists. |
+
+## Eight experiment families
+
+1. **Firm identity.** Correct source labels produced base AP 1.000; rotating firm identities gave 0.166; using a common event calendar gave 0.723. When shocks occurred simultaneously across all firms, identity rotation had no effect.
+2. **Baselines.** On the weak-signal synthetic undirected skeleton, source scoring gave AP 0.787, Phase A scoring 0.374, lag correlation 0.585 and pairwise Granger-style scoring 0.586. The directed sparse VAR gave AP 0.506 on the directed task. Real-data results favor a correlation-led screen.
+3. **Information requirements.** The 13 synthetic regimes include 150 versus 450 sessions, 12 versus 30 nodes, weak versus strong edges, sparse coverage, and dense networks. In this gated model an origin with zero shocks contributes exactly zero to every response; changing its outgoing coefficients leaves the observations identical. Thus no algorithm can universally recover all links from these observables.
+4. **Misspecification.** Corrupting event dates reduced AP to 0.456. A four-step propagation delay with a two-step fitted horizon gave 0.143. The study also includes heavy tails, common omitted factors and overlapping shocks.
+5. **Direction and delay.** Base dominant-delay accuracy was 100%; it fell to 34.6% with corrupted dates and zero outside the fitted horizon. Direction and timing are separately scored on known synthetic edges.
+6. **Uncertainty.** Synthetic edge-selection votes use within-block lag products; real stability uses 80 moving-block resamples per test origin. Shifted-calendar controls and paired customer bootstrap intervals accompany the real rankings.
+7. **Real-data development.** The dated NVIDIA pilot preceded the larger studies. Pre-2025 data determined normalization and factor exposures. First-half 2025 development selected parameters. Annual filings supplied retrospective labels. Matching and coverage rules are in DATA.md.
+8. **Held-out test.** The initial study held out customers and later dates. The replication held out non-index suppliers and later dates. Every evaluated replication pair has a score, full candidate rank, stability estimate, matched comparison set and filing URL in heldout_evidence.csv. Primary filings were spot-checked; the extracted labels have not all been manually adjudicated.
+
+The evidence supports screening for candidate economic links. Further evidence for the shock-specific contribution requires an untouched period or independently sourced network and more precise event timing. Optimizing on either reported test would invalidate its held-out interpretation.
