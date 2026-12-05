@@ -108,3 +108,19 @@ For Lam Research, the sector-adjusted event score ranked Ichor Holdings first ou
 The sector-adjusted event-only win rate had a 95% customer-bootstrap interval of 50.4–75.4%. The paired increase from sector adjustment was 5.4 percentage points, interval −4.2 to +14.6. The adjusted blend trailed adjusted correlation by 0.6 points, interval −2.0 to +0.5. Seven of 99 rotated calendars matched or exceeded the actual event-only result. The rotations use common fractional shifts across windows and are dependent; this follow-up is a timing sensitivity check. The two-session score includes contemporaneous co-movement. It cannot establish causal ordering.
 
 Run `python -m experiments.sector_shock_holdout`. The output files retain peer tickers, each method's full-universe rank, dated filing URL, shock counts and calendar checks. The endpoint and sector-proxy selections introduce assumptions; this is evidence that the event-only screen can prioritize real links in one cohort, with substantial uncertainty about improvement over simpler alternatives.
+
+## Issuer-dated earnings and delayed supplier responses
+
+The 2025 calendar-year evaluation has three customers with at least seven held-out supplier links across its index and non-index cohorts: Cardinal Health (eight), McKesson (seven) and Walmart (seven). We recorded all four 2025 quarterly earnings release dates for each from issuer publications or SEC exhibits. The source URLs are in `data/real/customer_earnings_2025.csv`. The study reuses previously evaluated links and matched controls, so it is exploratory. The event dates come from outside the price data.
+
+The origin signal is the sign of its summed standardized market- and sector-adjusted returns on the release date and next trading session. This two-session convention accommodates both before-open and after-close releases. We measure each supplier's response over those same two sessions and separately over the next two sessions, after the origin window closes. Link strength is the absolute mean of signed responses. Benchmarks use full-year absolute adjusted-return correlation and the four largest nonoverlapping absolute two-session origin moves scored in the same manner. The latter is a retrospective equal-event-count comparison. Match wins average first within customer and then equally across the three customers.
+
+| Calendar or benchmark | Concurrent response | Delayed response |
+|---|---:|---:|
+| Issuer earnings dates | 35.1% | 58.8% |
+| Four largest origin price moves | 35.3% | 43.8% |
+| Full-year correlation | 41.1% | 41.1% |
+
+The delayed earnings result was 56.3% for Cardinal Health, 57.1% for McKesson and 62.9% for Walmart. Omitting the same calendar quarter for each origin gave delayed win rates of 52.0–58.0%. Of 246 nonzero common session offsets, 17 matched or exceeded the delayed earnings score; 239 matched or exceeded the concurrent score. The shifted control recalculates the sign of the origin's actual return at each pseudo-event. The offsets share data, so this is a sensitivity check. Industry concentration, a previously analyzed price period and only three issuers limit generalization. The observation supports testing delayed responses to public news on an untouched cohort. It does not establish that earnings caused supplier moves.
+
+Run `python -m experiments.customer_earnings_windows`. The files `customer_earnings_links.csv` and `customer_earnings_calendars.csv` retain link-level results and all timing controls.
