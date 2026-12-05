@@ -1,0 +1,58 @@
+customer,reported_rows,status
+AAL,4,included
+AAPL,4,included
+ABBV,4,included
+ADNT,4,included
+AMZN,4,included
+AVT,4,included
+AZN,4,included
+BA,4,included
+BKNG,4,included
+BMO,4,included
+BP,4,included
+CAH,4,original study
+CCL,4,included
+CMCSA,4,included
+COP,4,included
+COR,4,included
+CVX,4,included
+CZR,4,included
+DAL,4,included
+DE,0,requires four reported dates for four distinct quarters
+EPD,4,included
+EQNR,4,included
+ET,0,requires four reported dates for four distinct quarters
+EXPE,4,included
+F,4,included
+GE,4,included
+GILD,4,included
+GM,4,included
+GOOGL,4,included
+HSIC,4,included
+LEA,4,included
+MCK,4,original study
+MGM,4,included
+MPC,4,included
+MRNA,4,included
+MSFT,4,included
+NCLH,4,included
+NOC,4,included
+PAA,4,included
+PBR,4,included
+PCAR,4,included
+PMT,4,included
+PSX,4,included
+QCOM,4,included
+RCL,4,included
+RTX,4,included
+SHEL,4,included
+SNEX,4,included
+SNY,4,included
+STLA,0,requires four reported dates for four distinct quarters
+SU,4,included
+T,4,included
+TM,4,included
+TRGP,4,included
+VLO,4,included
+WMT,4,original study
+XOM,4,included

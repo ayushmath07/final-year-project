@@ -16,6 +16,14 @@ Install the packages in `requirements-research.txt`. Place the bulk file at `dat
 
 All relationship scores are retrospective. An edge links two ticker labels. Multiple share classes, renamed companies, stale symbols, missing prices or misextracted disclosures can affect results. No missing price is forward-filled. A confirmed business relationship is independent evidence for the label. Causal transmission requires additional identification.
 
+## Earnings-calendar replication inputs
+
+Run `python -m experiments.download_earnings_calendar` after preparing `counterparty_test_prices.csv`. The download queries Nasdaq's daily earnings calendar for the panel's 2025 SPY sessions. The local raw cache is keyed by date, and `nasdaq_origin_earnings_2025.csv` contains the subset for calendar-year test customers. The response's as-of date must agree with the requested date. The snapshot includes reported EPS, fiscal quarter, reported surprise and the vendor's timing field. [Nasdaq earnings calendar](https://www.nasdaq.com/market-activity/earnings)
+
+Run `python -m experiments.customer_earnings_windows --replication` for the expanded results. Four distinct calendar dates with numeric reported EPS and four distinct fiscal-quarter labels are required. Coverage failures and original pilot issuers remain visible in `earnings_replication_coverage.csv`. The model uses date-level windows because the timing field may be unspecified. Its signed response score and two-session measurement windows match the original study. The EPS-surprise variant requires four numeric surprises. Historical calendar values are retrospective and may reflect vendor corrections.
+
+As a spot check outside the original pilot, the first 2025 calendar dates for American Airlines, Apple and AbbVie agree with their quarterly results releases. This verifies three individual entries. [American Airlines results](https://news.aa.com/news/news-details/2025/American-Airlines-reports-fourth-quarter-and-full-year-2024-financial-results-CORP-FI-01/default.aspx) · [Apple results](https://www.apple.com/newsroom/2025/01/apple-reports-first-quarter-results/) · [AbbVie results](https://news.abbvie.com/2025-01-31-AbbVie-Reports-Full-Year-and-Fourth-Quarter-2024-Financial-Results)
+
 ## Screen a company using a new price panel
 
 The local `data/real/counterparty_test_prices.csv` contains the assembled adjusted-close panel for the sector-adjusted experiment. To rebuild it from the cached inputs with the research dependencies installed, run `python -c "from experiments.supplier_replication import chart_prices, DATA; chart_prices()[0].to_csv(DATA/'counterparty_test_prices.csv',index_label='Date')"`. The inference command reads only prices. Filing URLs and test labels remain in `sector_shock_holdout.csv` for subsequent scoring.

@@ -124,3 +124,21 @@ The origin signal is the sign of its summed standardized market- and sector-adju
 The delayed earnings result was 56.3% for Cardinal Health, 57.1% for McKesson and 62.9% for Walmart. Omitting the same calendar quarter for each origin gave delayed win rates of 52.0–58.0%. Of 246 nonzero common session offsets, 17 matched or exceeded the delayed earnings score; 239 matched or exceeded the concurrent score. The shifted control recalculates the sign of the origin's actual return at each pseudo-event. The offsets share data, so this is a sensitivity check. Industry concentration, a previously analyzed price period and only three issuers limit generalization. The observation supports testing delayed responses to public news on an untouched cohort. It does not establish that earnings caused supplier moves.
 
 Run `python -m experiments.customer_earnings_windows`. The files `customer_earnings_links.csv` and `customer_earnings_calendars.csv` retain link-level results and all timing controls.
+
+## Replicating the earnings result on the remaining issuers
+
+The same two-session response rule gave a 48.4% matched win rate on 51 other customers, compared with 58.8% on the three pilot customers. We checked all 250 trading-session calendars against Nasdaq's reported EPS field; the calendar reproduced all 12 pilot release dates. Of the 54 remaining customers with originally held-out links, 51 had four distinct reported quarters with eligible dates. This yielded 204 events and 71 distinct documented links. Issuers were disjoint from the earnings pilot. Prices, relationship labels and matched controls had appeared in earlier non-earnings experiments, so this is a replication of the timing rule within 2025.
+
+| Measure | Matched win rate | 95% customer-bootstrap interval |
+|---|---:|---:|
+| Delayed response after earnings, signed by origin return | 48.4% | 40.0–57.1% |
+| Delayed response after four largest price moves | 43.7% | 35.7–51.8% |
+| Full-year adjusted correlation | 64.2% | 54.9–73.2% |
+| Pre-announcement response signed by subsequent origin return | 47.0% | 39.8–54.2% |
+| Delayed response signed by reported EPS surprise (44 customers) | 48.0% | 39.1–56.8% |
+
+The primary earnings score trailed correlation by 15.8 percentage points (paired interval −27.6 to −3.8). Its 4.7-point advantage over extreme price moves had a paired interval of −5.5 to +15.3 points. The post-announcement advantage over the pre-announcement control was 1.5 points (−8.5 to +11.5). Moving the earnings calendar matched or exceeded the actual delayed score in 144 of 246 offsets. Omitting one quarter at a time produced delayed rates from 43.0% to 51.4%. These comparisons give no reliable evidence of a general delayed-earnings advantage under this protocol. Sparse quarterly sampling, shared suppliers and common market dates limit inference.
+
+![Matched win rates and customer-bootstrap intervals](earnings_replication.png)
+
+Run `python -m experiments.customer_earnings_windows --replication`. The coverage table records all exclusions; the summary and link-level files preserve paired estimates and results for each origin. The separate data notes describe the date source and spot checks.
