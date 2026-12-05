@@ -142,3 +142,21 @@ The primary earnings score trailed correlation by 15.8 percentage points (paired
 ![Matched win rates and customer-bootstrap intervals](earnings_replication.png)
 
 Run `python -m experiments.customer_earnings_windows --replication`. The coverage table records all exclusions; the summary and link-level files preserve paired estimates and results for each origin. The separate data notes describe the date source and spot checks.
+
+## General Motors and the 465-company academic price panel
+
+We ranked 464 potential counterparties using GM's eight market-adjusted shocks over 251 trading sessions in 2022. The model and five parent-company labels were fixed before scoring (commit `34289a4`). GM identified the suppliers in March 2023. Only five distinct supplier groups were mapped conservatively to this US large-company panel. The result concerns one buyer and this subset of its award recipients. [GM's 2022 supplier awards](https://news.gm.com/home.detail.html/Pages/news/us/en/2023/mar/0324-soy.html) · [Mendeley adjusted prices](https://data.mendeley.com/datasets/kc5chp4tzd/1)
+
+| Disclosed supplier group | Blended rank | Correlation rank | Event-only rank |
+|---|---:|---:|---:|
+| Interpublic (Jack Morton) | 49 | 35 | 317 |
+| Microsoft | 105 | 82 | 463 |
+| Qualcomm | 276 | 280 | 171.5 |
+| Nucor | 423 | 443 | 55.5 |
+| ExxonMobil | 438 | 422 | 452 |
+
+All three methods recovered zero of the five in the top 25. The blend's median rank was 276. Each supplier was compared with 20 unlabeled firms matched on prior-year volatility and co-movement with GM. The blend won 36% of those comparisons, event-only won 36%, and correlation won 41%. All comparisons share the same GM history. Removing any single shock while holding correlation fixed still gave zero top-25 recoveries. The award list is selective, and the workbook selects stocks with long price histories that were index members in March 2023. This limits both label coverage and generalization.
+
+Delta, United and Alaska Air Group occupied the first three blended ranks. A follow-up search found no dated primary evidence establishing any of those carriers as a direct GM supplier in 2022. All three remain unresolved. A separately selected example illustrates the limits of award labels. BorgWarner ranked fifth, and its 2022 annual filing explicitly identifies GM as a primary North American customer. Correlation ranked BorgWarner second and event-only ranked it 111th. The filing verifies a commercial link outside the five frozen labels. This post-scoring check does not change the primary endpoint or establish an advantage from shocks. [BorgWarner 2022 Form 10-K, risks related to customers](https://www.sec.gov/Archives/edgar/data/908255/000090825523000013/bwa-20221231.htm)
+
+Run `python -m experiments.gm_supplier_recovery` to reproduce [all candidate ranks](gm_2022_rankings.csv), [the matched comparisons](gm_2022_comparisons.csv) and [the eight leave-one-shock-out rankings](gm_2022_leave_one_shock_out.csv).

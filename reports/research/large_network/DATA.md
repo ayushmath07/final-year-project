@@ -41,7 +41,8 @@ python -m experiments.screen_company data/real/us_large_caps_2022_2025.csv NVDA 
 ```
 
 Add `--output ranks.csv` to save the full table. The console displays up to ten rows. The score combines within-universe percentile ranks of absolute market-adjusted correlation (90%), same-session event response (5%) and next-session event response (5%). Changing the candidate universe can change the ranks. The event count is shared across candidates for one origin; missing candidate observations may reduce the usable pairwise count. A small event count weakens interpretation of either response component. The score estimates relative priority for investigation rather than a probability of a supply agreement. On the archived evaluation residuals and identical candidate rosters, the screening function reproduced all 7,882 ranks across 54 origins.
-# General Motors supplier awards, 2022
+
+## General Motors supplier awards, 2022
 
 The test uses the Mendeley workbook's stock prices and S&P 500 index levels. The five labels in `data/real/gm_2022_award_crosswalk.csv` are distinct listed companies represented in the 2022 Supplier of the Year table. The table has 107 named recipients including two dual winners. We used one documented recipient per parent, counting Jack Morton once for Interpublic. Coverage is conservative. We omitted Overdrive-only awards and made no inference from ambiguous names or the absence of an award. [GM award announcement, March 24, 2023](https://news.gm.com/home.detail.html/Pages/news/us/en/2023/mar/0324-soy.html) · [Mendeley price panel](https://data.mendeley.com/datasets/kc5chp4tzd/1)
 
