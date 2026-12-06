@@ -1,0 +1,2 @@
+acquirer,target,decision_date,first_session,second_session,candidates,target_sign,target_two_session_z,acquirer_max_abs_z,largest_move_date,prior_windows,prior_windows_at_least_actual,prior_corr_candidates,largest_move_candidates,event_rank,sector_event_rank,pre_event_rank,prior_corr_rank,largest_acquirer_move_rank
+KR,ACI,2024-12-10,2024-12-10,2024-12-11,497,-1,-5.137960705006197,4.215484142684319,2024-09-12,60,0,497,497,3.0,2.0,104.0,4.0,494.0

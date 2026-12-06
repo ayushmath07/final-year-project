@@ -278,3 +278,24 @@ H1 2025 development selected the original market-only adjustment (71.5% matched 
 FY2026 event-only wins rose from 47.1% with market adjustment to 55.8% with ten additional factors and 58.8% with the sector ETF. The blended ten-factor score was 8.1 points below market-adjusted correlation in FY2026 (95% paired customer-bootstrap interval −12.8 to −3.6 points). The H2 2025 difference was −1.9 points (−8.0 to +4.5). Common variation appears useful for ranking this filing sample. Shared industry risk and real relationships can both contribute to that variation. The adjustment does not fully disentangle the two.
 
 Run `python -m experiments.reference_factor_recovery` for the [test summary](reference_factor_test_summary.csv) and [link-level scores](reference_factor_test_links.csv). The [development results](reference_factor_development.csv) preserve the factor selection.
+
+## Regulatory shocks and announced merger targets
+
+We froze 12 public decisions on announced deals and the expected response sign before scoring. Eight dates across seven deals had sufficient bulk-price coverage. The test ranked 497–503 candidate stocks by their two-session standardized abnormal return in the direction indicated by the ruling. The prior-correlation and event variants each put four targets in the top five, with different cases accounting for the hits. The same score placed zero targets in the top five on the immediate pre-decision window or on the largest recent two-session acquirer move. Both methods used the same candidate counts across each of the eight decisions. The signed target return agreed with the expected direction in five of eight cases.
+
+| Acquirer and target | Decision | Event rank | Prior-correlation rank |
+|---|---|---:|---:|
+| Anthem and Cigna | Block, February 2017 | 201 | 2 |
+| IBM and Red Hat | Clearance, June 2019 | 380 | 12 |
+| Aon and Willis Towers Watson | Conditional clearance, July 2021 | 388 | 1 |
+| AMD and Xilinx | Clearance, January 2022 | 334 | 1 |
+| Microsoft and Activision Blizzard | UK prohibition, April 2023 | 5 | 484 |
+| Microsoft and Activision Blizzard | US preliminary injunction denied, July 2023 | 1 | 485 |
+| Tapestry and Capri Holdings | Preliminary injunction granted, October 2024 | 1 | 69 |
+| Hewlett Packard Enterprise and Juniper Networks | US settlement, June 2025 | 2 | 4 |
+
+Activision's market-adjusted return was negative after the UK prohibition and positive after the denial of the US injunction. The signs were specified from the decisions. Sector adjustment placed Activision sixth and first, respectively. Capri remained first after sector adjustment. The two Microsoft events concern the same deal, Microsoft also reported earnings near the April decision, and HPE's second session was Juniper's last listed trading day. The approval cases that ranked poorly show how anticipation, other approvals and transaction structure can reduce the event signal. [UK inquiry chronology](https://www.gov.uk/cma-cases/microsoft-slash-activision-blizzard-merger-inquiry) · [US court order](https://www.govinfo.gov/app/details/USCOURTS-cand-3_23-cv-02880/USCOURTS-cand-3_23-cv-02880-0) · [Microsoft earnings release, April 25, 2023](https://www.microsoft.com/en-us/Investor/earnings/FY-2023-Q3/press-release-webcast) · [Capri filing](https://www.sec.gov/Archives/edgar/data/1530721/000153072125000015/cpri-20241228.htm)
+
+A separate Albertsons price supplement ranked Albertsons third of 497 after the ruling enjoining Kroger's proposed acquisition. Prior correlation also ranked Albertsons in the top five, at fourth. The three other unavailable bulk cases remained outside the scored set. The main test shows that a named, externally timed change in deal value can identify a counterparty that ordinary correlation sometimes misses. The merger relationships were public at the time and the outcomes come from a small convenience sample. The result concerns state-dependent price exposure around decisions rather than the unknown commercial network studied in the main filing experiments. [Kroger–Albertsons order](https://www.govinfo.gov/app/details/USCOURTS-ord-3_24-cv-00347/USCOURTS-ord-3_24-cv-00347-7/context)
+
+Run `python -m experiments.merger_decision_recovery` for the [bulk summary](merger_decision_summary.csv), [coverage](merger_decision_coverage.csv) and [rankings](merger_decision_rankings.csv). Add `--supplement` for the [Albertsons case](merger_decision_supplement_summary.csv).
