@@ -342,3 +342,17 @@ The 2024–25 DOT register contained 396 vehicle campaigns from Ford, GM, Stella
 Rank percentile is the fraction of other candidates below the known supplier, with ties counting half. The table averages within groups and then across groups. Four 2025 Magna camera campaigns form one group. All methods used the same 498–507 candidates per filing. Neither event date produced a top-ten hit. Prior correlation put six of 11 documented 2025 links in the top ten, representing three of eight groups. The upload score won over receipt in four of eight groups and over prior correlation in two. Its stronger average relative to the receipt score therefore reflects the size of some differences. [Case ranks](recall_supplier_results.csv) · [Group-averaged summary](recall_supplier_summary.csv)
 
 The elapsed time from the market session aligned with receipt to the one aligned with upload ranged from 3 to 53 calendar days for these 14 cases. Administrative timestamps can diverge from when investors first learn about remediation costs or responsibility. Some original filings confirmed who manufactured a component without showing whether that company incurred the recall costs. This makes the cohort an independent benchmark of commercial links and a limited benchmark of financial shocks. Prior recall research studied prices of the recalling automakers. This experiment asks whether related suppliers can be found in a wide stock ranking. [Recall chronologies](https://pubsonline.informs.org/doi/10.1287/msom.2022.1085) · [Automaker recall event study](https://www.sciencedirect.com/science/article/abs/pii/S0148296323004101) · [Price coverage](recall_supplier_price_coverage.csv)
+
+## Giving more weight to isolated customer shocks
+
+The score discounts customer stock moves that coincide with unusually large moves in many of the customer's 30 closest pre-period peers. The reference counts exclude both companies in each tested pair. H1 2025 selected a blend of 90% correlation and 10% peer-weighted response from four fixed weights. Its development matched win rate was 71.9% versus 71.4% for correlation. The choice was saved in commit `22eee0e` before scoring the two later cohorts. [Frozen protocol](SHOCK_BREADTH_PROTOCOL.md) · [Development results](shock_breadth_development.csv)
+
+| Scoring method | H2 2025 matched wins | FY2026 matched wins | Top ten, H2 2025 / FY2026 |
+|---|---:|---:|---:|
+| Correlation | 62.2% | 79.2% | 30 / 5 |
+| Original blend | 62.4% | 77.3% | 30 / 3 |
+| Peer-weighted blend | 62.3% | 78.4% | 29 / 4 |
+| Market-wide-weighted blend | 62.0% | 78.1% | 29 / 4 |
+| Peer-weighted response alone | 49.4% | 48.5% | 5 / 0 |
+
+The peer-weighted blend changed customer-averaged matched wins relative to correlation by +0.14 percentage points in H2 2025 (95% paired customer-bootstrap interval −1.15 to +1.57) and −0.83 points in FY2026 (−3.65 to +1.77). Compared with the original blend, the changes were −0.05 points (−1.55 to +1.53) and +1.04 points (−0.52 to +2.92), respectively. Rotating breadth weights across the same source shock dates gave mean blended win rates of 61.7% and 77.6%. Both paired intervals for the observed calendar relative to the rotations included zero. The two cohorts had 79 and 33 independently documented links, respectively, and both have been used in earlier experiments. The result leaves little evidence that a cross-sectional definition of an isolated move improves screening in these cohorts. [Test summary](shock_breadth_test_summary.csv) · [Link-level comparisons](shock_breadth_test_links.csv)

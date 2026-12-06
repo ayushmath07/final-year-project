@@ -122,3 +122,14 @@ With the bulk price and membership inputs in place, use the commands below. The 
 python -m experiments.recall_supplier_cohort --download
 python -m experiments.recall_supplier_recovery --download
 ```
+
+## Shock breadth and supplier screening
+
+The reference panel uses the archived index membership and bulk prices, supplemented by the same independently sourced adjusted closes used in the earlier filing experiments. The proposed supplier is excluded from its pair's market and peer counts, and peer selection uses the customer's market-adjusted correlation in the preceding calendar year. A lower count of unusually large moves increases the event weight. The resulting score is a daily-return adaptation motivated by research on detecting simultaneous stock jumps from the cross-section. [Protocol](SHOCK_BREADTH_PROTOCOL.md) · [Research on common jumps](https://public.econ.duke.edu/~get/wpapers/jmpdiv.pdf)
+
+The H1 2025 run selects and records the correlation blend weight. Use the second command to evaluate that choice on the archived H2 2025 and FY2026 cohorts. [Development results](shock_breadth_development.csv) · [Holdout results](shock_breadth_test_summary.csv) · [Link-level comparisons](shock_breadth_test_links.csv)
+
+```sh
+python -m experiments.shock_breadth_recovery --development
+python -m experiments.shock_breadth_recovery
+```
