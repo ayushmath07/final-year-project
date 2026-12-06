@@ -1,5 +1,8 @@
 import numpy as np
 import pandas as pd
+import pytest
+
+pytest.importorskip("duckdb")
 
 from experiments.correlation_review import (
     direct_scores, event_only, fast_correlation, ordinal, residual_panels,
