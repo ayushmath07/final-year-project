@@ -28,7 +28,7 @@ The first test scored 242,556 ordered pairs among 493 covered securities. The se
 | H3. Event conditioning adds predictive information | Supported under known localized propagation. No reliable incremental benefit was detected on the two real cohorts. Same-day and next-day event scores alone achieved matched win rates of 51.0% and 52.0% on the second test. |
 | H4. Documented links rank above matched controls | Supported for the blended real-data screen in the non-index supplier cohort: 62.4%, 95% interval 53.6–70.8%. Correlation produced a similar result. Controls may contain genuine undocumented links. |
 | H5. Direction is recoverable under asymmetry | On one-way synthetic edges the stronger direction was recovered in 100% of base cases. Adding reverse effects at 90% of the forward strength reduced accuracy to 69.6%. A dated commercial link confirms neither price-transmission direction nor causation. |
-| H6. Stable edges contain more true connections | Supported as enrichment in these samples. Base synthetic true edges entered the fixed selection budget in 96.4% of resamples versus 0.4% for absent edges. In real ten-session block resampling, documented partners reached the top decile 44.5% of the time versus 26.0% for their matched controls (customer-weighted). These are selection frequencies, not calibrated probabilities that a contract exists. |
+| H6. Stable edges contain more true connections | Supported in synthetic and bootstrap comparisons, with mixed chronological evidence. Synthetic true edges entered the selection budget in 96.4% of resamples versus 0.4% for absent edges. Documented partners reached the top decile in 44.5% of real-data resamples versus 26.0% for matched controls. Agreement across disjoint time blocks failed to improve known-link recovery at an equal review budget in 2025 and added one hit in FY2026. |
 
 ## Eight experiment families
 
@@ -190,3 +190,27 @@ Half of the other windows (24/48) matched or exceeded the main run score. In the
 The event did not reliably distinguish actual depositors even within the industry. The sampled firms may have differed in deposit size relative to cash, uninsured share and access to backup liquidity, and competing news hit stocks during a broader banking crisis. Unlike the fleet comparisons, this sample showed little directional separation despite an extreme and externally dated source shock. These tests suggest that validating the nature of the exposure matters as much as locating the event.
 
 Run `python -m experiments.svb_deposit_recovery` to regenerate the [ranks](svb_2023_rankings.csv), [coverage](svb_2023_coverage.csv), [pairwise summary](svb_2023_summary.csv) and [placebo results](svb_2023_placebo.csv). Use `--download` to populate the local chart cache. The chart provider stores earlier prices for Sangamo under SGMOQ following a documented ticker change. [Sangamo SEC ticker disclosure](https://www.sec.gov/Archives/edgar/data/1001233/000110465926105905/tm2624942d1_8k.htm)
+
+## Chronological stability and independent verification
+
+The daily-return screen was tested on two disjoint halves of each existing evaluation window. In the 2025 holdout, requiring a top-ten rank in both blocks gave 12 known links in 148 blended leads. The full-window blend found 13 at the same number of leads per customer. In the broader FY2026 test the agreement rule found one known link in 27 leads, compared with zero for the full-window blend at that review budget. Results count only the archived filing labels. The FY2026 test has 28 customer-by-end-date windows for 16 distinct customers, so several lists share both dates and stocks.
+
+| Cohort | Known links | Full-window blend, 10 per list | Worst-block blend, 10 per list | Both blocks top ten | Full-window blend at the agreement rule's count |
+|---|---:|---:|---:|---:|---:|
+| 2025 H2 | 79 | 30/540 | 23/540 | 12/148 | 13/148 |
+| FY2026 | 33 | 3/280 | 3/280 | 1/27 | 0/27 |
+
+Plain correlation gave 30/540 and 5/280 at ten leads per list. For its own agreement shortlist and matched review count, the corresponding results were 14/151 versus 15/151 in 2025 and 0/42 versus 0/42 in FY2026. Chronological agreement made fewer suggestions. Its effect on recovery at the same review budget varied and gives no reliable improvement by itself.
+
+The four highest-priority FY2026 pairs outside the reference lists were fixed at commit `382d5e4` before searching issuer records. We found evidence of a business tie for three. These are four deliberately selected leads, two of which involve the same candidate, so the fraction gives no estimate of overall precision.
+
+| Pair | Full-window blend / correlation rank | Independent evidence |
+|---|---:|---|
+| Lockheed Martin and L3Harris | 3 / 2 of 678 | L3Harris described joint supply-chain work with Lockheed Martin in May 2026 during the scoring window. A separate September announcement explicitly named Lockheed Martin as a contracting customer. [May operating relationship](https://www.l3harris.com/newsroom/press-release/2026/05/l3harris-strengthens-global-srm-supply-chain-new-pac-3-supplier) · [September contract announcement](https://investors.l3harris.com/news/news-details/2026/L3Harris-Receives-Landmark-PAC3-MSE-Propulsion-Contract-to-Power-Americas-Arsenal-of-Freedom/default.aspx) |
+| Northrop Grumman and L3Harris | 4 / 1 of 678 | L3Harris reported that its Australian subsidiary received a services contract from Northrop Grumman Australia in 2024. The published three-year term covers the scoring window, although the source does not confirm invoices or delivery in 2026. [Contract announcement](https://www.l3harris.com/newsroom/editorial/2024/04/strengthening-australian-industry-capability-through-sovereign) |
+| CVS Health and UnitedHealth | 1 / 1 of 680 | UnitedHealthcare's 2026 Florida community-plan catalog documents CVS providing pharmacy benefit fulfillment to plan members. This corroborates the pair in the reverse commercial direction from the screening convention. [2026 plan catalog](https://prd-uhccommunityplan.uhc.com/assets/plandocuments/memberinformation/FL-OTC-Benefit-Catalog-HAT.pdf#page=1) |
+| McDonald's and Yum Brands | 3 / 1 of 678 | A direct commercial agreement remains unresolved after checking announcements and quarterly filings from both issuers. [McDonald's filing](https://www.sec.gov/Archives/edgar/data/63908/000006390826000051/mcd-20260331.htm) · [Yum filing](https://www.sec.gov/Archives/edgar/data/1041061/000104106126000119/0001041061-26-000119-index.htm) |
+
+Correlation alone also placed all three corroborated pairs in the top three in both blocks. Their sources establish the business ties. Their rankings supply little evidence for a distinct contribution from the shock component.
+
+Run `python -m experiments.chronological_link_stability` for the [full summary](chronological_stability_summary.csv), [window-level comparison](chronological_stability_windows.csv) and [frozen shortlist](chronological_stability_shortlist.csv). The [audit table](chronological_stability_audit.csv) carries the evidence record for each pair.

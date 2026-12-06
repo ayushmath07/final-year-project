@@ -60,7 +60,8 @@ def evaluate(cohort, panel, roster, edges):
                                  documented_hits=int(selected.documented.sum())))
         if cohort == "FY2026":
             leads = ranks.loc[ranks.blend_worst.le(10)].rename_axis("supplier").reset_index()
-            discoveries.append(leads.assign(customer=customer, start=sample.index[0].date(), end=end))
+            discoveries.append(leads.assign(customer=customer, start=sample.index[0].date(), end=end,
+                                            candidates=len(ranks)))
     all_leads = pd.concat(discoveries, ignore_index=True) if discoveries else pd.DataFrame()
     return pd.DataFrame(rows), all_leads
 
@@ -96,7 +97,8 @@ def main():
     totals.to_csv(OUT / "chronological_stability_summary.csv")
     metrics.to_csv(OUT / "chronological_stability_windows.csv", index=False)
     print(totals.to_string())
-    print(shortlist[protocol_columns].to_string(index=False))
+    comparison = ["candidates", "corr_full", "corr_first", "corr_second"]
+    print(shortlist[[*protocol_columns, *comparison]].to_string(index=False))
 
 
 if __name__ == "__main__":
