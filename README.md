@@ -76,6 +76,12 @@ reports/                       results and university submission material
 
 ### Phase B research baseline
 
+The [research manuscript](reports/research/large_network/MANUSCRIPT.md) covers the
+stock-return screen, the identification limit, six hypotheses and eight experiment
+families. The [full results](reports/research/large_network/FINDINGS.md) and
+[input and reproduction notes](reports/research/large_network/DATA.md) document
+each test and link to the evidence.
+
 Run `python -m experiments.run_var_foundation` to fit an unweighted multivariate
 OLS VAR(2) on 2,000 seeded synthetic observations. Company 0 affects company 1
 after two steps with coefficient −0.7. Both companies receive independent

@@ -1,0 +1,126 @@
+# Screening for Commercial Links Between Companies Using Stock Returns
+
+## Abstract
+
+Stock returns can help prioritize company pairs for commercial investigation. We test whether conditioning on large customer stock moves adds information beyond ordinary market-adjusted correlation. In 260 controlled network simulations, a score with correctly identified source shocks recovered planted directed links with high average precision. Performance fell when source firms rarely received shocks, event dates were corrupted, or propagation occurred outside the fitted horizon. In a retrospective test of 79 filing-derived links across 54 customers, a correlation and shock-response blend placed 30 known suppliers in the top ten. Its matched win rate was 62.4%, compared with 62.2% for correlation alone. The paired difference was 0.2 percentage points, with a 95% customer-bootstrap interval from −1.6 to +1.9. Subsequent FY2026, issuer-dated earnings, and independent customer-network tests yielded mixed recovery and did not establish an advantage from adding shocks. Independent records verified several leads absent from the reference network. A separate SEC audit corroborated all 16 sampled fiscal-year ties, with four metadata refinements. We also show why prices alone cannot distinguish direct commercial transmission from delayed responses to shared news. The results support a ranking workflow followed by documentary verification.
+
+## 1 Research question and related work
+
+When news moves one company's stock, other firms' prices can move because of supply contracts, shared industry exposure, common customers, or changes in expected demand. This paper asks whether the timing and sign of a price response after an unusually large customer return help recover commercial ties that were withheld from scoring. The target is a prioritized list for investigation. Commercial validation comes from filings, contracts, or operating records.
+
+Cohen and Frazzini (2008) used known customer–supplier relationships to study cross-firm return predictability. We start with the return history and evaluate whether a ranking recovers separately documented relationships. Diebold and Yılmaz (2014) derive directed measures of financial connectedness from forecast-error variance decompositions. We distinguish statistical connectedness from the identity of an economic counterparty. Our use of abnormal returns, explicit event windows, and horizon-specific responses draws on event-study and local-projection methods. The stock-price score here is an association statistic because price-threshold events can have multiple causes. [Cohen and Frazzini (2008)](https://pages.stern.nyu.edu/~afrazzin/pdf/Economic%20Links%20and%20Predictable%20Returns%20-%20Cohen%20and%20Frazzini.pdf) · [Diebold and Yılmaz (2014)](https://doi.org/10.1016/j.jeconom.2014.04.012) · [MacKinlay (1997)](https://www.jstor.org/stable/2729691) · [Jordà (2005)](https://www.aeaweb.org/articles?id=10.1257%2F0002828053828518)
+
+## 2 Model and identification
+
+Let $r_{i,t}$ be the adjusted close-to-close log return of firm $i$. We regress each stock's returns on an intercept and a broad-market benchmark in the calendar year preceding the evaluation window. The standardized residual $z_{i,t}$ divides the excess return by the calibration residual standard deviation. Each stock requires at least 230 usable calibration observations and at least 90% evaluation coverage. In the daily blend we clip standardized residuals at eight standard deviations. Missing prices are left missing.
+
+Define the source signal as $s_{i,t}=\operatorname{sign}(z_{i,t})$ when $|z_{i,t}|\geq2$ and zero otherwise. For a response horizon $h$, let $T_{ijh}$ contain the source shock sessions for which the candidate return $z_{j,t+h}$ is observed. The empirical response score is
+
+$$
+E_{ijh}=\frac{\left|\sum_{t\in T_{ijh}}s_{i,t}\,z_{j,t+h}\right|}{5+|T_{ijh}|}.
+$$
+
+The denominator shrinks small-event estimates toward zero. The sign in the numerator aligns responses to positive and negative source moves. The absolute value scores consistent movement in either direction. The candidate-specific response is evaluated on the shock session ($h=0$) and the next session ($h=1$). Let $P_i(\cdot)$ denote a within-origin percentile and let $C_{ij}$ be the absolute same-session correlation of the clipped residuals. The daily screening score is
+
+$$
+B_{ij}=0.90P_i(C_{ij})+0.05P_i(E_{ij0})+0.05P_i(E_{ij1}).
+$$
+
+The percentile representation makes the ranking depend on the candidate universe. The fixed 90/5/5 rule came from first-half 2025 development among non-index suppliers. The separate index experiment selected a delayed ten-session cumulative response. The overnight, issuer-dated earnings, and nonlinear tail-response experiments vary the timing rule while retaining correlation as an explicit benchmark. [Screening implementation](../../../src/link_screen.py) · [Protocols and acquisition](DATA.md)
+
+### Observational equivalence
+
+Consider an observed source return $X_t=U_t$. With a commercial transmission edge, suppose the responder obeys $Y_{t+1}=bX_t+\epsilon_{t+1}$. In a second model, shared news $U_t$ affects both firms at different delays and the responder obeys $Y_{t+1}=bU_t+\epsilon_{t+1}$. There is no commercial edge in the second model. Give $(U,\epsilon)$ the same joint law in both models. Then $(X,Y)$ has the same distribution under both mechanisms for any sample length, even if $b\ne0$. Since any estimator computed from observed returns has the same output distribution in the two models, its average accuracy under equal prior probabilities is exactly one half. An economic identification claim therefore needs independent evidence, such as a documented contract or a suitably isolated intervention.
+
+## 3 Data and evaluation
+
+The public historical price snapshot contains 12.31 million rows across 1,896 ticker labels, including former index constituents and some funds. The separate Mendeley benchmark provides adjusted closing prices for 465 continuously observed stocks over 2,500 sessions. Membership history defines the index sample. The filing network contains 322 listed relationship records in the archived snapshot. Additional historical charts cover firms outside the index sample. The price snapshot and filing archive have separate provenance, and the study uses filings as retrospective evidence of fiscal-year relationships. [Historical price release](https://github.com/Johnbrick123/sp500-data/releases/tag/data) · [Mendeley benchmark](https://data.mendeley.com/datasets/kc5chp4tzd/2) · [Filing edge dataset](https://github.com/GerritPro/edgar-supply-chain) · [Source-verified FY2025 subset](../../../data/real/verified_fy2025_links.csv)
+
+The first 2025 test reserved second-half prices and a disjoint set of customers for evaluation. The second test reserved second-half prices and a disjoint set of non-index suppliers, with some customers recurring across development and evaluation. Its candidate pool consists of firms appearing as suppliers in the reference file. The FY2026 test uses fresh fiscal-year labels and separate return windows. Most follow-ups reuse data or links from a prior test. The different experiments are therefore evaluated individually.
+
+For each documented pair, the model is compared with up to ten unlabeled firms selected using a sector ETF proxy, pre-period volatility and dollar turnover. A pair wins if the documented supplier scores above a comparison firm, with ties counting half. We average first over comparison firms and known links for each customer, then equally across customers. Confidence intervals resample customers 10,000 times. They can understate uncertainty from suppliers or market dates shared across customers. Because the label file is incomplete, matched win rates measure relative ranking and cannot calibrate a probability that an unfamiliar pair has a contract. [Test procedure](DATA.md) · [Second-half 2025 link-level evidence](heldout_evidence.csv)
+
+## 4 Results
+
+### Recovery with known network support
+
+In the main simulator, a company transmits to its outgoing neighbors when it receives a localized shock. The base setting has 12 firms, 12 links, 450 observations and delays of one or two steps. Across 20 networks in each of 13 regimes, scores used the true or imperfectly observed shock calendar and were compared with alternative return-based estimators. Average precision (AP) summarizes recovery of planted edges.
+
+| Simulation condition | Source-aware AP | Same-session correlation AP | Dominant-delay accuracy |
+|---|---:|---:|---:|
+| Base | 1.000 | 0.138 | 100.0% |
+| Weak edges | 0.759 | 0.113 | 96.2% |
+| Infrequent shocks | 0.899 | 0.129 | 97.5% |
+| Half the source firms unshocked | 0.496 | 0.133 | 73.3% |
+| Corrupted event dates | 0.456 | 0.138 | 34.6% |
+| Four-step delay outside the scoring window | 0.143 | 0.102 | 0.0% |
+
+In the base case, substituting shocks inferred from large returns for the reported source calendar reduced AP from 1.000 to 0.967. For infrequent shocks, inferred-event AP was 0.384. With reciprocal effects set to 90% of their forward counterparts, accuracy in identifying the stronger direction dropped from 100.0% to 69.6%. Controlled performance depends on excitation at the source and on the relationship between the actual and fitted delay. [Simulation results by seed](recovery_diagnostics.csv)
+
+### Commercial-link rankings
+
+The index test ranked 242,556 ordered pairs among 493 stocks. In the non-index supplier test, the blend ranked 30 of 79 documented links in the first ten and gave a median rank of 31. OneSpaWorld ranked first for both Carnival and Royal Caribbean among 146 screened suppliers. Its annual filing attributes 39.6% and 28.2% of 2025 revenues to the two cruise groups, respectively, aggregating contracts held with individual cruise brands. The FY2026 test ranked 678–680 candidate stocks per origin and reporting window. [OneSpaWorld FY2025 filing](https://www.sec.gov/Archives/edgar/data/1758488/000119312526062456/osw-20251231.htm)
+
+| Evaluation | Known links / customers | Shock method | Correlation | Difference in percentage points [95% interval] |
+|---|---:|---:|---:|---:|
+| H2 2025 index stocks, delayed response | 19 / 11 | 39.2% | 77.7% | −38.5 [−60.9, −16.4] |
+| H2 2025 non-index suppliers, daily blend | 79 / 54 | 62.4% | 62.2% | +0.2 [−1.6, +1.9] |
+| FY2026, overnight blend | 33 / 16 | 78.2% | 79.2% | −1.0 [−3.6, +1.5] |
+| 2025 earnings replication, delayed response | 71 / 51 | 48.4% | 64.2% | −15.8 [−27.6, −3.8] |
+
+![Differences in matched win rate and paired 95% customer-bootstrap intervals for the four filing-based evaluations](manuscript_comparisons.png)
+
+Figure 1. Each dot is the shock method's matched win rate minus the correlation win rate in the same cohort. Intervals use paired customer resampling. The cohorts share some market observations and counterparties. The figure compares study results individually.
+
+Additional factor removal did not improve the 90/10 blend in either test. In FY2026, an event-only score improved from 47.1% under market adjustment to 58.8% with sector adjustment, compared with 79.2% for market-adjusted correlation. A nonlinear score orthogonalized against the continuous source return recovered planted nonlinear effects. When weighted at 10% in the real-data blend, it added 1.4 percentage points in H2 2025 (95% interval −0.5 to +3.4) and lost 0.6 points in FY2026. [Reference factor comparison](reference_factor_test_summary.csv) · [Incremental tail comparison](incremental_shock_test_summary.csv)
+
+### External networks and verification
+
+External customer-side disclosures produced weaker rankings. The daily blend recovered zero of 15 eligible Apple manufacturing suppliers among the top 25 of 502 candidates. It recovered zero of five mapped General Motors award recipients among the top 25 of 464 candidates. The five GM labels cover only a small portion of the award list. A follow-up found independent evidence for fifth-ranked BorgWarner outside those labels. BorgWarner's annual filing calls GM one of its primary North American customers. Correlation ranked BorgWarner second. [Apple supplier disclosure](https://www.supplychainreports.apple/files/doc_downloads/2024/04/Apple-Supplier-List.pdf) · [GM award disclosure](https://news.gm.com/home.detail.html/Pages/news/us/en/2023/mar/0324-soy.html) · [BorgWarner filing](https://www.sec.gov/Archives/edgar/data/908255/000090825523000013/bwa-20221231.htm)
+
+Two aircraft incidents gave a stronger within-industry example. A two-session market-adjusted response put affected airlines above unaffected airline peers in 11 of 12 comparisons. Prior correlation won five comparisons. These observations reuse five airlines and two events. In a different industry, the same response statistic won 14 of 30 comparisons between documented Silicon Valley Bank depositors and same-industry firms explicitly reporting zero exposure. The two cases show that known event timing alone leaves wide variation in detectability. [Boeing event results](boeing_grounding_summary.csv) · [SVB event results](svb_2023_summary.csv) · [FAA 2024 chronology](https://www.faa.gov/newsroom/updates-boeing-737-9-max-aircraft) · [FDIC chronology](https://www.fdic.gov/about/financial-reports/reports/2023annualreport/2023-arfinal.pdf)
+
+In one public-record audit, three of four selected leads outside the reference network had independent evidence of a relationship. Correlation ranked those same three highly. In a separate equal-budget audit, we searched four previously unlabeled leads promoted into the top 25 by the shock model and four promoted by correlation alone. All eight remained unresolved under the in-window direct-commercial-link definition. A separate filing audit corroborated fiscal-year commercial ties for 16 sampled test pairs and refined four records, including a reciprocal licensing relationship originally labeled as a supplier link. These audits document particular recoveries and the limits of verification from public records. [Stability shortlist audit](chronological_stability_audit.csv) · [Shock-promotion audit](shock_promoted_audit.csv) · [Verified filing pairs](../../../data/real/verified_fy2025_links.csv)
+
+## 5 Evaluation of the six hypotheses
+
+| Hypothesis | Answer |
+|---|---|
+| H1. Shock conditioning improves planted-edge recovery | Supported when source events are observed. Base directed AP was 1.000 versus 0.138 for correlation. |
+| H2. Recovery responds to signal, shock count, density and noise | Partly supported. Weak edges and missing source shocks caused large losses. Heavy-tailed innovations and doubling density had smaller effects in the studied simulator. |
+| H3. Event conditioning contributes information beyond correlation | Supported in the controlled localized-shock model. A general incremental benefit remains unverified in the filing-based and external tests. |
+| H4. Documented links outrank comparable firms | Supported in the H2 2025 non-index cohort. The blended win rate was 62.4% [53.6, 70.8]. Correlation recovered similar enrichment. The Apple and GM tests show that recovery depends on the origin and label source. |
+| H5. Direction can be recovered under asymmetric propagation | Supported for simulated one-way links. Strong reciprocal effects lowered directional accuracy to 69.6%. Commercial documentation verifies business roles, while direction of price transmission remains unidentified. |
+| H6. Stable edges are more likely to be documented | Resampling gave greater stability for planted edges and a higher top-decile frequency for documented partners. Agreement across adjacent time blocks produced mixed recovery at equal review budgets. |
+
+## 6 Eight experiment families
+
+| Family | Intervention and result |
+|---|---|
+| 1. Firm identity | Correct labels, rotated labels and a shared calendar gave base AP of 1.000, 0.166 and 0.723. Synchronized source events removed the information contained in identity rotation. |
+| 2. Estimator baselines | On weak undirected links, the source score reached AP 0.787 versus 0.374 for the Phase A score, 0.585 for lag correlation and 0.586 for pairwise Granger-style scores. Sparse VAR reached 0.506 on the directed weak-edge task. |
+| 3. Information requirements | Reducing history from 450 to 150 sessions lowered base source-aware AP to 0.970. Leaving half the sources unshocked reduced AP to 0.496. With no events at a source, changes to its outgoing coefficients make no contribution to observed responses in the gated model. |
+| 4. Misspecification | Corrupted event dates and out-of-window delays reduced AP to 0.456 and 0.143. Additional regimes changed tail thickness, common factors and event overlap. |
+| 5. Direction and delay | Correct delay was recovered on all base links and 34.6% with corrupted dates. The strong-reciprocity setting weakened direction identification. |
+| 6. Uncertainty | Base planted edges entered the fixed selection budget in 96.4% of resamples versus 0.4% for absent edges. In the real resamples, known partners entered the top decile in 44.5% versus 26.0% for matched firms. We also used shifted event calendars and paired customer intervals. |
+| 7. Real-data development | The NVIDIA event pilot preceded tuning on pre-period-adjusted 2025 returns. Development selected market adjustment and a small event weight for the non-index blend. |
+| 8. Holdout and verification | Later dates, withheld customers or withheld suppliers defined the main holdouts. Separate checks used FY2026 links, independent customer disclosures and audited primary records for unfamiliar leads. |
+
+## 7 Interpretation
+
+An observed lead has two distinct evidentiary steps. Return association prioritizes a pair under a chosen universe and observation window. Independent commercial records establish the relationship and, where available, its direction, timing and materiality. The strongest evidence for event conditioning comes from controlled networks with known source excitation. In the available filing data, most of the useful ranking signal is already captured by market-adjusted correlation. Common factor removal, nonlinear tail isolation, finer daily timing, and external earnings dates each tested a plausible mechanism for improving this result. None yielded a repeatable recovery advantage across the evaluated networks.
+
+The main filing test samples publicly listed firms and favors substantial, named relationships. Annual disclosures measure a reporting period and can conceal within-year changes in ownership or exposure. The customer-side tests capture different commercial populations. Label coverage, sector overlap, reused cohorts and the small number of fully verified external event networks limit generalization. In practical use, the screen produces an ordered shortlist. Estimates of commercial precision require a defined verification protocol applied to a broader sample of leads and comparison pairs.
+
+## Reproduction
+
+The repository stores the acquisition requirements, archived datasets' checksums, exact experiment entry points and test output tables. To reproduce the main tables, follow the input and environment instructions, then run the simulation, the two 2025 filing experiments, the FY2026 overnight test and the summary script. The final command draws Figure 1 from the stored comparisons. [Input provenance and replication commands](DATA.md) · [Full research findings and case-level outputs](FINDINGS.md)
+
+```sh
+python -m experiments.recovery_limits
+python -m experiments.large_network
+python -m experiments.supplier_replication
+python -m experiments.overnight_links
+python -m experiments.summarize_link_tests
+python -m experiments.plot_manuscript_comparisons
+```
