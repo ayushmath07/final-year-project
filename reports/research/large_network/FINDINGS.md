@@ -25,7 +25,7 @@ The first test scored 242,556 ordered pairs among 493 covered securities. The se
 |---|---|
 | H1. Recover planted connections better than correlation | Supported in the source-triggered simulator. Across 20 base networks, source-aware average precision was 1.000 versus 0.138 for correlation. The real-data comparison above shows the advantage does not transfer directly. |
 | H2. Sensitivity to signal, shocks, density and noise | Partly supported. Weakening edges reduced source-aware AP to 0.759; rare events to 0.899; leaving half of sources unshocked to 0.496. Doubling edge count barely changed base AP, and heavy-tailed innovations gave 0.988. |
-| H3. Event conditioning adds predictive information | Supported under known localized propagation. No reliable incremental benefit was detected on the two real cohorts. Same-day and next-day event scores alone achieved matched win rates of 51.0% and 52.0% on the second test. |
+| H3. Event conditioning adds predictive information | Supported under known localized propagation. In filing-labeled cohorts, ordinary, dated and incremental tail-response variants have not shown a reliable gain over correlation. The fixed 10% incremental tail blend gained 1.4 percentage points in H2 2025 with a paired interval of −0.5 to +3.4 points, then lost 0.6 points in FY2026. The result for specific externally dated operating exposures varies by case. |
 | H4. Documented links rank above matched controls | Supported for the blended real-data screen in the non-index supplier cohort: 62.4%, 95% interval 53.6–70.8%. Correlation produced a similar result. Controls may contain genuine undocumented links. |
 | H5. Direction is recoverable under asymmetry | On one-way synthetic edges the stronger direction was recovered in 100% of base cases. Adding reverse effects at 90% of the forward strength reduced accuracy to 69.6%. A dated commercial link confirms neither price-transmission direction nor causation. |
 | H6. Stable edges contain more true connections | Supported in synthetic and bootstrap comparisons, with mixed chronological evidence. Synthetic true edges entered the selection budget in 96.4% of resamples versus 0.4% for absent edges. Documented partners reached the top decile in 44.5% of real-data resamples versus 26.0% for matched controls. Agreement across disjoint time blocks failed to improve known-link recovery at an equal review budget in 2025 and added one hit in FY2026. |
@@ -214,3 +214,22 @@ The four highest-priority FY2026 pairs outside the reference lists were fixed at
 Correlation alone also placed all three corroborated pairs in the top three in both blocks. Their sources establish the business ties. Their rankings supply little evidence for a distinct contribution from the shock component.
 
 Run `python -m experiments.chronological_link_stability` for the [full summary](chronological_stability_summary.csv), [window-level comparison](chronological_stability_windows.csv) and [frozen shortlist](chronological_stability_shortlist.csv). The [audit table](chronological_stability_audit.csv) carries the evidence record for each pair.
+
+## Incremental response beyond linear co-movement
+
+We fitted a two-standard-deviation hinge to the origin return. For each candidate and horizon, we measured the association with the hinge after removing the linear effect of the origin return from both variables. In the next-session model, we also removed the origin's return on the response date. In a planted example with 3,000 sessions, the new statistic scored the nonlinear same-session and next-session responses 0.611 and 0.627 at their true horizons. The corresponding pure linear responses scored 0.009 and 0.026. The regression test reproduces this separation. [Partial regression method](https://elischolar.library.yale.edu/cowles-discussion-paper-series/380/)
+
+In development on 69 links across 48 customers, the 25% tail blend had the highest matched win rate in the fixed grid. It led correlation by only 0.09 percentage points and placed 19 known suppliers in the top ten versus 24 for correlation. We saved its weight before running the two test cohorts (commit `1a3c5cb`). Both cohorts have been used in earlier experiments.
+
+| Method | H2 2025 win rate, 79 links | FY2026 win rate, 33 links | Top-ten hits, H2 2025 / FY2026 |
+|---|---:|---:|---:|
+| Correlation | 62.2% | 79.2% | 30 / 5 |
+| Existing daily blend | 62.4% | 77.3% | 30 / 3 |
+| Incremental tail alone | 56.3% | 51.3% | 10 / 0 |
+| Linear lag alone | 55.4% | 43.3% | 9 / 0 |
+| Fixed 10% incremental tail blend | 63.6% | 78.6% | 31 / 2 |
+| Development-selected 25% incremental tail blend | 61.3% | 76.6% | 25 / 1 |
+
+The 25% blend's paired differences versus correlation were −0.9 points in H2 2025 (95% customer-bootstrap interval −4.1 to +2.3) and −2.6 points in FY2026 (−7.3 to +1.0). The 10% blend's differences were +1.4 points (−0.5 to +3.4) and −0.6 points (−3.6 to +1.3). The six methods use the same archived controls within each analysis. Different cohort windows and candidate universes limit direct comparison between years. These results address whether a nonlinear stock-price response adds ranking information, even with the ordinary linear response removed. They do not establish an incremental advantage.
+
+Run `python -m experiments.incremental_shock_response` for the [test summary](incremental_shock_test_summary.csv) and [link-level results](incremental_shock_test_links.csv). The [development table](incremental_shock_development.csv) records every weight considered.
