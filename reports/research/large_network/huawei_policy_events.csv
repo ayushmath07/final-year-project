@@ -1,0 +1,6 @@
+year,event,comparisons,matched_win,suppliers_with_expected_sign,suppliers_with_returns,sector_matched_win
+2019,entity_listing,11,0.890909090909091,11,11,0.8727272727272729
+2019,limited_license,11,0.38181818181818183,6,11,0.4454545454545455
+2019,osaka_remarks,11,0.6363636363636365,6,11,0.6636363636363637
+2020,may_direct_product,10,0.4999999999999999,10,10,0.55
+2020,august_direct_product,10,0.61,8,10,0.6199999999999999

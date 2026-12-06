@@ -25,6 +25,8 @@ The 2025 supplier blend ranked 30 of 79 documented links in the top ten. Its pai
 
 In two supplier-fire case studies, Ford ranked higher after a later public report describing the production impact than immediately after the fire. Ford rose from 278th to 10th of 500 companies for the 2025 Novelis fire, and from 352nd to 266th of 504 for the 2018 Meridian Magnesium fire. Ford filings confirm its exposure in both cases. The two cases share a customer and were selected retrospectively. [Facility-fire findings](reports/research/large_network/FINDINGS.md#supplier-facility-fires-and-disclosure-timing)
 
+After the first 2019 Huawei restriction, the event score put seven of 11 documented suppliers in the top ten among 507 stocks. Later policy announcements gave weaker rankings. The initial result shows that an externally dated policy change can help surface verified suppliers in a particular episode. [Huawei findings](reports/research/large_network/FINDINGS.md#huawei-suppliers-and-us-export-restrictions)
+
 The evidence supports using stock returns to shortlist potential counterparties and using business records to confirm the tie. A direct commercial link and a delayed response to shared news can generate the same observed returns. The breadth of the filing tests has yet to establish a repeatable improvement from shock timing alone.
 
 - [Research manuscript](reports/research/large_network/MANUSCRIPT.md), including the six hypotheses and eight experiment families.
@@ -46,6 +48,7 @@ python -m experiments.download_supplier_prices
 python -m experiments.supplier_replication
 python -m experiments.uaw_strike_recovery --download
 python -m experiments.plant_disruption_recovery
+python -m experiments.huawei_policy_recovery
 ```
 
 For a new adjusted-close panel, run `python -m experiments.screen_company --help`. The screen accepts a `Date` column, ticker columns and a market benchmark, then returns ranked candidate counterparties.

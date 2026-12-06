@@ -133,3 +133,15 @@ The H1 2025 run selects and records the correlation blend weight. Use the second
 python -m experiments.shock_breadth_recovery --development
 python -m experiments.shock_breadth_recovery
 ```
+
+## Huawei export restriction benchmark
+
+The [event ledger](../../../data/real/huawei_policy_events.csv), [supplier exposure ledger](../../../data/real/huawei_supplier_exposure.csv) and [protocol](HUAWEI_PROTOCOL.md) were frozen in commit `917fcc0` before scoring prices. The benchmark uses the bulk prices and point-in-time index membership. Save the following three optional price supplements under `data/real/huawei_charts/` for the archived coverage. The [coverage table](huawei_policy_coverage.csv) records the raw snapshot hashes and the matched tickers. The two delisted-stock files run through April 1, 2020, giving Inphi and NeoPhotonics usable coverage in 2019. Finisar has no usable history in the sources inspected.
+
+| Local filename | Public source |
+|---|---|
+| `IPHI_kaggle.csv` | [Stock Market Dataset, Inphi](https://www.kaggle.com/api/v1/datasets/download/jacksoncrow/stock-market-dataset/stocks%2FIPHI.csv) |
+| `NPTN_kaggle.csv` | [Stock Market Dataset, NeoPhotonics](https://www.kaggle.com/api/v1/datasets/download/jacksoncrow/stock-market-dataset/stocks%2FNPTN.csv) |
+| `TSM.json` | [TSM adjusted-close chart](https://query1.finance.yahoo.com/v8/finance/chart/TSM?period1=1513728000&period2=1599782400&interval=1d) |
+
+For TSM, save the object at `chart.result[0]` from the response. Run `python -m experiments.huawei_policy_recovery` to produce the [summary](huawei_policy_summary.csv), [announcement comparisons](huawei_policy_events.csv), [rankings](huawei_policy_rankings.csv), [coverage](huawei_policy_coverage.csv), and [historical calendars](huawei_policy_placebo.csv).
