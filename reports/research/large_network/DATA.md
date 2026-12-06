@@ -109,3 +109,16 @@ Run `python -m experiments.uaw_strike_recovery --download` to fill the cache and
 The [facility event ledger](../../../data/real/plant_disruption_events.csv) and [protocol](PLANT_DISRUPTION_PROTOCOL.md) were fixed in commit `54b904d` before the local scoring run. Both episodes use the bulk adjusted-price panel and the stored point-in-time membership intervals. The candidate roster is fixed within each episode. For the market and empirical-tail variants, each two-session score is the signed sum of market-model residuals standardized using the prior calendar year. Historical comparison windows end before the physical incident.
 
 Run `python -m experiments.plant_disruption_recovery` to reproduce the [summary](plant_disruption_summary.csv), [rankings](plant_disruption_rankings.csv) and [prior-date comparisons](plant_disruption_placebo.csv).
+
+## Federal recall supplier benchmark
+
+The [DOT vehicle-campaign table](https://data.transportation.gov/Automobiles/Recalls-Data/6axg-epim/about_data) supplies the case universe and affected-unit counts. The [NHTSA campaign index](https://api.nhtsa.gov/safetyIssues/byNhtsaId?nhtsaId=25V274000) supplies original form URLs and load times. The focused register extract has SHA-256 `c814d93d0842090df869edb71ad925a549c7d78a5220d700efff63ded701e60f`. The separately downloaded full [post-2010 archive](https://static.nhtsa.gov/odi/ffdd/rcl/FLAT_RCL_POST_2010.zip) has SHA-256 `25d638a450aeb45a44c98a0ad744f38aa775fc77dd0730def40f04916e08f698`. The experiment reads the focused extract and original reports. The cohort records each report hash. The [price coverage table](recall_supplier_price_coverage.csv) records the price source and hash for each supplemental chart.
+
+The [case file](../../../data/real/recall_supplier_cohort.csv), [manual ticker crosswalk](../../../data/real/recall_supplier_labels.csv) and scoring code were committed at `f0471a0` before stock outcomes were examined. The SPY market calendar determines trading sessions. Times are converted to New York time, with the NYSE's early closing times for the study years. Common price coverage is required for both event windows and prior correlation. [Protocol](RECALL_PROTOCOL.md) · [NYSE calendar](https://ir.theice.com/press/news-details/2023/NYSE-Group-Announces-2024-2025-and-2026-Holiday-and-Early-Closings-Calendar/default.aspx)
+
+With the bulk price and membership inputs in place, use the commands below. The optional cohort reconstruction requires `pypdf`. Omit `--download` for a cached rerun. The scoring command uses the committed cohort and labels and can run by itself.
+
+```sh
+python -m experiments.recall_supplier_cohort --download
+python -m experiments.recall_supplier_recovery --download
+```

@@ -1,5 +1,6 @@
 """Rank independently identified component suppliers around recall filing and upload dates."""
 import argparse
+from hashlib import sha256
 
 import duckdb
 import numpy as np
@@ -9,7 +10,6 @@ import requests
 from experiments.boeing_grounding import prior_correlation
 from experiments.large_network import DATA, OUT
 from experiments.merger_decision_recovery import return_score
-from experiments.recall_supplier_cohort import SAMPLE
 from experiments.svb_deposit_recovery import chart_prices
 from src.link_screen import price_residuals
 
@@ -52,15 +52,16 @@ def price_panel(cases, download):
     }
     for ticker, years in sorted(required_years.items()):
         if ticker in prices and all(prices.loc[str(year), ticker].count() >= 231 for year in years):
-            sources[ticker] = "bulk prices"
+            sources[ticker] = {"source": "bulk prices", "sha256": ""}
             continue
         symbol = CHART_SYMBOLS.get(ticker, ticker)
         try:
             series = chart_prices(symbol, download, cache=PRICE_CACHE, start=start, end=end)
             prices[ticker] = series.reindex(prices.index)
-            sources[ticker] = f"Yahoo adjusted close ({symbol})"
+            checksum = sha256((PRICE_CACHE / f"{symbol}.json").read_bytes()).hexdigest()
+            sources[ticker] = {"source": f"Yahoo adjusted close ({symbol})", "sha256": checksum}
         except (OSError, requests.RequestException, ValueError, KeyError, IndexError, TypeError):
-            sources[ticker] = "unavailable supplement"
+            sources[ticker] = {"source": "unavailable supplement", "sha256": ""}
     return prices, sources
 
 
@@ -98,7 +99,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--download", action="store_true", help="fetch missing supplier-price charts")
     args = parser.parse_args()
-    source = pd.read_csv(SAMPLE)
+    source = pd.read_csv(DATA / "recall_supplier_cohort.csv")
     labels = pd.read_csv(DATA / "recall_supplier_labels.csv")
     cases = source.merge(labels, on="campaign", validate="one_to_many")
     if cases.empty or len(cases) != len(labels):
@@ -120,7 +121,12 @@ def main():
         calibration = log_returns.loc[str(year - 1)]
         for case in cohort.itertuples(index=False):
             check, result, full = score_case(case, market, calibration, membership, set(cohort.supplier))
-            coverage.append(dict(check, price_source=provenance[case.supplier]))
+            provenance_fields = {
+                f"{endpoint}_{key}": value
+                for endpoint in ("automaker", "supplier")
+                for key, value in provenance[getattr(case, endpoint)].items()
+            }
+            coverage.append(dict(check, **provenance_fields))
             if result is not None:
                 results.append(result)
                 rankings.append(full)

@@ -1,0 +1,15 @@
+campaign,year,automaker,supplier,family,receipt_session,upload_session,status,automaker_source,automaker_sha256,supplier_source,supplier_sha256
+24V635000,2024,F,ETN,ford_engine_valve,2024-08-26,2024-09-03,scored,bulk prices,,bulk prices,
+24V133000,2024,GM,MGA,gm_automated_braking,2024-02-22,2024-02-28,scored,bulk prices,,Yahoo adjusted close (MGA),39f5db961b208041c84692d5d33d03c1146fad0109481b280d45c7c8109d76cf
+24V554000,2024,TSLA,MGA,tesla_hood_latch,2024-07-24,2024-07-30,scored,bulk prices,,Yahoo adjusted close (MGA),39f5db961b208041c84692d5d33d03c1146fad0109481b280d45c7c8109d76cf
+25V572000,2025,F,MGA,magna_rear_camera,2025-09-04,2025-09-09,scored,bulk prices,,Yahoo adjusted close (MGA),39f5db961b208041c84692d5d33d03c1146fad0109481b280d45c7c8109d76cf
+25V695000,2025,F,MGA,magna_rear_camera,2025-10-14,2025-10-22,scored,bulk prices,,Yahoo adjusted close (MGA),39f5db961b208041c84692d5d33d03c1146fad0109481b280d45c7c8109d76cf
+25V455000,2025,F,PHIN,ford_fuel_pump,2025-07-07,2025-07-10,scored,bulk prices,,Yahoo adjusted close (PHIN),f8d18254e5fb5400d0fdd32b5d675e51674736b6bb27f4ec30610fe4809493c7
+25V540000,2025,F,VC,ford_instrument_cluster,2025-08-22,2025-08-27,scored,bulk prices,,Yahoo adjusted close (VC),804db7ebe759bfd4aaaf5b4b8289eb5a294afcbbe14984006383ec588b8d6be1
+25V686000,2025,F,MGA,magna_rear_camera,2025-10-13,2025-10-17,scored,bulk prices,,Yahoo adjusted close (MGA),39f5db961b208041c84692d5d33d03c1146fad0109481b280d45c7c8109d76cf
+25V274000,2025,GM,AXL,gm_connecting_rod,2025-04-25,2025-04-29,scored,bulk prices,,Yahoo adjusted close (DCH),bfd737cca59de2dee0df23f15e6ee054f8c6783b60dc40f78adb284c9419fabe
+25V433000,2025,GM,LEA,gm_parking_brake_wiring,2025-06-26,2025-07-01,scored,bulk prices,,Yahoo adjusted close (LEA),a8c09cacac5ba33c15132162404edce089ab4b03d69be6c455064c3762072996
+25V302000,2025,STLA,ALV,stellantis_airbag,2025-05-09,2025-07-01,scored,Yahoo adjusted close (STLA),0af6accd4792ff57cf6d1a655571b467309eb2e3fbe1601cd3c5855cfc195a02,Yahoo adjusted close (ALV),f879eb3111ada81057f5cd7cad0850ae8ff2ea904abc3484be3ef096e8f59b6e
+25V552000,2025,STLA,MGA,magna_rear_camera,2025-08-26,2025-09-02,scored,Yahoo adjusted close (STLA),0af6accd4792ff57cf6d1a655571b467309eb2e3fbe1601cd3c5855cfc195a02,Yahoo adjusted close (MGA),39f5db961b208041c84692d5d33d03c1146fad0109481b280d45c7c8109d76cf
+25V593000,2025,STLA,CPS,stellantis_door_trim,2025-09-11,2025-09-17,scored,Yahoo adjusted close (STLA),0af6accd4792ff57cf6d1a655571b467309eb2e3fbe1601cd3c5855cfc195a02,Yahoo adjusted close (CPS),b4d8e753127e233294b13038f66277d808392dc6a550553604959a7b804470bc
+25V658000,2025,TSLA,LEA,tesla_reverse_light,2025-10-02,2025-10-07,scored,bulk prices,,Yahoo adjusted close (LEA),a8c09cacac5ba33c15132162404edce089ab4b03d69be6c455064c3762072996
