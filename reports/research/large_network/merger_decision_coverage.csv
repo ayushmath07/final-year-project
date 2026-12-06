@@ -1,0 +1,13 @@
+acquirer,target,decision_date,status
+ELV,CI,2017-02-08,scored
+IBM,RHT,2019-06-27,scored
+AON,WTW,2021-07-09,scored
+SPGI,INFO,2021-10-22,bulk prices unavailable for INFO
+AMD,XLNX,2022-01-27,scored
+MSFT,ATVI,2023-04-26,scored
+MSFT,ATVI,2023-07-10,scored
+AVGO,VMW,2023-07-12,bulk prices unavailable for VMW
+JBLU,SAVE,2024-01-16,bulk prices unavailable for JBLU and SAVE
+TPR,CPRI,2024-10-24,scored
+KR,ACI,2024-12-10,bulk prices unavailable for ACI
+HPE,JNPR,2025-06-28,scored
