@@ -1,0 +1,13 @@
+acquirer,target,decision_date,target_sign,decision,source,identity_source
+ELV,CI,2017-02-08,-1,US district court blocked Anthem acquisition,https://www.justice.gov/archives/opa/pr/us-district-court-blocks-anthem-s-acquisition-cigna,https://www.sec.gov/Archives/edgar/data/1156039/000115603923000007/elv-20221231.htm
+IBM,RHT,2019-06-27,1,European Commission cleared acquisition,https://ec.europa.eu/competition/mergers/cases/decisions/m9205_1200_3.pdf,
+AON,WTW,2021-07-09,1,European Commission cleared subject to conditions,https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=OJ%3AC_202404363,https://www.sec.gov/Archives/edgar/data/1140536/000119312522004045/d267396d8k.htm
+SPGI,INFO,2021-10-22,1,European Commission cleared subject to conditions,https://ec.europa.eu/competition/mergers/cases1/202205/M_10108_8144504_4178_3.pdf,
+AMD,XLNX,2022-01-27,1,Chinese regulator cleared acquisition,https://www.sec.gov/Archives/edgar/data/743988/000110465922008075/tm224631d1_8k.htm,
+MSFT,ATVI,2023-04-26,-1,UK CMA prohibited initial transaction,https://www.gov.uk/guidance/the-cma-investigation-into-the-microsoft-and-activision-blizzard-merger,
+MSFT,ATVI,2023-07-10,1,US district court denied preliminary injunction,https://www.govinfo.gov/app/details/USCOURTS-cand-3_23-cv-02880/USCOURTS-cand-3_23-cv-02880-0,
+AVGO,VMW,2023-07-12,1,European Commission cleared subject to conditions,https://ec.europa.eu/newsroom/comp/items/795540/en,
+JBLU,SAVE,2024-01-16,-1,US district court blocked proposed merger,https://www.justice.gov/atr/case/us-and-plaintiff-states-v-jetblue-airways-corporation-and-spirit-airlines-inc,
+TPR,CPRI,2024-10-24,-1,US district court granted preliminary injunction,https://www.sec.gov/Archives/edgar/data/1530721/000153072125000015/cpri-20241228.htm,
+KR,ACI,2024-12-10,-1,US district court granted preliminary injunction,https://www.govinfo.gov/app/details/USCOURTS-ord-3_24-cv-00347/USCOURTS-ord-3_24-cv-00347-7/context,
+HPE,JNPR,2025-06-28,1,US DOJ settlement allowed merger to continue,https://www.justice.gov/opa/pr/justice-department-requires-divestitures-and-licensing-commitments-hpes-acquisition-juniper,
