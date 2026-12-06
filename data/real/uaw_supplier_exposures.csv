@@ -1,0 +1,9 @@
+supplier,name,period_end,ford_pct,stellantis_pct,gm_pct,source_url,section
+ADNT,Adient,2022-09-30,,12,,https://www.sec.gov/Archives/edgar/data/1670541/000167054122000118/adnt-20220930.htm,Customers
+ALV,Autoliv,2022-12-31,8,11,7,https://www.sec.gov/Archives/edgar/data/1034670/000119312523040806/d432655dars.pdf#page=110,Dependence on Customers
+APTV,Aptiv,2022-12-31,8,9,9,https://www.sec.gov/Archives/edgar/data/1521332/000152133223000013/R36.htm,Major Customers
+AXL,American Axle,2022-12-31,12,18,40,https://www.sec.gov/Archives/edgar/data/1062231/000106223123000016/axl-20221231.htm,Customers
+DAN,Dana,2022-12-31,19,11,,https://www.sec.gov/Archives/edgar/data/26780/000143774923003931/dan20221231_10k.htm,Customer Dependence (Stellantis via directed supply)
+LEA,Lear,2022-12-31,13.5,10.3,20.2,https://www.sec.gov/Archives/edgar/data/842162/000084216223000011/lear-20221231.htm,Percentage of revenues from major customers
+MGA,Magna International,2022-12-31,13,13,16,https://www.sec.gov/Archives/edgar/data/749098/000119312523087951/d407682dex11.pdf#page=28,Major Customers
+STRT,Strattec,2023-07-02,20,16,30,https://www.sec.gov/Archives/edgar/data/933034/000095017023046852/strt-20230702.htm,Sales and Receivable Concentration
