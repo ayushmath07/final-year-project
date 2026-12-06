@@ -1,0 +1,17 @@
+sample,customer,supplier,rank,reported_by,fiscal_year,share,basis,filing_url
+top_eight,CCL,OSW,1.0,OSW,2025,0.396,revenue,https://www.sec.gov/Archives/edgar/data/1758488/000119312526062456/osw-20251231.htm
+top_eight,CVX,MUR,1.0,MUR,2025,0.19,revenue,https://www.sec.gov/Archives/edgar/data/717423/000162828026011709/mur-20251231.htm
+top_eight,HSIC,NVST,1.0,NVST,2025,0.12,revenue,https://www.sec.gov/Archives/edgar/data/1757073/000175707326000011/nvst-20251231.htm
+top_eight,MPC,CHRD,1.0,CHRD,2025,0.12,revenue,https://www.sec.gov/Archives/edgar/data/1486159/000148615926000005/chrd-20251231.htm
+top_eight,RCL,OSW,1.0,OSW,2025,0.282,revenue,https://www.sec.gov/Archives/edgar/data/1758488/000119312526062456/osw-20251231.htm
+top_eight,XOM,MUR,1.5,MUR,2025,0.12,revenue,https://www.sec.gov/Archives/edgar/data/717423/000162828026011709/mur-20251231.htm
+top_eight,ADNT,THRM,2.0,THRM,2025,0.11,revenue,https://www.sec.gov/Archives/edgar/data/903129/000119312526059602/thrm-20251231.htm
+top_eight,AMZN,NWL,2.0,NWL,2025,0.17,revenue,https://www.sec.gov/Archives/edgar/data/814453/000081445326000008/nwl-20251231.htm
+hash_sample,CAH,BHC,51.0,BHC,2025,0.14,revenue,https://www.sec.gov/Archives/edgar/data/885590/000088559026000023/bhc-20251231.htm
+hash_sample,VLO,SD,12.0,SD,2025,0.1381,revenue,https://www.sec.gov/Archives/edgar/data/1349436/000162828026015318/sd-20251231.htm
+hash_sample,ABBV,IRWD,119.0,IRWD,2025,1.0,revenue,https://www.sec.gov/Archives/edgar/data/1446847/000110465926020489/irwd-20251231x10k.htm
+hash_sample,RTX,DCO,2.0,DCO,2025,0.179,revenue,https://www.sec.gov/Archives/edgar/data/30305/000162828026011952/dco-20251231.htm
+hash_sample,SHEL,RIG,10.0,RIG,2025,0.22,revenue,https://www.sec.gov/Archives/edgar/data/1451505/000145150526000018/rig-20251231x10k.htm
+hash_sample,ET,HPK,50.0,HPK,2025,0.08,revenue,https://www.sec.gov/Archives/edgar/data/1792849/000143774926007770/hpe20251231_10k.htm
+hash_sample,PMT,PFSI,5.0,PFSI,2025,0.09,revenue,https://www.sec.gov/Archives/edgar/data/1745916/000110465926018142/pfsi-20251231x10k.htm
+hash_sample,AVT,POWI,13.0,POWI,2025,0.32,revenue,https://www.sec.gov/Archives/edgar/data/833640/000083364026000037/powi-20251231x10k.htm
