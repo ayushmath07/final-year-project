@@ -5,6 +5,7 @@ import pytest
 pytest.importorskip("duckdb")
 from experiments.incremental_shock_response import tail_scores
 from experiments.large_network import scores
+from experiments.reference_factor_recovery import factor_scores, standard_residual
 from experiments.supplier_replication import profiles
 
 
@@ -46,3 +47,20 @@ def test_incremental_shock_score_recovers_planted_nonlinear_delay():
 
     sample["origin"] = origin.clip(-1, 1)
     assert tail_scores(sample, "origin", 0).eq(0).all()
+
+
+def test_reference_factor_fit_uses_only_calibration_observations():
+    rng = np.random.default_rng(72)
+    shared = rng.normal(size=270)
+    reference = pd.DataFrame(shared[:, None] + rng.normal(0, 0.1, (270, 14)))
+    calibration = np.arange(len(reference)) < 240
+    factors = factor_scores(reference, calibration, 1)
+    outcome = pd.Series(2 * shared + rng.normal(0, 0.2, len(shared)))
+    residual = standard_residual(outcome, factors, calibration)
+    assert abs(np.corrcoef(shared[240:], residual[240:])[0, 1]) < 0.30
+
+    shifted = reference.copy()
+    shifted.iloc[-1, :8] += 10_000
+    later_factors = factor_scores(shifted, calibration, 1)
+    np.testing.assert_allclose(factors[:-1], later_factors[:-1])
+    assert not np.allclose(factors[-1], later_factors[-1])

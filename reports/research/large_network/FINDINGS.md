@@ -260,3 +260,21 @@ Four records required refinements. Chord's 12% share from Marathon Petroleum's s
 In the eight-pair hash sample, the blend placed three verified links in the top ten and won 57.1% of its matched comparisons. Correlation won 61.4%. Keeping only the seven directional supplier or service links in that group gave 63.7% and 68.6%, respectively. The audit distinguishes licensing and collaboration revenue, product sales and total revenue for future comparisons of exposure magnitude.
 
 Run `python -m experiments.freeze_filing_label_audit --summarize` to check the audit against the frozen sample and regenerate the [summary](filing_label_audit_summary.csv).
+
+## Removing common moves learned from other stocks
+
+We tested whether common exposures were masking useful pair-specific responses. The adjustment estimates principal components of standardized market residuals from reference stocks. Both companies being scored are excluded from the reference panel. Fit weights, coefficients and residual scales on the preceding year, then use the reference stocks' contemporaneous returns to measure the common moves during the test period. A synthetic check confirmed that a future return can change that day's factor score without shifting the fitted historical factor scores. [Connor and Korajczyk on statistical factors in asset returns](https://www.kellogg.northwestern.edu/faculty/korajczyk/htm/ConnorKorajczykJFE1988.htm)
+
+H1 2025 development selected the original market-only adjustment (71.5% matched wins) over three additional factors (65.4%) and ten (62.7%). This choice was saved before running the holdouts (commit `8f8220a`). Each holdout used the same filing labels, candidate universe and matched firms across adjustments. Test cohorts were reused from earlier experiments.
+
+| Adjustment for the 90% correlation and 10% event blend | H2 2025 matched win rate | FY2026 matched win rate | Top-ten hits, H2 2025 / FY2026 |
+|---|---:|---:|---:|
+| Market only | 62.4% | 77.3% | 30 / 3 |
+| Market and sector ETF | 57.1% | 72.3% | 20 / 2 |
+| Market and three reference factors | 60.6% | 72.2% | 28 / 2 |
+| Market and ten reference factors | 60.2% | 71.1% | 20 / 2 |
+| Market-adjusted correlation alone | 62.2% | 79.2% | 30 / 5 |
+
+FY2026 event-only wins rose from 47.1% with market adjustment to 55.8% with ten additional factors and 58.8% with the sector ETF. The blended ten-factor score was 8.1 points below market-adjusted correlation in FY2026 (95% paired customer-bootstrap interval −12.8 to −3.6 points). The H2 2025 difference was −1.9 points (−8.0 to +4.5). Common variation appears useful for ranking this filing sample. Shared industry risk and real relationships can both contribute to that variation. The adjustment does not fully disentangle the two.
+
+Run `python -m experiments.reference_factor_recovery` for the [test summary](reference_factor_test_summary.csv) and [link-level scores](reference_factor_test_links.csv). The [development results](reference_factor_development.csv) preserve the factor selection.

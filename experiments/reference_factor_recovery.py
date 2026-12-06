@@ -91,6 +91,8 @@ def score_origin(view, groups, names, origin, start, end, adjustment):
         scores["shocks"] = int(panel[origin].abs().ge(2).sum())
         pieces.append(scores)
     components = pd.concat(pieces).dropna()
+    if len(components) != len(names):
+        raise ValueError(f"incomplete candidate scores for {origin} with {adjustment} adjustment")
     pct = components[["corr", "instant", "lag"]].rank(pct=True)
     event = (pct.instant + pct.lag) / 2
     return pd.DataFrame({"corr": components["corr"], "event": event,
