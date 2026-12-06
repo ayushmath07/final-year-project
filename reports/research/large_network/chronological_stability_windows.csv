@@ -1,0 +1,657 @@
+cohort,customer,end,days,method,rule,candidates,labels,covered_labels,leads,documented_hits
+2025 H2,AAL,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,AAL,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,AAL,2025-12-31,128,blend,both_top_10,146,1,1,2,0
+2025 H2,AAL,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,0
+2025 H2,AAL,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,AAL,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,AAL,2025-12-31,128,corr,both_top_10,146,1,1,3,0
+2025 H2,AAL,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,3,0
+2025 H2,AAPL,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,AAPL,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,AAPL,2025-12-31,128,blend,both_top_10,146,1,1,0,0
+2025 H2,AAPL,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,0,0
+2025 H2,AAPL,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,AAPL,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,AAPL,2025-12-31,128,corr,both_top_10,146,1,1,0,0
+2025 H2,AAPL,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,0,0
+2025 H2,ABBV,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,ABBV,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,ABBV,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,ABBV,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,ABBV,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,ABBV,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,ABBV,2025-12-31,128,corr,both_top_10,146,1,1,2,0
+2025 H2,ABBV,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,0
+2025 H2,ADNT,2025-12-31,128,blend,full_top_10,145,1,1,10,1
+2025 H2,ADNT,2025-12-31,128,blend,stable_top_10,145,1,1,10,1
+2025 H2,ADNT,2025-12-31,128,blend,both_top_10,145,1,1,2,1
+2025 H2,ADNT,2025-12-31,128,blend,full_matched_to_agreement,145,1,1,2,1
+2025 H2,ADNT,2025-12-31,128,corr,full_top_10,145,1,1,10,1
+2025 H2,ADNT,2025-12-31,128,corr,stable_top_10,145,1,1,10,1
+2025 H2,ADNT,2025-12-31,128,corr,both_top_10,145,1,1,2,1
+2025 H2,ADNT,2025-12-31,128,corr,full_matched_to_agreement,145,1,1,2,1
+2025 H2,AMZN,2025-12-31,128,blend,full_top_10,146,3,3,10,1
+2025 H2,AMZN,2025-12-31,128,blend,stable_top_10,146,3,3,10,1
+2025 H2,AMZN,2025-12-31,128,blend,both_top_10,146,3,3,1,0
+2025 H2,AMZN,2025-12-31,128,blend,full_matched_to_agreement,146,3,3,1,0
+2025 H2,AMZN,2025-12-31,128,corr,full_top_10,146,3,3,10,1
+2025 H2,AMZN,2025-12-31,128,corr,stable_top_10,146,3,3,10,1
+2025 H2,AMZN,2025-12-31,128,corr,both_top_10,146,3,3,2,0
+2025 H2,AMZN,2025-12-31,128,corr,full_matched_to_agreement,146,3,3,2,1
+2025 H2,AVT,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,AVT,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,AVT,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,AVT,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,AVT,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,AVT,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,AVT,2025-12-31,128,corr,both_top_10,146,1,1,3,0
+2025 H2,AVT,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,3,0
+2025 H2,AZN,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,AZN,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,AZN,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,AZN,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,AZN,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,AZN,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,AZN,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,AZN,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,BA,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,BA,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,BA,2025-12-31,128,blend,both_top_10,146,1,1,0,0
+2025 H2,BA,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,0,0
+2025 H2,BA,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,BA,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,BA,2025-12-31,128,corr,both_top_10,146,1,1,0,0
+2025 H2,BA,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,0,0
+2025 H2,BKNG,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,BKNG,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,BKNG,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,BKNG,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,BKNG,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,BKNG,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,BKNG,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,BKNG,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,BMO,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,BMO,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,BMO,2025-12-31,128,blend,both_top_10,146,1,1,2,0
+2025 H2,BMO,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,0
+2025 H2,BMO,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,BMO,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,BMO,2025-12-31,128,corr,both_top_10,146,1,1,2,0
+2025 H2,BMO,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,0
+2025 H2,BP,2025-12-31,128,blend,full_top_10,146,2,2,10,1
+2025 H2,BP,2025-12-31,128,blend,stable_top_10,146,2,2,10,0
+2025 H2,BP,2025-12-31,128,blend,both_top_10,146,2,2,7,0
+2025 H2,BP,2025-12-31,128,blend,full_matched_to_agreement,146,2,2,7,1
+2025 H2,BP,2025-12-31,128,corr,full_top_10,146,2,2,10,1
+2025 H2,BP,2025-12-31,128,corr,stable_top_10,146,2,2,10,1
+2025 H2,BP,2025-12-31,128,corr,both_top_10,146,2,2,7,0
+2025 H2,BP,2025-12-31,128,corr,full_matched_to_agreement,146,2,2,7,0
+2025 H2,CAH,2025-12-31,128,blend,full_top_10,146,5,5,10,0
+2025 H2,CAH,2025-12-31,128,blend,stable_top_10,146,5,5,10,0
+2025 H2,CAH,2025-12-31,128,blend,both_top_10,146,5,5,2,0
+2025 H2,CAH,2025-12-31,128,blend,full_matched_to_agreement,146,5,5,2,0
+2025 H2,CAH,2025-12-31,128,corr,full_top_10,146,5,5,10,0
+2025 H2,CAH,2025-12-31,128,corr,stable_top_10,146,5,5,10,0
+2025 H2,CAH,2025-12-31,128,corr,both_top_10,146,5,5,2,0
+2025 H2,CAH,2025-12-31,128,corr,full_matched_to_agreement,146,5,5,2,0
+2025 H2,CCL,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,CCL,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,CCL,2025-12-31,128,blend,both_top_10,146,1,1,2,1
+2025 H2,CCL,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,1
+2025 H2,CCL,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,CCL,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,CCL,2025-12-31,128,corr,both_top_10,146,1,1,1,1
+2025 H2,CCL,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,1
+2025 H2,CMCSA,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,CMCSA,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,CMCSA,2025-12-31,128,blend,both_top_10,146,1,1,2,0
+2025 H2,CMCSA,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,0
+2025 H2,CMCSA,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,CMCSA,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,CMCSA,2025-12-31,128,corr,both_top_10,146,1,1,5,0
+2025 H2,CMCSA,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,5,0
+2025 H2,COP,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,COP,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,COP,2025-12-31,128,blend,both_top_10,146,1,1,8,1
+2025 H2,COP,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,8,1
+2025 H2,COP,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,COP,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,COP,2025-12-31,128,corr,both_top_10,146,1,1,8,1
+2025 H2,COP,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,8,1
+2025 H2,COR,2025-12-31,128,blend,full_top_10,146,4,4,10,0
+2025 H2,COR,2025-12-31,128,blend,stable_top_10,146,4,4,10,0
+2025 H2,COR,2025-12-31,128,blend,both_top_10,146,4,4,3,0
+2025 H2,COR,2025-12-31,128,blend,full_matched_to_agreement,146,4,4,3,0
+2025 H2,COR,2025-12-31,128,corr,full_top_10,146,4,4,10,0
+2025 H2,COR,2025-12-31,128,corr,stable_top_10,146,4,4,10,0
+2025 H2,COR,2025-12-31,128,corr,both_top_10,146,4,4,2,0
+2025 H2,COR,2025-12-31,128,corr,full_matched_to_agreement,146,4,4,2,0
+2025 H2,CVX,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,CVX,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,CVX,2025-12-31,128,blend,both_top_10,146,1,1,7,1
+2025 H2,CVX,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,7,1
+2025 H2,CVX,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,CVX,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,CVX,2025-12-31,128,corr,both_top_10,146,1,1,7,1
+2025 H2,CVX,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,7,1
+2025 H2,DAL,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,DAL,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,DAL,2025-12-31,128,blend,both_top_10,146,1,1,2,0
+2025 H2,DAL,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,0
+2025 H2,DAL,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,DAL,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,DAL,2025-12-31,128,corr,both_top_10,146,1,1,2,0
+2025 H2,DAL,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,0
+2025 H2,DE,2025-12-31,128,blend,full_top_10,146,2,2,10,1
+2025 H2,DE,2025-12-31,128,blend,stable_top_10,146,2,2,10,0
+2025 H2,DE,2025-12-31,128,blend,both_top_10,146,2,2,2,0
+2025 H2,DE,2025-12-31,128,blend,full_matched_to_agreement,146,2,2,2,0
+2025 H2,DE,2025-12-31,128,corr,full_top_10,146,2,2,10,1
+2025 H2,DE,2025-12-31,128,corr,stable_top_10,146,2,2,10,0
+2025 H2,DE,2025-12-31,128,corr,both_top_10,146,2,2,0,0
+2025 H2,DE,2025-12-31,128,corr,full_matched_to_agreement,146,2,2,0,0
+2025 H2,EPD,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,EPD,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,EPD,2025-12-31,128,blend,both_top_10,146,1,1,3,0
+2025 H2,EPD,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,3,0
+2025 H2,EPD,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,EPD,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,EPD,2025-12-31,128,corr,both_top_10,146,1,1,2,0
+2025 H2,EPD,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,0
+2025 H2,EQNR,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,EQNR,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,EQNR,2025-12-31,128,blend,both_top_10,146,1,1,7,0
+2025 H2,EQNR,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,7,0
+2025 H2,EQNR,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,EQNR,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,EQNR,2025-12-31,128,corr,both_top_10,146,1,1,7,0
+2025 H2,EQNR,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,7,0
+2025 H2,ET,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,ET,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,ET,2025-12-31,128,blend,both_top_10,146,1,1,3,0
+2025 H2,ET,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,3,0
+2025 H2,ET,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,ET,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,ET,2025-12-31,128,corr,both_top_10,146,1,1,3,0
+2025 H2,ET,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,3,0
+2025 H2,EXPE,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,EXPE,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,EXPE,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,EXPE,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,EXPE,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,EXPE,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,EXPE,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,EXPE,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,F,2025-12-31,128,blend,full_top_10,146,2,2,10,1
+2025 H2,F,2025-12-31,128,blend,stable_top_10,146,2,2,10,1
+2025 H2,F,2025-12-31,128,blend,both_top_10,146,2,2,2,0
+2025 H2,F,2025-12-31,128,blend,full_matched_to_agreement,146,2,2,2,0
+2025 H2,F,2025-12-31,128,corr,full_top_10,146,2,2,10,2
+2025 H2,F,2025-12-31,128,corr,stable_top_10,146,2,2,10,1
+2025 H2,F,2025-12-31,128,corr,both_top_10,146,2,2,2,0
+2025 H2,F,2025-12-31,128,corr,full_matched_to_agreement,146,2,2,2,0
+2025 H2,GILD,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,GILD,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,GILD,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,GILD,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,GILD,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,GILD,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,GILD,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,GILD,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,GM,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,GM,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,GM,2025-12-31,128,blend,both_top_10,146,1,1,4,0
+2025 H2,GM,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,4,0
+2025 H2,GM,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,GM,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,GM,2025-12-31,128,corr,both_top_10,146,1,1,2,0
+2025 H2,GM,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,0
+2025 H2,GOOGL,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,GOOGL,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,GOOGL,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,GOOGL,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,GOOGL,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,GOOGL,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,GOOGL,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,GOOGL,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,HSIC,2025-12-31,128,blend,full_top_10,146,2,2,10,2
+2025 H2,HSIC,2025-12-31,128,blend,stable_top_10,146,2,2,10,2
+2025 H2,HSIC,2025-12-31,128,blend,both_top_10,146,2,2,2,1
+2025 H2,HSIC,2025-12-31,128,blend,full_matched_to_agreement,146,2,2,2,1
+2025 H2,HSIC,2025-12-31,128,corr,full_top_10,146,2,2,10,2
+2025 H2,HSIC,2025-12-31,128,corr,stable_top_10,146,2,2,10,2
+2025 H2,HSIC,2025-12-31,128,corr,both_top_10,146,2,2,2,1
+2025 H2,HSIC,2025-12-31,128,corr,full_matched_to_agreement,146,2,2,2,1
+2025 H2,LEA,2025-12-31,128,blend,full_top_10,145,1,1,10,1
+2025 H2,LEA,2025-12-31,128,blend,stable_top_10,145,1,1,10,1
+2025 H2,LEA,2025-12-31,128,blend,both_top_10,145,1,1,3,0
+2025 H2,LEA,2025-12-31,128,blend,full_matched_to_agreement,145,1,1,3,0
+2025 H2,LEA,2025-12-31,128,corr,full_top_10,145,1,1,10,1
+2025 H2,LEA,2025-12-31,128,corr,stable_top_10,145,1,1,10,1
+2025 H2,LEA,2025-12-31,128,corr,both_top_10,145,1,1,4,0
+2025 H2,LEA,2025-12-31,128,corr,full_matched_to_agreement,145,1,1,4,0
+2025 H2,MCK,2025-12-31,128,blend,full_top_10,146,5,5,10,0
+2025 H2,MCK,2025-12-31,128,blend,stable_top_10,146,5,5,10,0
+2025 H2,MCK,2025-12-31,128,blend,both_top_10,146,5,5,1,0
+2025 H2,MCK,2025-12-31,128,blend,full_matched_to_agreement,146,5,5,1,0
+2025 H2,MCK,2025-12-31,128,corr,full_top_10,146,5,5,10,0
+2025 H2,MCK,2025-12-31,128,corr,stable_top_10,146,5,5,10,0
+2025 H2,MCK,2025-12-31,128,corr,both_top_10,146,5,5,1,0
+2025 H2,MCK,2025-12-31,128,corr,full_matched_to_agreement,146,5,5,1,0
+2025 H2,MPC,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,MPC,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,MPC,2025-12-31,128,blend,both_top_10,146,1,1,5,1
+2025 H2,MPC,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,5,1
+2025 H2,MPC,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,MPC,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,MPC,2025-12-31,128,corr,both_top_10,146,1,1,6,1
+2025 H2,MPC,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,6,1
+2025 H2,MRNA,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,MRNA,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,MRNA,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,MRNA,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,MRNA,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,MRNA,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,MRNA,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,MRNA,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,MSFT,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,MSFT,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,MSFT,2025-12-31,128,blend,both_top_10,146,1,1,2,0
+2025 H2,MSFT,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,0
+2025 H2,MSFT,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,MSFT,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,MSFT,2025-12-31,128,corr,both_top_10,146,1,1,2,0
+2025 H2,MSFT,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,0
+2025 H2,NCLH,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,NCLH,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,NCLH,2025-12-31,128,blend,both_top_10,146,1,1,2,0
+2025 H2,NCLH,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,0
+2025 H2,NCLH,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,NCLH,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,NCLH,2025-12-31,128,corr,both_top_10,146,1,1,2,1
+2025 H2,NCLH,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,1
+2025 H2,NOC,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,NOC,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,NOC,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,NOC,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,NOC,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,NOC,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,NOC,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,NOC,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,PAA,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,PAA,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,PAA,2025-12-31,128,blend,both_top_10,146,1,1,5,0
+2025 H2,PAA,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,5,0
+2025 H2,PAA,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,PAA,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,PAA,2025-12-31,128,corr,both_top_10,146,1,1,5,0
+2025 H2,PAA,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,5,0
+2025 H2,PBR,2025-12-31,128,blend,full_top_10,146,2,2,10,1
+2025 H2,PBR,2025-12-31,128,blend,stable_top_10,146,2,2,10,1
+2025 H2,PBR,2025-12-31,128,blend,both_top_10,146,2,2,5,0
+2025 H2,PBR,2025-12-31,128,blend,full_matched_to_agreement,146,2,2,5,1
+2025 H2,PBR,2025-12-31,128,corr,full_top_10,146,2,2,10,2
+2025 H2,PBR,2025-12-31,128,corr,stable_top_10,146,2,2,10,2
+2025 H2,PBR,2025-12-31,128,corr,both_top_10,146,2,2,5,0
+2025 H2,PBR,2025-12-31,128,corr,full_matched_to_agreement,146,2,2,5,0
+2025 H2,PCAR,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,PCAR,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,PCAR,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,PCAR,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,PCAR,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,PCAR,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,PCAR,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,PCAR,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,PMT,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,PMT,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,PMT,2025-12-31,128,blend,both_top_10,146,1,1,4,1
+2025 H2,PMT,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,4,0
+2025 H2,PMT,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,PMT,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,PMT,2025-12-31,128,corr,both_top_10,146,1,1,4,1
+2025 H2,PMT,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,4,1
+2025 H2,PSX,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,PSX,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,PSX,2025-12-31,128,blend,both_top_10,146,1,1,7,1
+2025 H2,PSX,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,7,1
+2025 H2,PSX,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,PSX,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,PSX,2025-12-31,128,corr,both_top_10,146,1,1,7,1
+2025 H2,PSX,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,7,1
+2025 H2,QCOM,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,QCOM,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,QCOM,2025-12-31,128,blend,both_top_10,146,1,1,2,0
+2025 H2,QCOM,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,0
+2025 H2,QCOM,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,QCOM,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,QCOM,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,QCOM,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,RCL,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,RCL,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,RCL,2025-12-31,128,blend,both_top_10,146,1,1,2,1
+2025 H2,RCL,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,1
+2025 H2,RCL,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,RCL,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,RCL,2025-12-31,128,corr,both_top_10,146,1,1,2,1
+2025 H2,RCL,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,1
+2025 H2,RTX,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,RTX,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,RTX,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,RTX,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,RTX,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,RTX,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,RTX,2025-12-31,128,corr,both_top_10,146,1,1,2,1
+2025 H2,RTX,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,2,1
+2025 H2,SHEL,2025-12-31,128,blend,full_top_10,146,3,3,10,3
+2025 H2,SHEL,2025-12-31,128,blend,stable_top_10,146,3,3,10,2
+2025 H2,SHEL,2025-12-31,128,blend,both_top_10,146,3,3,6,1
+2025 H2,SHEL,2025-12-31,128,blend,full_matched_to_agreement,146,3,3,6,1
+2025 H2,SHEL,2025-12-31,128,corr,full_top_10,146,3,3,10,2
+2025 H2,SHEL,2025-12-31,128,corr,stable_top_10,146,3,3,10,1
+2025 H2,SHEL,2025-12-31,128,corr,both_top_10,146,3,3,6,1
+2025 H2,SHEL,2025-12-31,128,corr,full_matched_to_agreement,146,3,3,6,1
+2025 H2,SNEX,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,SNEX,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,SNEX,2025-12-31,128,blend,both_top_10,146,1,1,0,0
+2025 H2,SNEX,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,0,0
+2025 H2,SNEX,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,SNEX,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,SNEX,2025-12-31,128,corr,both_top_10,146,1,1,0,0
+2025 H2,SNEX,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,0,0
+2025 H2,SNY,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,SNY,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,SNY,2025-12-31,128,blend,both_top_10,146,1,1,0,0
+2025 H2,SNY,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,0,0
+2025 H2,SNY,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,SNY,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,SNY,2025-12-31,128,corr,both_top_10,146,1,1,0,0
+2025 H2,SNY,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,0,0
+2025 H2,STLA,2025-12-31,128,blend,full_top_10,146,2,2,10,0
+2025 H2,STLA,2025-12-31,128,blend,stable_top_10,146,2,2,10,0
+2025 H2,STLA,2025-12-31,128,blend,both_top_10,146,2,2,1,0
+2025 H2,STLA,2025-12-31,128,blend,full_matched_to_agreement,146,2,2,1,0
+2025 H2,STLA,2025-12-31,128,corr,full_top_10,146,2,2,10,0
+2025 H2,STLA,2025-12-31,128,corr,stable_top_10,146,2,2,10,0
+2025 H2,STLA,2025-12-31,128,corr,both_top_10,146,2,2,1,0
+2025 H2,STLA,2025-12-31,128,corr,full_matched_to_agreement,146,2,2,1,0
+2025 H2,SU,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,SU,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,SU,2025-12-31,128,blend,both_top_10,146,1,1,6,0
+2025 H2,SU,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,6,0
+2025 H2,SU,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,SU,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,SU,2025-12-31,128,corr,both_top_10,146,1,1,6,0
+2025 H2,SU,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,6,0
+2025 H2,T,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,T,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,T,2025-12-31,128,blend,both_top_10,146,1,1,2,0
+2025 H2,T,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,2,0
+2025 H2,T,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,T,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,T,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,T,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,TM,2025-12-31,128,blend,full_top_10,146,1,1,10,0
+2025 H2,TM,2025-12-31,128,blend,stable_top_10,146,1,1,10,0
+2025 H2,TM,2025-12-31,128,blend,both_top_10,146,1,1,1,0
+2025 H2,TM,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,1,0
+2025 H2,TM,2025-12-31,128,corr,full_top_10,146,1,1,10,0
+2025 H2,TM,2025-12-31,128,corr,stable_top_10,146,1,1,10,0
+2025 H2,TM,2025-12-31,128,corr,both_top_10,146,1,1,1,0
+2025 H2,TM,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,1,0
+2025 H2,TRGP,2025-12-31,128,blend,full_top_10,146,1,1,10,1
+2025 H2,TRGP,2025-12-31,128,blend,stable_top_10,146,1,1,10,1
+2025 H2,TRGP,2025-12-31,128,blend,both_top_10,146,1,1,8,1
+2025 H2,TRGP,2025-12-31,128,blend,full_matched_to_agreement,146,1,1,8,1
+2025 H2,TRGP,2025-12-31,128,corr,full_top_10,146,1,1,10,1
+2025 H2,TRGP,2025-12-31,128,corr,stable_top_10,146,1,1,10,1
+2025 H2,TRGP,2025-12-31,128,corr,both_top_10,146,1,1,8,1
+2025 H2,TRGP,2025-12-31,128,corr,full_matched_to_agreement,146,1,1,8,1
+2025 H2,VLO,2025-12-31,128,blend,full_top_10,146,2,2,10,0
+2025 H2,VLO,2025-12-31,128,blend,stable_top_10,146,2,2,10,0
+2025 H2,VLO,2025-12-31,128,blend,both_top_10,146,2,2,5,0
+2025 H2,VLO,2025-12-31,128,blend,full_matched_to_agreement,146,2,2,5,0
+2025 H2,VLO,2025-12-31,128,corr,full_top_10,146,2,2,10,0
+2025 H2,VLO,2025-12-31,128,corr,stable_top_10,146,2,2,10,0
+2025 H2,VLO,2025-12-31,128,corr,both_top_10,146,2,2,6,0
+2025 H2,VLO,2025-12-31,128,corr,full_matched_to_agreement,146,2,2,6,0
+2025 H2,WMT,2025-12-31,128,blend,full_top_10,146,3,3,10,0
+2025 H2,WMT,2025-12-31,128,blend,stable_top_10,146,3,3,10,0
+2025 H2,WMT,2025-12-31,128,blend,both_top_10,146,3,3,0,0
+2025 H2,WMT,2025-12-31,128,blend,full_matched_to_agreement,146,3,3,0,0
+2025 H2,WMT,2025-12-31,128,corr,full_top_10,146,3,3,10,0
+2025 H2,WMT,2025-12-31,128,corr,stable_top_10,146,3,3,10,0
+2025 H2,WMT,2025-12-31,128,corr,both_top_10,146,3,3,0,0
+2025 H2,WMT,2025-12-31,128,corr,full_matched_to_agreement,146,3,3,0,0
+2025 H2,XOM,2025-12-31,128,blend,full_top_10,146,2,2,10,1
+2025 H2,XOM,2025-12-31,128,blend,stable_top_10,146,2,2,10,1
+2025 H2,XOM,2025-12-31,128,blend,both_top_10,146,2,2,7,1
+2025 H2,XOM,2025-12-31,128,blend,full_matched_to_agreement,146,2,2,7,1
+2025 H2,XOM,2025-12-31,128,corr,full_top_10,146,2,2,10,1
+2025 H2,XOM,2025-12-31,128,corr,stable_top_10,146,2,2,10,1
+2025 H2,XOM,2025-12-31,128,corr,both_top_10,146,2,2,7,1
+2025 H2,XOM,2025-12-31,128,corr,full_matched_to_agreement,146,2,2,7,1
+FY2026,AAPL,2026-03-28,59,blend,full_top_10,680,1,1,10,0
+FY2026,AAPL,2026-03-28,59,blend,stable_top_10,680,1,1,10,0
+FY2026,AAPL,2026-03-28,59,blend,both_top_10,680,1,1,0,0
+FY2026,AAPL,2026-03-28,59,blend,full_matched_to_agreement,680,1,1,0,0
+FY2026,AAPL,2026-03-28,59,corr,full_top_10,680,1,1,10,0
+FY2026,AAPL,2026-03-28,59,corr,stable_top_10,680,1,1,10,0
+FY2026,AAPL,2026-03-28,59,corr,both_top_10,680,1,1,0,0
+FY2026,AAPL,2026-03-28,59,corr,full_matched_to_agreement,680,1,1,0,0
+FY2026,AMZN,2026-03-31,61,blend,full_top_10,680,2,2,10,0
+FY2026,AMZN,2026-03-31,61,blend,stable_top_10,680,2,2,10,0
+FY2026,AMZN,2026-03-31,61,blend,both_top_10,680,2,2,0,0
+FY2026,AMZN,2026-03-31,61,blend,full_matched_to_agreement,680,2,2,0,0
+FY2026,AMZN,2026-03-31,61,corr,full_top_10,680,2,2,10,0
+FY2026,AMZN,2026-03-31,61,corr,stable_top_10,680,2,2,10,0
+FY2026,AMZN,2026-03-31,61,corr,both_top_10,680,2,2,0,0
+FY2026,AMZN,2026-03-31,61,corr,full_matched_to_agreement,680,2,2,0,0
+FY2026,AMZN,2026-06-26,121,blend,full_top_10,678,1,1,10,0
+FY2026,AMZN,2026-06-26,121,blend,stable_top_10,678,1,1,10,0
+FY2026,AMZN,2026-06-26,121,blend,both_top_10,678,1,1,0,0
+FY2026,AMZN,2026-06-26,121,blend,full_matched_to_agreement,678,1,1,0,0
+FY2026,AMZN,2026-06-26,121,corr,full_top_10,678,1,1,10,0
+FY2026,AMZN,2026-06-26,121,corr,stable_top_10,678,1,1,10,0
+FY2026,AMZN,2026-06-26,121,corr,both_top_10,678,1,1,0,0
+FY2026,AMZN,2026-06-26,121,corr,full_matched_to_agreement,678,1,1,0,0
+FY2026,ARW,2026-03-31,61,blend,full_top_10,680,1,1,10,0
+FY2026,ARW,2026-03-31,61,blend,stable_top_10,680,1,1,10,0
+FY2026,ARW,2026-03-31,61,blend,both_top_10,680,1,1,2,0
+FY2026,ARW,2026-03-31,61,blend,full_matched_to_agreement,680,1,1,2,0
+FY2026,ARW,2026-03-31,61,corr,full_top_10,680,1,1,10,0
+FY2026,ARW,2026-03-31,61,corr,stable_top_10,680,1,1,10,0
+FY2026,ARW,2026-03-31,61,corr,both_top_10,680,1,1,2,0
+FY2026,ARW,2026-03-31,61,corr,full_matched_to_agreement,680,1,1,2,0
+FY2026,ARW,2026-04-24,78,blend,full_top_10,679,1,1,10,0
+FY2026,ARW,2026-04-24,78,blend,stable_top_10,679,1,1,10,0
+FY2026,ARW,2026-04-24,78,blend,both_top_10,679,1,1,1,0
+FY2026,ARW,2026-04-24,78,blend,full_matched_to_agreement,679,1,1,1,0
+FY2026,ARW,2026-04-24,78,corr,full_top_10,679,1,1,10,0
+FY2026,ARW,2026-04-24,78,corr,stable_top_10,679,1,1,10,0
+FY2026,ARW,2026-04-24,78,corr,both_top_10,679,1,1,1,0
+FY2026,ARW,2026-04-24,78,corr,full_matched_to_agreement,679,1,1,1,0
+FY2026,CSCO,2026-06-26,121,blend,full_top_10,678,1,1,10,0
+FY2026,CSCO,2026-06-26,121,blend,stable_top_10,678,1,1,10,0
+FY2026,CSCO,2026-06-26,121,blend,both_top_10,678,1,1,2,0
+FY2026,CSCO,2026-06-26,121,blend,full_matched_to_agreement,678,1,1,2,0
+FY2026,CSCO,2026-06-26,121,corr,full_top_10,678,1,1,10,0
+FY2026,CSCO,2026-06-26,121,corr,stable_top_10,678,1,1,10,0
+FY2026,CSCO,2026-06-26,121,corr,both_top_10,678,1,1,1,0
+FY2026,CSCO,2026-06-26,121,corr,full_matched_to_agreement,678,1,1,1,0
+FY2026,CVS,2026-03-31,61,blend,full_top_10,680,1,1,10,0
+FY2026,CVS,2026-03-31,61,blend,stable_top_10,680,1,1,10,0
+FY2026,CVS,2026-03-31,61,blend,both_top_10,680,1,1,2,0
+FY2026,CVS,2026-03-31,61,blend,full_matched_to_agreement,680,1,1,2,0
+FY2026,CVS,2026-03-31,61,corr,full_top_10,680,1,1,10,0
+FY2026,CVS,2026-03-31,61,corr,stable_top_10,680,1,1,10,0
+FY2026,CVS,2026-03-31,61,corr,both_top_10,680,1,1,2,0
+FY2026,CVS,2026-03-31,61,corr,full_matched_to_agreement,680,1,1,2,0
+FY2026,CVS,2026-06-30,123,blend,full_top_10,678,1,1,10,0
+FY2026,CVS,2026-06-30,123,blend,stable_top_10,678,1,1,10,0
+FY2026,CVS,2026-06-30,123,blend,both_top_10,678,1,1,1,0
+FY2026,CVS,2026-06-30,123,blend,full_matched_to_agreement,678,1,1,1,0
+FY2026,CVS,2026-06-30,123,corr,full_top_10,678,1,1,10,0
+FY2026,CVS,2026-06-30,123,corr,stable_top_10,678,1,1,10,0
+FY2026,CVS,2026-06-30,123,corr,both_top_10,678,1,1,5,0
+FY2026,CVS,2026-06-30,123,corr,full_matched_to_agreement,678,1,1,5,0
+FY2026,DB,2026-06-30,123,blend,full_top_10,678,1,1,10,0
+FY2026,DB,2026-06-30,123,blend,stable_top_10,678,1,1,10,0
+FY2026,DB,2026-06-30,123,blend,both_top_10,678,1,1,0,0
+FY2026,DB,2026-06-30,123,blend,full_matched_to_agreement,678,1,1,0,0
+FY2026,DB,2026-06-30,123,corr,full_top_10,678,1,1,10,0
+FY2026,DB,2026-06-30,123,corr,stable_top_10,678,1,1,10,0
+FY2026,DB,2026-06-30,123,corr,both_top_10,678,1,1,0,0
+FY2026,DB,2026-06-30,123,corr,full_matched_to_agreement,678,1,1,0,0
+FY2026,LMT,2026-07-03,125,blend,full_top_10,678,1,1,10,0
+FY2026,LMT,2026-07-03,125,blend,stable_top_10,678,1,1,10,1
+FY2026,LMT,2026-07-03,125,blend,both_top_10,678,1,1,4,1
+FY2026,LMT,2026-07-03,125,blend,full_matched_to_agreement,678,1,1,4,0
+FY2026,LMT,2026-07-03,125,corr,full_top_10,678,1,1,10,1
+FY2026,LMT,2026-07-03,125,corr,stable_top_10,678,1,1,10,1
+FY2026,LMT,2026-07-03,125,corr,both_top_10,678,1,1,5,0
+FY2026,LMT,2026-07-03,125,corr,full_matched_to_agreement,678,1,1,5,0
+FY2026,MCD,2026-05-31,102,blend,full_top_10,678,1,1,10,0
+FY2026,MCD,2026-05-31,102,blend,stable_top_10,678,1,1,10,0
+FY2026,MCD,2026-05-31,102,blend,both_top_10,678,1,1,1,0
+FY2026,MCD,2026-05-31,102,blend,full_matched_to_agreement,678,1,1,1,0
+FY2026,MCD,2026-05-31,102,corr,full_top_10,678,1,1,10,0
+FY2026,MCD,2026-05-31,102,corr,stable_top_10,678,1,1,10,0
+FY2026,MCD,2026-05-31,102,corr,both_top_10,678,1,1,1,0
+FY2026,MCD,2026-05-31,102,corr,full_matched_to_agreement,678,1,1,1,0
+FY2026,NOC,2026-07-03,125,blend,full_top_10,678,1,1,10,1
+FY2026,NOC,2026-07-03,125,blend,stable_top_10,678,1,1,10,1
+FY2026,NOC,2026-07-03,125,blend,both_top_10,678,1,1,2,0
+FY2026,NOC,2026-07-03,125,blend,full_matched_to_agreement,678,1,1,2,0
+FY2026,NOC,2026-07-03,125,corr,full_top_10,678,1,1,10,1
+FY2026,NOC,2026-07-03,125,corr,stable_top_10,678,1,1,10,1
+FY2026,NOC,2026-07-03,125,corr,both_top_10,678,1,1,5,0
+FY2026,NOC,2026-07-03,125,corr,full_matched_to_agreement,678,1,1,5,0
+FY2026,NOK,2026-06-26,121,blend,full_top_10,678,1,1,10,0
+FY2026,NOK,2026-06-26,121,blend,stable_top_10,678,1,1,10,0
+FY2026,NOK,2026-06-26,121,blend,both_top_10,678,1,1,0,0
+FY2026,NOK,2026-06-26,121,blend,full_matched_to_agreement,678,1,1,0,0
+FY2026,NOK,2026-06-26,121,corr,full_top_10,678,1,1,10,0
+FY2026,NOK,2026-06-26,121,corr,stable_top_10,678,1,1,10,0
+FY2026,NOK,2026-06-26,121,corr,both_top_10,678,1,1,0,0
+FY2026,NOK,2026-06-26,121,corr,full_matched_to_agreement,678,1,1,0,0
+FY2026,NVDA,2026-06-26,121,blend,full_top_10,678,1,1,10,0
+FY2026,NVDA,2026-06-26,121,blend,stable_top_10,678,1,1,10,0
+FY2026,NVDA,2026-06-26,121,blend,both_top_10,678,1,1,0,0
+FY2026,NVDA,2026-06-26,121,blend,full_matched_to_agreement,678,1,1,0,0
+FY2026,NVDA,2026-06-26,121,corr,full_top_10,678,1,1,10,0
+FY2026,NVDA,2026-06-26,121,corr,stable_top_10,678,1,1,10,0
+FY2026,NVDA,2026-06-26,121,corr,both_top_10,678,1,1,0,0
+FY2026,NVDA,2026-06-26,121,corr,full_matched_to_agreement,678,1,1,0,0
+FY2026,ONEW,2026-06-30,123,blend,full_top_10,678,1,1,10,1
+FY2026,ONEW,2026-06-30,123,blend,stable_top_10,678,1,1,10,1
+FY2026,ONEW,2026-06-30,123,blend,both_top_10,678,1,1,0,0
+FY2026,ONEW,2026-06-30,123,blend,full_matched_to_agreement,678,1,1,0,0
+FY2026,ONEW,2026-06-30,123,corr,full_top_10,678,1,1,10,1
+FY2026,ONEW,2026-06-30,123,corr,stable_top_10,678,1,1,10,1
+FY2026,ONEW,2026-06-30,123,corr,both_top_10,678,1,1,0,0
+FY2026,ONEW,2026-06-30,123,corr,full_matched_to_agreement,678,1,1,0,0
+FY2026,RTX,2026-07-03,125,blend,full_top_10,678,1,1,10,0
+FY2026,RTX,2026-07-03,125,blend,stable_top_10,678,1,1,10,0
+FY2026,RTX,2026-07-03,125,blend,both_top_10,678,1,1,3,0
+FY2026,RTX,2026-07-03,125,blend,full_matched_to_agreement,678,1,1,3,0
+FY2026,RTX,2026-07-03,125,corr,full_top_10,678,1,1,10,0
+FY2026,RTX,2026-07-03,125,corr,stable_top_10,678,1,1,10,0
+FY2026,RTX,2026-07-03,125,corr,both_top_10,678,1,1,7,0
+FY2026,RTX,2026-07-03,125,corr,full_matched_to_agreement,678,1,1,7,0
+FY2026,SNX,2026-04-24,78,blend,full_top_10,679,1,1,10,0
+FY2026,SNX,2026-04-24,78,blend,stable_top_10,679,1,1,10,0
+FY2026,SNX,2026-04-24,78,blend,both_top_10,679,1,1,0,0
+FY2026,SNX,2026-04-24,78,blend,full_matched_to_agreement,679,1,1,0,0
+FY2026,SNX,2026-04-24,78,corr,full_top_10,679,1,1,10,0
+FY2026,SNX,2026-04-24,78,corr,stable_top_10,679,1,1,10,0
+FY2026,SNX,2026-04-24,78,corr,both_top_10,679,1,1,0,0
+FY2026,SNX,2026-04-24,78,corr,full_matched_to_agreement,679,1,1,0,0
+FY2026,SNX,2026-06-30,123,blend,full_top_10,678,1,1,10,0
+FY2026,SNX,2026-06-30,123,blend,stable_top_10,678,1,1,10,0
+FY2026,SNX,2026-06-30,123,blend,both_top_10,678,1,1,1,0
+FY2026,SNX,2026-06-30,123,blend,full_matched_to_agreement,678,1,1,1,0
+FY2026,SNX,2026-06-30,123,corr,full_top_10,678,1,1,10,0
+FY2026,SNX,2026-06-30,123,corr,stable_top_10,678,1,1,10,0
+FY2026,SNX,2026-06-30,123,corr,both_top_10,678,1,1,1,0
+FY2026,SNX,2026-06-30,123,corr,full_matched_to_agreement,678,1,1,1,0
+FY2026,TGT,2026-03-31,61,blend,full_top_10,680,1,1,10,0
+FY2026,TGT,2026-03-31,61,blend,stable_top_10,680,1,1,10,0
+FY2026,TGT,2026-03-31,61,blend,both_top_10,680,1,1,0,0
+FY2026,TGT,2026-03-31,61,blend,full_matched_to_agreement,680,1,1,0,0
+FY2026,TGT,2026-03-31,61,corr,full_top_10,680,1,1,10,1
+FY2026,TGT,2026-03-31,61,corr,stable_top_10,680,1,1,10,0
+FY2026,TGT,2026-03-31,61,corr,both_top_10,680,1,1,0,0
+FY2026,TGT,2026-03-31,61,corr,full_matched_to_agreement,680,1,1,0,0
+FY2026,TGT,2026-06-25,120,blend,full_top_10,678,1,1,10,0
+FY2026,TGT,2026-06-25,120,blend,stable_top_10,678,1,1,10,0
+FY2026,TGT,2026-06-25,120,blend,both_top_10,678,1,1,1,0
+FY2026,TGT,2026-06-25,120,blend,full_matched_to_agreement,678,1,1,1,0
+FY2026,TGT,2026-06-25,120,corr,full_top_10,678,1,1,10,0
+FY2026,TGT,2026-06-25,120,corr,stable_top_10,678,1,1,10,0
+FY2026,TGT,2026-06-25,120,corr,both_top_10,678,1,1,1,0
+FY2026,TGT,2026-06-25,120,corr,full_matched_to_agreement,678,1,1,1,0
+FY2026,WMT,2026-03-31,61,blend,full_top_10,680,2,2,10,0
+FY2026,WMT,2026-03-31,61,blend,stable_top_10,680,2,2,10,0
+FY2026,WMT,2026-03-31,61,blend,both_top_10,680,2,2,1,0
+FY2026,WMT,2026-03-31,61,blend,full_matched_to_agreement,680,2,2,1,0
+FY2026,WMT,2026-03-31,61,corr,full_top_10,680,2,2,10,0
+FY2026,WMT,2026-03-31,61,corr,stable_top_10,680,2,2,10,0
+FY2026,WMT,2026-03-31,61,corr,both_top_10,680,2,2,0,0
+FY2026,WMT,2026-03-31,61,corr,full_matched_to_agreement,680,2,2,0,0
+FY2026,WMT,2026-04-30,82,blend,full_top_10,679,1,1,10,0
+FY2026,WMT,2026-04-30,82,blend,stable_top_10,679,1,1,10,0
+FY2026,WMT,2026-04-30,82,blend,both_top_10,679,1,1,1,0
+FY2026,WMT,2026-04-30,82,blend,full_matched_to_agreement,679,1,1,1,0
+FY2026,WMT,2026-04-30,82,corr,full_top_10,679,1,1,10,0
+FY2026,WMT,2026-04-30,82,corr,stable_top_10,679,1,1,10,0
+FY2026,WMT,2026-04-30,82,corr,both_top_10,679,1,1,1,0
+FY2026,WMT,2026-04-30,82,corr,full_matched_to_agreement,679,1,1,1,0
+FY2026,WMT,2026-05-30,102,blend,full_top_10,678,1,1,10,0
+FY2026,WMT,2026-05-30,102,blend,stable_top_10,678,1,1,10,0
+FY2026,WMT,2026-05-30,102,blend,both_top_10,678,1,1,1,0
+FY2026,WMT,2026-05-30,102,blend,full_matched_to_agreement,678,1,1,1,0
+FY2026,WMT,2026-05-30,102,corr,full_top_10,678,1,1,10,0
+FY2026,WMT,2026-05-30,102,corr,stable_top_10,678,1,1,10,0
+FY2026,WMT,2026-05-30,102,corr,both_top_10,678,1,1,2,0
+FY2026,WMT,2026-05-30,102,corr,full_matched_to_agreement,678,1,1,2,0
+FY2026,WMT,2026-05-31,102,blend,full_top_10,678,2,2,10,1
+FY2026,WMT,2026-05-31,102,blend,stable_top_10,678,2,2,10,0
+FY2026,WMT,2026-05-31,102,blend,both_top_10,678,2,2,1,0
+FY2026,WMT,2026-05-31,102,blend,full_matched_to_agreement,678,2,2,1,0
+FY2026,WMT,2026-05-31,102,corr,full_top_10,678,2,2,10,1
+FY2026,WMT,2026-05-31,102,corr,stable_top_10,678,2,2,10,0
+FY2026,WMT,2026-05-31,102,corr,both_top_10,678,2,2,2,0
+FY2026,WMT,2026-05-31,102,corr,full_matched_to_agreement,678,2,2,2,0
+FY2026,WMT,2026-06-25,120,blend,full_top_10,678,1,1,10,0
+FY2026,WMT,2026-06-25,120,blend,stable_top_10,678,1,1,10,0
+FY2026,WMT,2026-06-25,120,blend,both_top_10,678,1,1,0,0
+FY2026,WMT,2026-06-25,120,blend,full_matched_to_agreement,678,1,1,0,0
+FY2026,WMT,2026-06-25,120,corr,full_top_10,678,1,1,10,0
+FY2026,WMT,2026-06-25,120,corr,stable_top_10,678,1,1,10,0
+FY2026,WMT,2026-06-25,120,corr,both_top_10,678,1,1,2,0
+FY2026,WMT,2026-06-25,120,corr,full_matched_to_agreement,678,1,1,2,0
+FY2026,WMT,2026-06-30,123,blend,full_top_10,678,3,3,10,0
+FY2026,WMT,2026-06-30,123,blend,stable_top_10,678,3,3,10,0
+FY2026,WMT,2026-06-30,123,blend,both_top_10,678,3,3,1,0
+FY2026,WMT,2026-06-30,123,blend,full_matched_to_agreement,678,3,3,1,0
+FY2026,WMT,2026-06-30,123,corr,full_top_10,678,3,3,10,0
+FY2026,WMT,2026-06-30,123,corr,stable_top_10,678,3,3,10,0
+FY2026,WMT,2026-06-30,123,corr,both_top_10,678,3,3,2,0
+FY2026,WMT,2026-06-30,123,corr,full_matched_to_agreement,678,3,3,2,0
+FY2026,WMT,2026-07-31,145,blend,full_top_10,678,1,1,10,0
+FY2026,WMT,2026-07-31,145,blend,stable_top_10,678,1,1,10,0
+FY2026,WMT,2026-07-31,145,blend,both_top_10,678,1,1,1,0
+FY2026,WMT,2026-07-31,145,blend,full_matched_to_agreement,678,1,1,1,0
+FY2026,WMT,2026-07-31,145,corr,full_top_10,678,1,1,10,0
+FY2026,WMT,2026-07-31,145,corr,stable_top_10,678,1,1,10,0
+FY2026,WMT,2026-07-31,145,corr,both_top_10,678,1,1,1,0
+FY2026,WMT,2026-07-31,145,corr,full_matched_to_agreement,678,1,1,1,0
+FY2026,WMT,2026-08-02,145,blend,full_top_10,678,1,1,10,0
+FY2026,WMT,2026-08-02,145,blend,stable_top_10,678,1,1,10,0
+FY2026,WMT,2026-08-02,145,blend,both_top_10,678,1,1,1,0
+FY2026,WMT,2026-08-02,145,blend,full_matched_to_agreement,678,1,1,1,0
+FY2026,WMT,2026-08-02,145,corr,full_top_10,678,1,1,10,0
+FY2026,WMT,2026-08-02,145,corr,stable_top_10,678,1,1,10,0
+FY2026,WMT,2026-08-02,145,corr,both_top_10,678,1,1,1,0
+FY2026,WMT,2026-08-02,145,corr,full_matched_to_agreement,678,1,1,1,0

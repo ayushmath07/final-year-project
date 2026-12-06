@@ -1,0 +1,5 @@
+customer,supplier,start,end,blend_full,blend_first,blend_second
+LMT,LHX,2026-01-02,2026-07-03,3.0,1.0,1.0
+NOC,LHX,2026-01-02,2026-07-03,4.0,1.0,1.0
+CVS,UNH,2026-01-02,2026-03-31,1.0,3.0,2.0
+MCD,YUM,2026-01-02,2026-05-31,3.0,3.0,2.0
