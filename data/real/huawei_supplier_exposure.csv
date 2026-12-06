@@ -1,0 +1,14 @@
+ticker,name,first_year,last_year,share_pct,period_end,basis,source_url
+AVGO,Broadcom,2019,2020,,,Huawei identified directly as a customer with shipments suspended,https://www.sec.gov/Archives/edgar/data/1730168/000173016819000144/avgo-11032019x10k.htm
+FNSR,Finisar,2019,2019,10,2019-04-28,Fiscal-year share and more than 90% of Huawei revenue came from products outside the initial restriction,https://www.sec.gov/Archives/edgar/data/1094739/000109473919000038/fnsr10kfy19.htm
+IPHI,Inphi,2019,2020,11,2019-12-31,Fiscal-year direct and indirect sales,https://www.sec.gov/Archives/edgar/data/1160958/000143774920004130/iphi20191231_10k.htm
+LITE,Lumentum,2019,2020,15.2,2019-06-29,Fiscal-year net revenue,https://www.sec.gov/Archives/edgar/data/1633978/000163397819000069/lumentumfy19-10k.htm
+MRVL,Marvell,2019,2020,,,Issuer reports restrictions on shipments to Huawei,https://www.sec.gov/Archives/edgar/data/1058057/000105805719000021/q220_8kx08032019ex-991.htm
+MU,Micron Technology,2019,2020,12,2019-08-29,Fiscal-year revenue,https://www.sec.gov/Archives/edgar/data/723125/000072312519000094/a2019q4.htm
+NPTN,NeoPhotonics,2019,2020,41,2019-12-31,Fiscal-year revenue including HiSilicon,https://www.sec.gov/Archives/edgar/data/1227025/000122702520000020/nptn12311910k.htm
+QCOM,Qualcomm,2019,2020,,,Issuer describes limited chipset sales independently of patent licensing,https://www.sec.gov/Archives/edgar/data/804328/000172894919000062/filename1.htm
+QRVO,Qorvo,2019,2020,13,2019-03-30,Fiscal-year revenue using original FY2019 filing,https://www.sec.gov/Archives/edgar/data/1604778/000160477819000031/qorvo2019033010-k.htm
+SWKS,Skyworks Solutions,2019,2020,12,2019-03-29,First six months of the fiscal year share,https://www.sec.gov/Archives/edgar/data/4127/000000412719000029/exhibit991registrantspress.htm
+TER,Teradyne,2019,2020,11,2019-12-31,Fiscal-year revenue directly and through assembly and test firms; filing reports 3% in 2020,https://www.sec.gov/Archives/edgar/data/97210/000119312521050735/d69963d10k.htm
+TSM,Taiwan Semiconductor Manufacturing,2020,2020,,,Issuer confirms it stopped taking new Huawei orders in May 2020; US-listed ADR,https://investor.tsmc.com/schinese/encrypt/files/encrypt_file/qr/phase5_support/TSMC%202Q20%20Transcript_1.pdf
+XLNX,Xilinx,2019,2020,,,Issuer confirms products could no longer be sold to Huawei without a license,https://www.sec.gov/Archives/edgar/data/743988/000074398820000020/xlnx328202010k.htm
