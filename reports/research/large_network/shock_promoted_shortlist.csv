@@ -1,0 +1,5 @@
+origin,start,end,candidates,promoted,correlation_only,promoted_rank,promoted_corr_rank,correlation_rank,correlation_blend_rank,gain
+CVS,2026-01-02,2026-06-30,678,JNJ,SNA,24.0,111.0,24.0,85.0,87.0
+TGT,2026-01-02,2026-06-25,678,NKE,ZTS,18.5,94.0,18.0,62.0,75.5
+CSCO,2026-01-02,2026-06-26,678,STZ,AVY,25.0,100.0,25.0,48.0,75.0
+DB,2026-01-02,2026-06-30,678,NEM,SU,17.0,91.0,17.0,76.0,74.0
