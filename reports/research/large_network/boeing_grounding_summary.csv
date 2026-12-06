@@ -1,0 +1,3 @@
+event_date,candidates,boeing_market_residual_t0,airline_pair_comparisons,two_session,first_session_only,next_session_only,industrial_adjusted,prior_corr,placebo_windows,placebo_at_least_actual
+2019-03-11,504,-5.352210899587439,6,1.0,0.6666666666666666,1.0,0.8333333333333334,0.5,48,4
+2024-01-08,501,-6.63840885303925,6,0.8333333333333334,0.8333333333333334,0.5,0.8333333333333334,0.3333333333333333,49,12
