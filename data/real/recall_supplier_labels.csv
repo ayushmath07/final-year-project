@@ -1,0 +1,15 @@
+campaign,supplier,family,component_entity,component_source,listed_parent_source
+24V635000,ETN,ford_engine_valve,"Eaton Corporation",,https://www.sec.gov/Archives/edgar/data/1551182/000155118225000006/etn12312024ex21.htm
+24V133000,MGA,gm_automated_braking,"Veoneer (Magna)",,https://www.magna.com/stories/news-press-release/2023/magna-announces-second-quarter-2023-results
+24V554000,MGA,tesla_hood_latch,"Magna Closures (kunshan) Co. Ltd.",,https://www.sec.gov/Archives/edgar/data/749098/000110465911039654/a11-19221_1ex99d1.htm
+25V572000,MGA,magna_rear_camera,"Magna",,https://www.sec.gov/Archives/edgar/data/749098/000119312525066935/d939990d40f.htm
+25V695000,MGA,magna_rear_camera,"Magna",,https://www.sec.gov/Archives/edgar/data/749098/000119312525066935/d939990d40f.htm
+25V455000,PHIN,ford_fuel_pump,"Phinia, Inc",,https://www.sec.gov/Archives/edgar/data/1968915/000196891526000023/phin-20251231.htm
+25V540000,VC,ford_instrument_cluster,"Visteon",,https://www.sec.gov/Archives/edgar/data/1111335/000111133526000023/visteon202510-k.pdf#page=21
+25V686000,MGA,magna_rear_camera,"Magna Electronics",,https://www.sec.gov/Archives/edgar/data/749098/000119312525066935/d939990dex1.htm
+25V274000,AXL,gm_connecting_rod,"American Axle & Manufacturing",https://static.nhtsa.gov/odi/rcl/2025/RMISC-25V274-5056.pdf,https://www.sec.gov/Archives/edgar/data/1062231/000110465926006480/tm264021d1_8k.htm
+25V433000,LEA,gm_parking_brake_wiring,"Lear Electrical Systems De Mexico",,https://www.sec.gov/Archives/edgar/data/842162/000084216226000011/lear-2025dec31_exx211subsi.htm
+25V302000,ALV,stellantis_airbag,"Autoliv ASP, Inc.",,https://www.sec.gov/Archives/edgar/data/1034670/000095017025023852/alv-20241231.htm
+25V552000,MGA,magna_rear_camera,"Magna Electronics",,https://www.sec.gov/Archives/edgar/data/749098/000119312525066935/d939990dex1.htm
+25V593000,CPS,stellantis_door_trim,"Cooper-Standard",,https://www.sec.gov/Archives/edgar/data/1320461/000132046126000012/cps-20260213.htm
+25V658000,LEA,tesla_reverse_light,"Lear EEDS and Interiors LLC",,https://www.sec.gov/Archives/edgar/data/842162/000084216226000011/lear-2025dec31_exx211subsi.htm
