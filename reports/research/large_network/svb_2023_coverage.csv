@@ -1,0 +1,14 @@
+ticker,life_sciences,deposit,source,price_source,run_available,industry_adjusted_run_available,guarantee_available,prior_corr_available
+ALDX,1,0,https://ir.aldeyra.com/static-files/23f6222a-1ada-4305-99ea-16566a9b49a2,cached Yahoo chart (ALDX),True,True,True,True
+CTXR,1,0,https://www.prnewswire.com/news-releases/citius-pharmaceuticals-confirms-no-exposure-to-silicon-valley-bank-301769800.html,cached Yahoo chart (CTXR),True,True,True,True
+DCTH,1,1,https://www.sec.gov/Archives/edgar/data/872912/000119312523150523/d438134d10q.htm,cached Yahoo chart (DCTH),True,True,True,True
+LTRN,1,0,https://ir.lanternpharma.com/news-1/news/news-details/2023/Lantern-Pharma-Confirms-It-Had-No-Exposure-to-Silicon-Valley-Bank-SVB-Silvergate-Bank-or-Signature-Bank-03-13-2023/default.aspx,cached Yahoo chart (LTRN),True,True,True,True
+MBRX,1,0,https://www.sec.gov/Archives/edgar/data/1659617/000143774923006271/ex_487407.htm,cached Yahoo chart (MBRX),True,True,True,True
+NKTR,1,0,https://ir.nektar.com/node/20656/pdf,bulk prices,True,True,True,True
+PDSB,1,0,https://www.sec.gov/Archives/edgar/data/1472091/000114036123011300/brhc10049614_8k.htm,cached Yahoo chart (PDSB),True,True,True,True
+PHAR,1,1,https://www.sec.gov/Archives/edgar/data/1828316/000162828023010793/pharm-20221231.htm,cached Yahoo chart (PHAR),True,True,True,True
+RKLB,0,1,https://www.sec.gov/Archives/edgar/data/1819994/000095017023007358/rklb-20230310.htm,cached Yahoo chart (RKLB),True,True,True,True
+ROKU,0,1,https://www.sec.gov/Archives/edgar/data/1428439/000142843923000017/roku-20230331.htm,no usable history,False,False,False,False
+SGMO,1,1,https://www.sec.gov/Archives/edgar/data/1001233/000162828023007777/sgmo-20230313.htm,cached Yahoo chart (SGMOQ),True,True,True,True
+SVRA,1,1,https://www.sec.gov/Archives/edgar/data/1160308/000095017023010967/svra-20221231.htm,cached Yahoo chart (SVRA),True,True,True,True
+VIR,1,1,https://www.sec.gov/Archives/edgar/data/1706431/000119312523067978/d409774d8k.htm,cached Yahoo chart (VIR),True,True,True,True

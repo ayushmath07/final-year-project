@@ -12,15 +12,15 @@ def win_rate(scores, exposed, controls):
     return ((delta > 0) + 0.5 * (delta == 0)).mean()
 
 
-def prior_correlation(prior, candidates):
-    """Absolute partial Pearson correlation with Boeing, controlling for SPY."""
+def prior_correlation(prior, candidates, origin="BA"):
+    """Absolute partial Pearson correlation with the origin, controlling for SPY."""
     coefficients = {}
     for ticker in candidates:
-        sample = prior[["SPY", "BA", ticker]].dropna()
+        sample = prior[["SPY", origin, ticker]].dropna()
         if len(sample) < 230:
             continue
         design = np.column_stack([np.ones(len(sample)), sample.SPY])
-        values = sample[["BA", ticker]].to_numpy()
+        values = sample[[origin, ticker]].to_numpy()
         residuals = values - design @ np.linalg.lstsq(design, values, rcond=None)[0]
         coefficients[ticker] = abs(np.corrcoef(residuals.T)[0, 1])
     return pd.Series(coefficients)
