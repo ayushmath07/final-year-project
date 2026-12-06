@@ -1,0 +1,14 @@
+ticker,source,sha256,error,calibration_closes,reaction_closes
+ADNT,Yahoo Finance adjusted close (ADNT),0631257c8580a0efeb4a3a08898cf42989acbf48b342ce540a9e4f1efeb471c0,,251,3
+ALV,Yahoo Finance adjusted close (ALV),396b1a6a82cb62a0373fd8a1dbaeb2ebb020ca19232e73a8a67e2eb897695fc1,,251,3
+APTV,bulk prices,,,251,3
+AXL,Yahoo Finance adjusted close (DCH),c584e410cbee17f52c064b9a22e0940b518dfe184bd43b74a57357fd96f6ea1c,,251,3
+DAN,Yahoo Finance adjusted close (DAN),d43819bb8fc6f2ffffd89a94be0aea7fcf796312dc521a980590ddc8d1caa298,,251,3
+F,bulk prices,,,251,3
+GM,bulk prices,,,251,3
+LEA,Yahoo Finance adjusted close (LEA),22f63dcf084a9da5dc91b69c0db0ca081f7bbc0d5000120726c715d421bb2a9b,,251,3
+MGA,Yahoo Finance adjusted close (MGA),4882352064458c4d85e928ae432b69f8d9acf82f4f356e46eee8ecb30e11b338,,251,3
+SPY,bulk prices,,,251,3
+STLA,Yahoo Finance adjusted close (STLA),3923b1dee9719c012c40ccc043482c9deab0151ed4e3de313d451dce4a660f7e,,251,3
+STRT,Yahoo Finance adjusted close (STRT),69a233f322b3f8f2236c233ecd7b0f9d2e1ddb43498fd72f1beaa98d9e439382,,251,3
+XLY,bulk prices,,,251,3

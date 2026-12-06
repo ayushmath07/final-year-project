@@ -17,4 +17,5 @@ data/real/counterparty_test_prices.csv
 data/real/nasdaq_calendar_cache/
 data/real/svb_charts/
 data/real/merger_aci_chart.json
+data/real/uaw_charts/
 

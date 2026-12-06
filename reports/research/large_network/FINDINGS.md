@@ -299,3 +299,18 @@ Activision's market-adjusted return was negative after the UK prohibition and po
 A separate Albertsons price supplement ranked Albertsons third of 497 after the ruling enjoining Kroger's proposed acquisition. Prior correlation also ranked Albertsons in the top five, at fourth. The three other unavailable bulk cases remained outside the scored set. The main test shows that a named, externally timed change in deal value can identify a counterparty that ordinary correlation sometimes misses. The merger relationships were public at the time and the outcomes come from a small convenience sample. The result concerns state-dependent price exposure around decisions rather than the unknown commercial network studied in the main filing experiments. [Kroger–Albertsons order](https://www.govinfo.gov/app/details/USCOURTS-ord-3_24-cv-00347/USCOURTS-ord-3_24-cv-00347-7/context)
 
 Run `python -m experiments.merger_decision_recovery` for the [bulk summary](merger_decision_summary.csv), [coverage](merger_decision_coverage.csv) and [rankings](merger_decision_rankings.csv). Add `--supplement` for the [Albertsons case](merger_decision_supplement_summary.csv).
+
+## Staggered auto strikes and supplier revenue exposure
+
+The 2023 UAW strike supplied dated walkouts at plants operated by Ford, Stellantis and GM. Filings available before the walkouts give 21 quantitative customer exposures across eight suppliers. We fixed the dates, the negative response direction and the evaluation rules before scoring. For each date, the outcome measures how often the supplier with the higher disclosed automaker revenue share had the stronger negative one-session standardized abnormal return. Pairs with equal disclosed shares are excluded. [Frozen protocol](UAW_PROTOCOL.md) · [Filed exposure records](../../../data/real/uaw_supplier_exposures.csv) · [Strike dates and sources](../../../data/real/uaw_strike_events.csv)
+
+| Walkout and first reaction session | Verified supplier exposures | Unequal exposure comparisons | Event ordering | Prior-correlation ordering |
+|---|---:|---:|---:|---:|
+| Ford Kentucky Truck, October 12 | 7 | 20 | 50.0% | 55.0% |
+| Stellantis Sterling Heights, October 23 | 8 | 27 | 18.5% | 37.0% |
+| GM Arlington, October 24 | 6 | 15 | 53.3% | 53.3% |
+| Primary mean across Ford and Stellantis | | | 34.3% | 46.0% |
+
+Adding the consumer discretionary ETF left all three concordances unchanged. Fifty-four of 60 shifted pre-strike calendars equaled or exceeded the actual Ford–Stellantis concordance. These windows overlap, and the supplier comparisons reuse companies. Neither dimension provides independent replications. GM released earnings before trading on October 24, so Arlington is descriptive. The primary estimates address dependence on the whole automaker. They cannot isolate exposure to a struck plant or resolve anticipation during the bargaining episode. [GM earnings schedule](https://investor.gm.com/events/event-details/general-motors-company-q3-2023-earnings-conference-call) · [Date comparisons](uaw_strike_placebo.csv)
+
+Each broad scan used 505 candidates. The event score put zero of the 21 documented exposures in the top ten across the three scans. Prior correlation put 17 in the top ten. The test deliberately added the verified suppliers to the point-in-time index universe. Other candidates have unknown exposure. The strike-date response showed little ability to order the documented exposures, even though the commercial links themselves are established by public filings. [Rankings](uaw_strike_rankings.csv) · [Price coverage](uaw_strike_coverage.csv) · [Event-level scores](uaw_strike_summary.csv)

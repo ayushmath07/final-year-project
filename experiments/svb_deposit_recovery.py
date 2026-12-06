@@ -21,12 +21,12 @@ CACHE = DATA / "svb_charts"
 CHART_SYMBOLS = {"SGMO": "SGMOQ"}
 
 
-def chart_prices(name, download):
-    path = CACHE / f"{name}.json"
+def chart_prices(name, download, *, cache=CACHE, start=START, end=END):
+    path = cache / f"{name}.json"
     if not path.is_file() and download:
         params = {
-            "period1": int(START.tz_localize("UTC").timestamp()),
-            "period2": int((END + pd.Timedelta(days=1)).tz_localize("UTC").timestamp()),
+            "period1": int(start.tz_localize("UTC").timestamp()),
+            "period2": int((end + pd.Timedelta(days=1)).tz_localize("UTC").timestamp()),
             "interval": "1d",
         }
         result = requests.get(
@@ -46,7 +46,7 @@ def chart_prices(name, download):
     if not series.index.is_unique or series.dropna().empty:
         raise ValueError("missing or duplicated adjusted closing prices")
     if not path.is_file():
-        CACHE.mkdir(exist_ok=True)
+        cache.mkdir(exist_ok=True)
         temporary = path.with_suffix(".tmp")
         temporary.write_text(json.dumps(chart), encoding="utf-8")
         temporary.replace(path)
