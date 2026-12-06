@@ -9,11 +9,11 @@ import pandas as pd
 from experiments.large_network import DATA, OUT, SECTOR
 
 
-def inputs():
+def load_prices(start="2024-12-01"):
     index = pd.read_csv(OUT/"universe.csv").ticker
     base = duckdb.sql("""select date,ticker,open,close,adj_close,volume from read_parquet(?)
-        where date between '2024-12-01' and '2026-10-31' and source <> 'carried-patch'""",
-        params=[str(DATA/"prices.parquet")]).df()
+        where date between ? and '2026-10-31' and source <> 'carried-patch'""",
+        params=[str(DATA/"prices.parquet"), start]).df()
     base = base[base.ticker.isin([*index,"SPY",*SECTOR])].copy()
     base["date"] = base.date.astype("datetime64[ns]")
     frames = [base]
@@ -30,7 +30,11 @@ def inputs():
                     open=q["open"],close=q["close"],volume=q["volume"],
                     adj_close=c["indicators"]["adjclose"][0]["adjclose"])))
     prices = pd.concat(frames).pivot(index="date",columns="ticker",values=["open","close","adj_close","volume"])
-    prices = prices.loc[prices["adj_close"].SPY.notna()].astype(float)
+    return prices.loc[prices["adj_close"].SPY.notna()].astype(float)
+
+
+def inputs(prices=None):
+    prices = load_prices() if prices is None else prices
     def log_positive(v):
         return np.log(v.where(v>0))
     daily = log_positive(prices["adj_close"]).diff()
