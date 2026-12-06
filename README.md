@@ -23,6 +23,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 The 2025 supplier blend ranked 30 of 79 documented links in the top ten. Its paired advantage over correlation was 0.2 percentage points, with a 95% customer-bootstrap interval of −1.6 to +1.9 points. Independently dated regulatory decisions helped surface some merger targets that correlation ranked poorly. Several other event tests, including issuer earnings, failed to improve on correlation. Primary filings corroborated all 16 sampled fiscal-year links and led to four refinements of the recorded relationship or revenue details.
 
+In two supplier-fire case studies, Ford ranked higher after a later public report describing the production impact than immediately after the fire. Ford rose from 278th to 10th of 500 companies for the 2025 Novelis fire, and from 352nd to 266th of 504 for the 2018 Meridian Magnesium fire. Ford filings confirm its exposure in both cases. The two cases share a customer and were selected retrospectively. [Facility-fire findings](reports/research/large_network/FINDINGS.md#supplier-facility-fires-and-disclosure-timing)
+
 The evidence supports using stock returns to shortlist potential counterparties and using business records to confirm the tie. A direct commercial link and a delayed response to shared news can generate the same observed returns. The breadth of the filing tests has yet to establish a repeatable improvement from shock timing alone.
 
 - [Research manuscript](reports/research/large_network/MANUSCRIPT.md), including the six hypotheses and eight experiment families.
@@ -43,6 +45,7 @@ python -m experiments.large_network
 python -m experiments.download_supplier_prices
 python -m experiments.supplier_replication
 python -m experiments.uaw_strike_recovery --download
+python -m experiments.plant_disruption_recovery
 ```
 
 For a new adjusted-close panel, run `python -m experiments.screen_company --help`. The screen accepts a `Date` column, ticker columns and a market benchmark, then returns ranked candidate counterparties.
