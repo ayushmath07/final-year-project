@@ -1,0 +1,10 @@
+{
+  "all_relationship_rows": 322,
+  "unique_filings": 197,
+  "maximum_repeated_document_retrievals_avoided": 125,
+  "holdout_relationships": 79,
+  "holdout_filings": 45,
+  "audited_relationships": 16,
+  "audited_filings": 14,
+  "interpretation": "Document reuse counts do not measure saved adjudication time; every distinct relationship still needs an evidence decision."
+}

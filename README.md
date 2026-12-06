@@ -4,6 +4,10 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+An independent [correlation and shortlist review](reports/research/correlation_review/README.md)
+adds a frozen separate-date benchmark, a research memo and small derived inputs
+for rerunning the comparison without downloading the full price archive.
+
 ### Approach
 
 1. Build synchronized adjusted-close panels from a historical US market snapshot with 12.31 million observations and a separate Mendeley benchmark with 465 companies. Use dated index membership when defining the market-wide candidate roster.

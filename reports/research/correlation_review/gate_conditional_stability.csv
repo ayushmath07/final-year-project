@@ -1,0 +1,83 @@
+cohort,customer,end,top10_overlap,interpretation
+2025 H2,AAL,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,AAPL,2025-12-31,0.1,A shortlist held fixed; smaller comparison universe
+2025 H2,ABBV,2025-12-31,0.7,A shortlist held fixed; smaller comparison universe
+2025 H2,ADNT,2025-12-31,0.5,A shortlist held fixed; smaller comparison universe
+2025 H2,AMZN,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,AVT,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,AZN,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,BA,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,BKNG,2025-12-31,0.5,A shortlist held fixed; smaller comparison universe
+2025 H2,BMO,2025-12-31,0.1,A shortlist held fixed; smaller comparison universe
+2025 H2,BP,2025-12-31,0.5,A shortlist held fixed; smaller comparison universe
+2025 H2,CAH,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,CCL,2025-12-31,0.4,A shortlist held fixed; smaller comparison universe
+2025 H2,CMCSA,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,COP,2025-12-31,0.8,A shortlist held fixed; smaller comparison universe
+2025 H2,COR,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,CVX,2025-12-31,0.6,A shortlist held fixed; smaller comparison universe
+2025 H2,DAL,2025-12-31,0.5,A shortlist held fixed; smaller comparison universe
+2025 H2,DE,2025-12-31,0.5,A shortlist held fixed; smaller comparison universe
+2025 H2,EPD,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,EQNR,2025-12-31,0.4,A shortlist held fixed; smaller comparison universe
+2025 H2,ET,2025-12-31,0.7,A shortlist held fixed; smaller comparison universe
+2025 H2,EXPE,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,F,2025-12-31,0.1,A shortlist held fixed; smaller comparison universe
+2025 H2,GILD,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,GM,2025-12-31,0.4,A shortlist held fixed; smaller comparison universe
+2025 H2,GOOGL,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,HSIC,2025-12-31,0.4,A shortlist held fixed; smaller comparison universe
+2025 H2,LEA,2025-12-31,0.4,A shortlist held fixed; smaller comparison universe
+2025 H2,MCK,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,MPC,2025-12-31,0.4,A shortlist held fixed; smaller comparison universe
+2025 H2,MRNA,2025-12-31,0.4,A shortlist held fixed; smaller comparison universe
+2025 H2,MSFT,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,NCLH,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,NOC,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,PAA,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,PBR,2025-12-31,0.5,A shortlist held fixed; smaller comparison universe
+2025 H2,PCAR,2025-12-31,0.5,A shortlist held fixed; smaller comparison universe
+2025 H2,PMT,2025-12-31,0.6,A shortlist held fixed; smaller comparison universe
+2025 H2,PSX,2025-12-31,0.8,A shortlist held fixed; smaller comparison universe
+2025 H2,QCOM,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,RCL,2025-12-31,0.1,A shortlist held fixed; smaller comparison universe
+2025 H2,RTX,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,SHEL,2025-12-31,0.9,A shortlist held fixed; smaller comparison universe
+2025 H2,SNEX,2025-12-31,0.4,A shortlist held fixed; smaller comparison universe
+2025 H2,SNY,2025-12-31,0.1,A shortlist held fixed; smaller comparison universe
+2025 H2,STLA,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,SU,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,T,2025-12-31,0.2,A shortlist held fixed; smaller comparison universe
+2025 H2,TM,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,TRGP,2025-12-31,0.6,A shortlist held fixed; smaller comparison universe
+2025 H2,VLO,2025-12-31,0.6,A shortlist held fixed; smaller comparison universe
+2025 H2,WMT,2025-12-31,0.3,A shortlist held fixed; smaller comparison universe
+2025 H2,XOM,2025-12-31,0.9,A shortlist held fixed; smaller comparison universe
+FY2026,AAPL,2026-03-28,0.2,A shortlist held fixed; smaller comparison universe
+FY2026,AMZN,2026-03-31,0.1,A shortlist held fixed; smaller comparison universe
+FY2026,AMZN,2026-06-26,0.2,A shortlist held fixed; smaller comparison universe
+FY2026,ARW,2026-03-31,0.3,A shortlist held fixed; smaller comparison universe
+FY2026,ARW,2026-04-24,0.4,A shortlist held fixed; smaller comparison universe
+FY2026,CSCO,2026-06-26,0.2,A shortlist held fixed; smaller comparison universe
+FY2026,CVS,2026-03-31,0.3,A shortlist held fixed; smaller comparison universe
+FY2026,CVS,2026-06-30,0.5,A shortlist held fixed; smaller comparison universe
+FY2026,DB,2026-06-30,0.7,A shortlist held fixed; smaller comparison universe
+FY2026,LMT,2026-07-03,0.3,A shortlist held fixed; smaller comparison universe
+FY2026,MCD,2026-05-31,0.5,A shortlist held fixed; smaller comparison universe
+FY2026,NOC,2026-07-03,0.4,A shortlist held fixed; smaller comparison universe
+FY2026,NOK,2026-06-26,0.4,A shortlist held fixed; smaller comparison universe
+FY2026,NVDA,2026-06-26,0.1,A shortlist held fixed; smaller comparison universe
+FY2026,ONEW,2026-06-30,0.5,A shortlist held fixed; smaller comparison universe
+FY2026,RTX,2026-07-03,0.3,A shortlist held fixed; smaller comparison universe
+FY2026,SNX,2026-04-24,0.1,A shortlist held fixed; smaller comparison universe
+FY2026,SNX,2026-06-30,0.2,A shortlist held fixed; smaller comparison universe
+FY2026,TGT,2026-03-31,0.1,A shortlist held fixed; smaller comparison universe
+FY2026,TGT,2026-06-25,0.3,A shortlist held fixed; smaller comparison universe
+FY2026,WMT,2026-03-31,0.2,A shortlist held fixed; smaller comparison universe
+FY2026,WMT,2026-04-30,0.2,A shortlist held fixed; smaller comparison universe
+FY2026,WMT,2026-05-30,0.1,A shortlist held fixed; smaller comparison universe
+FY2026,WMT,2026-05-31,0.1,A shortlist held fixed; smaller comparison universe
+FY2026,WMT,2026-06-25,0.0,A shortlist held fixed; smaller comparison universe
+FY2026,WMT,2026-06-30,0.1,A shortlist held fixed; smaller comparison universe
+FY2026,WMT,2026-07-31,0.4,A shortlist held fixed; smaller comparison universe
+FY2026,WMT,2026-08-02,0.4,A shortlist held fixed; smaller comparison universe
