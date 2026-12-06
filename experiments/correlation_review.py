@@ -306,6 +306,8 @@ def main():
                                               "inputs":manifest},indent=2)+"\n")
         print("Development gate selection:",chosen or "all",flush=True)
         print(total.to_string(),flush=True)
+        if chosen is not None:
+            results = evaluate("development",panels[2025],chosen)
     else:
         selection = json.loads(selection_path.read_text())
         if selection["code_sha256"] != digest(__file__) or selection["inputs"] != manifest:
