@@ -1,8 +1,55 @@
 # Inferring Hidden Economic Connections from Financial Shock Propagation
 
-A reproducible Track A prototype that asks whether repeated delayed responses to company-specific shocks contain useful evidence for reconstructing a sparse, static, undirected company network.
+A research project that tests whether stock-price reactions to company-specific shocks help identify business relationships. Phase A established the simulation and dashboard. Phase B compares the shock-response method with correlation across hundreds of real companies, then checks ranked pairs against independent commercial records.
 
-The repository contains a complete synthetic benchmark, four baselines, robustness sweeps, a real-price workflow, an offline-capable Streamlit dashboard, tests and final-submission material. Real-data rankings are exploratory statistical evidence. They do **not** prove causality, supplier relationships, ownership, contracts or direction of influence.
+## Phase B research checkpoint
+
+### Approach
+
+1. Build synchronized adjusted-close panels from a historical US market snapshot with 12.31 million observations and a separate Mendeley benchmark with 465 companies. Use dated index membership when defining the market-wide candidate roster.
+2. Fit market exposure and residual volatility on the prior calendar year. Compute standardized excess returns and measure signed candidate responses on the day of a large source move and the next session. Leave missing prices missing.
+3. Compare event-only rankings and a 90% correlation, 10% shock-response blend with market-adjusted correlation. Select settings on development data, evaluate the main models on later price windows and held-out firms, and measure uncertainty with paired customer resampling.
+4. Validate against a separate network of 322 listed-company links extracted from SEC filings, plus external operating records for selected cases. Audit a subset of benchmark ties and unfamiliar ranked leads against primary sources. Unlabeled pairs can include real business relationships.
+
+### Findings
+
+| Evaluation | Shock-response method | Correlation baseline |
+|---|---:|---:|
+| Planted directed links with known source shocks, average precision | 1.000 | 0.138 |
+| Second-half 2025 non-index supplier holdout, matched win rate across 79 links and 54 customers | 62.4% | 62.2% |
+| FY2026 holdout, matched win rate across 33 links in scans of 678–680 candidates | 78.2% | 79.2% |
+| Boeing groundings, documented exposed-airline comparisons won | 11 of 12 | 5 of 12 |
+| UAW walkouts, correct ordering by supplier revenue exposure across the two primary dates | 34.3% | 46.0% |
+
+The 2025 supplier blend ranked 30 of 79 documented links in the top ten. Its paired advantage over correlation was 0.2 percentage points, with a 95% customer-bootstrap interval of −1.6 to +1.9 points. Independently dated regulatory decisions helped surface some merger targets that correlation ranked poorly. Several other event tests, including issuer earnings, failed to improve on correlation. Primary filings corroborated all 16 sampled fiscal-year links and led to four refinements of the recorded relationship or revenue details.
+
+The evidence supports using stock returns to shortlist potential counterparties and using business records to confirm the tie. A direct commercial link and a delayed response to shared news can generate the same observed returns. The breadth of the filing tests has yet to establish a repeatable improvement from shock timing alone.
+
+- [Research manuscript](reports/research/large_network/MANUSCRIPT.md), including the six hypotheses and eight experiment families.
+- [Full findings](reports/research/large_network/FINDINGS.md), with links to ranked outputs, uncertainty estimates and external audits.
+- [Data sources and reproduction protocols](reports/research/large_network/DATA.md), with download locations, snapshot hashes and commands.
+- [Primary-source verification of 16 fiscal-year links](data/real/verified_fy2025_links.csv).
+
+### Reproduce the research
+
+Run from the repository root in a virtual environment. The large price snapshots and supplemental chart caches are downloaded locally. The [data notes](reports/research/large_network/DATA.md) specify how to prepare each input.
+
+```bash
+python -m pip install -r requirements-research.txt
+python -m pytest -q
+python -m experiments.recovery_limits
+# After preparing the bulk price inputs.
+python -m experiments.large_network
+python -m experiments.download_supplier_prices
+python -m experiments.supplier_replication
+python -m experiments.uaw_strike_recovery --download
+```
+
+For a new adjusted-close panel, run `python -m experiments.screen_company --help`. The screen accepts a `Date` column, ticker columns and a market benchmark, then returns ranked candidate counterparties.
+
+## Phase A prototype
+
+The `phase-a` tag preserves the original prototype with a synthetic benchmark, four baselines, robustness sweeps, a real-price workflow and an offline-capable Streamlit dashboard.
 
 ## Quick start
 
@@ -72,15 +119,7 @@ tests/                         unit and integration tests
 reports/                       results and university submission material
 ```
 
-## Interpretation boundary
-
-### Phase B research baseline
-
-The [research manuscript](reports/research/large_network/MANUSCRIPT.md) covers the
-stock-return screen, the identification limit, six hypotheses and eight experiment
-families. The [full results](reports/research/large_network/FINDINGS.md) and
-[input and reproduction notes](reports/research/large_network/DATA.md) document
-each test and link to the evidence.
+## Directed VAR baseline
 
 Run `python -m experiments.run_var_foundation` to fit an unweighted multivariate
 OLS VAR(2) on 2,000 seeded synthetic observations. Company 0 affects company 1
@@ -88,8 +127,4 @@ after two steps with coefficient −0.7. Both companies receive independent
 Gaussian innovations and the reverse effect is zero. The JSON output reports
 signed coefficients in both directions and the estimated forward delay. This
 single example checks lag alignment and orientation before sparse estimation
-and event weighting. The Phase A prototype is available at Git tag `phase-a`.
-
-### Prototype results
-
-The prototype establishes whether the method recovers edges in a controlled synthetic setting. The real-data phase provides ranked candidates and event-level traces for inspection. Common news, sector exposure, nonsynchronous trading, volatility clustering, model misspecification and multiple testing can all produce high scores. Independent economic evidence is required before describing any candidate as a real business connection.
+and event weighting.
