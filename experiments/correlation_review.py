@@ -280,12 +280,31 @@ def summarize(results):
 def main():
     parser = argparse.ArgumentParser(__doc__)
     parser.add_argument("--stage", choices=["development","test"], required=True)
+    parser.add_argument("--prepared", action="store_true", help="use hash-checked derived residual panels")
     args = parser.parse_args()
     DEST.mkdir(exist_ok=True,parents=True)
-    manifest = input_manifest()
     t0 = time.perf_counter()
-    prices = load_prices(start="2023-12-20")
-    panels = residual_panels(prices)
+    prepared_path = DEST / "prepared_manifest.json"
+    if args.prepared:
+        prepared = json.loads(prepared_path.read_text())
+        manifest = prepared["inputs"]
+        panels = {}
+        for year in (2025,2026):
+            path = DEST/f"prepared_{year}.parquet"
+            if digest(path) != prepared["panels"][path.name]:
+                raise ValueError(f"derived panel changed: {path}")
+            panels[year] = pd.read_parquet(path)
+    else:
+        manifest = input_manifest()
+        prices = load_prices(start="2023-12-20")
+        panels = residual_panels(prices)
+        hashes = {}
+        for year, panel in panels.items():
+            panels[year] = panel.loc[str(year-1):]
+            path = DEST/f"prepared_{year}.parquet"
+            panels[year].to_parquet(path)
+            hashes[path.name] = digest(path)
+        prepared_path.write_text(json.dumps({"inputs":manifest,"panels":hashes},indent=2)+"\n")
     prep = time.perf_counter()-t0
     selection_path = DEST / "selection.json"
     if args.stage == "development":
@@ -325,6 +344,7 @@ def main():
             frame.to_csv(DEST/f"{args.stage}_{key}.csv",index=False)
     (DEST/f"{args.stage}_run.json").write_text(json.dumps({
         "preparation_seconds":prep,"total_seconds":time.perf_counter()-t0,
+        "prepared_inputs":args.prepared,
         "python":platform.python_version(),"numpy":np.__version__,"pandas":pd.__version__,
         "code_sha256":digest(__file__),"inputs":manifest},indent=2)+"\n")
     print(summary[["cohort","method","labels","covered_labels","hits","reviews"]].to_string(index=False))
