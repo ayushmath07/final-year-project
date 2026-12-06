@@ -233,3 +233,20 @@ In development on 69 links across 48 customers, the 25% tail blend had the highe
 The 25% blend's paired differences versus correlation were −0.9 points in H2 2025 (95% customer-bootstrap interval −4.1 to +2.3) and −2.6 points in FY2026 (−7.3 to +1.0). The 10% blend's differences were +1.4 points (−0.5 to +3.4) and −0.6 points (−3.6 to +1.3). The six methods use the same archived controls within each analysis. Different cohort windows and candidate universes limit direct comparison between years. These results address whether a nonlinear stock-price response adds ranking information, even with the ordinary linear response removed. They do not establish an incremental advantage.
 
 Run `python -m experiments.incremental_shock_response` for the [test summary](incremental_shock_test_summary.csv) and [link-level results](incremental_shock_test_links.csv). The [development table](incremental_shock_development.csv) records every weight considered.
+
+## Do shocks uncover leads correlation would miss?
+
+The development-selected 25% tail blend moved 286 unlabeled candidate-window pairs into the top 25 from below the correlation cutoff. Correlation alone placed 265 unlabeled candidate-window pairs above that cutoff that the blend left below it. Both kinds of candidate were available in 26 of 28 windows and for all 16 customers. We took the four largest distinct-customer promotions and matched each to a correlation-only lead at a comparable review position for the same customer and time window. All eight names were fixed before looking up commercial evidence (commit `843277e`). Each focal window contained 678 candidates.
+
+| Origin | Promoted lead, correlation → blend rank | Correlation-only lead, correlation → blend rank |
+|---|---|---|
+| CVS Health | Johnson & Johnson, 111 → 24 | Snap-on, 24 → 85 |
+| Target | Nike, 94 → 18.5 | Zoetis, 18 → 62 |
+| Cisco | Constellation Brands, 100 → 25 | Avery Dennison, 25 → 48 |
+| Deutsche Bank | Newmont, 91 → 17 | Suncor, 17 → 76 |
+
+The primary-source audit confirmed **zero in-window direct commercial ties in four promoted leads and zero in four correlation-only leads**. All eight are unresolved under the frozen definition. Several have other documented connections. CVS reported direct Johnson & Johnson purchases in 2012 and announced a change involving a Johnson & Johnson product in 2026. The recent announcement does not identify who sold the product to CVS. Target's January 2026 announcement confirms that it appointed a former Nike executive to its board. Cisco identifies Avery Dennison as a technology partner in 2026 without specifying a bilateral contract for the period. Deutsche Bank's June 2026 13F reports investment discretion over positions in both Newmont and Suncor. An institutional holding does not identify a service or lending contract. [CVS historical filing](https://www.sec.gov/Archives/edgar/data/64803/000119312513134512/d511531d8k.htm) · [CVS 2026 announcement](https://investors.cvshealth.com/news/news-details/2026/CVS-Caremark-Expands-Biosimilar-Adoption-Through-Formulary-Updates-to-Improve-Affordability-and-Access/default.aspx) · [Target appointment](https://corporate.target.com/press/release/2026/01/target-appoints-former-nike-and-hanesbrands-executives-to-board-of-directors) · [Cisco partner overview](https://www.cisco.com/c/dam/en_us/about/company-store/ctia-through-cisco-store-overview.pdf#page=6) · [Deutsche Bank holdings](https://www.sec.gov/Archives/edgar/data/948046/000094804626000042/xslForm13F_X02/infotable.xml)
+
+This audit tests the leads most strongly promoted by the 25% tail blend outside the original label file. A lack of corroboration in eight deliberately selected cases gives no estimate of an overall false-positive rate. It does limit the evidence for incremental commercial-link discovery in the cases where shocks changed the rankings most.
+
+Run `python -m experiments.freeze_shock_promoted_leads` for the [frozen pairs](shock_promoted_shortlist.csv) and [window coverage](shock_promoted_coverage.csv). The [audit records](shock_promoted_audit.csv) preserve the source and outcome for all eight leads.
