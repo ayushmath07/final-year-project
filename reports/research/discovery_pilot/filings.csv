@@ -1,0 +1,13 @@
+origin,sec_original,text_copy,text_sha256
+AFL,https://www.sec.gov/Archives/edgar/data/4977/000162828026011402/afl-20251231.htm,https://filings.tools/afl/10-k/2025-12-31,856de179dc981a5af729112986efb45e6c7579c20aad676a8e135f843b3c6c93
+AWK,https://www.sec.gov/Archives/edgar/data/1410636/000141063626000034/awk-20251231.htm,https://filings.tools/awk/10-k/2025-12-31,90f0df054d112cfa592b1a020d3e78d6f72e8988ee06bc7d4a9351fe300995cd
+DGX,https://www.sec.gov/Archives/edgar/data/1022079/000102207926000015/dgx-20251231.htm,https://filings.tools/dgx/10-k/2025-12-31,28a1a38acfaf2b7ba528fdacdd34cfab2128165df231ed0d904f4daf904d1931
+EQIX,https://www.sec.gov/Archives/edgar/data/1101239/000110123926000032/eqix-20251231.htm,https://filings.tools/eqix/10-k/2025-12-31,576264ed9e3107bccb21faa69bda7f561b3a878c79cadf305bd7258dda35739d
+FRT,https://www.sec.gov/Archives/edgar/data/34903/000003490326000017/frt-20251231.htm,https://filings.tools/frt/10-k/2025-12-31,bef2cc748865967d7cc379dcd1053ceccaa842cc4a3048a57de1dd7278d56ea0
+GDDY,https://www.sec.gov/Archives/edgar/data/1609711/000160971126000010/gddy-20251231.htm,https://filings.tools/gddy/10-k/2025-12-31,632df7af0194ad239a4f0e0069a41eac09eba4918fbbe9240718f45419e783c5
+GWW,https://www.sec.gov/Archives/edgar/data/277135/000027713526000011/gww-20251231.htm,https://filings.tools/gww/10-k/2025-12-31,cac05d9e5173d1da2a13ab1380414f0de81bfff3903d966ab4f02b1331e3d0a1
+LYV,https://www.sec.gov/Archives/edgar/data/1335258/000133525826000009/lyv-20251231.htm,https://filings.tools/lyv/10-k/2025-12-31,0bb623add9fa4d25b494c6b1857b42f873a0e99b7448804c5a2ec738a9036e62
+MLM,https://www.sec.gov/Archives/edgar/data/916076/000119312526059193/mlm-20251231.htm,https://filings.tools/mlm/10-k/2025-12-31,52c0ea0c1abe99dda909b3621aeefca9a1b22f95817fd95c32c828b938a73fb0
+MRK,https://www.sec.gov/Archives/edgar/data/310158/000031015826000063/mrk-20251231.htm,https://filings.tools/mrk/10-k/2025-12-31,3597dcbe487531413b907bd551f69af6a09c7a4c9a75d9aff0b043f02fc2714d
+SKYD,https://www.sec.gov/Archives/edgar/data/2041610/000204161026000011/psky-20251231.htm,https://filings.tools/psky/10-k/2025-12-31,ad060e8219bd838d03d16b261b8213c7837e3f5b838ec52f421c95ecb3b85a23
+SYF,https://www.sec.gov/Archives/edgar/data/1601712/000160171226000006/syf-20251231.htm,https://investors.synchrony.com/filings-regulatory/sec-filings/all-sec-filings/content/0001601712-26-000006/syf-20251231.htm,ca0b4e1729d20dd21b892dde904b0c41118015c192c75611d477d238cc7152a1
