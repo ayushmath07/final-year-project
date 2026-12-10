@@ -8,6 +8,8 @@ An independent [correlation and shortlist review](reports/research/correlation_r
 adds a frozen separate-date benchmark, a research memo and small derived inputs
 for rerunning the comparison without downloading the full price archive.
 
+A [twelve-company discovery pilot](reports/research/discovery_pilot/RESULTS.md) froze each method's top ten before collecting fresh filing evidence. Across 412 unique pairs, the annual filings verified five direct commercial ties. The blend found three in 120 slots, Pearson and Spearman found two each, shock response found two, and a uniform control found zero.
+
 ### Approach
 
 1. Build synchronized adjusted-close panels from a historical US market snapshot with 12.31 million observations and a separate Mendeley benchmark with 465 companies. Use dated index membership when defining the market-wide candidate roster.
@@ -55,7 +57,7 @@ python -m experiments.plant_disruption_recovery
 python -m experiments.huawei_policy_recovery
 ```
 
-For a new adjusted-close panel, run `python -m experiments.screen_company --help`. The screen accepts a `Date` column, ticker columns and a market benchmark, then returns ranked candidate counterparties.
+For a new adjusted-close panel, run `python -m experiments.screen_company --help`. The daily screen ranks candidates by absolute market-adjusted Pearson correlation by default. Select `--method spearman`, `--method blend` or `--method event` to compare alternative rankings on the same input. Provide a `Date` column, ticker columns and a market benchmark such as SPY. The event option uses large moves in the origin stock. The separate policy and incident studies use external announcement dates.
 
 ## Phase A prototype
 

@@ -25,3 +25,17 @@ def test_missing_price_removes_both_adjacent_returns():
     prices.loc["2025-01-06","A"] = np.nan
     sample = price_residuals(prices,"SPY","2025-01-01","2025-01-15")
     assert sample.loc["2025-01-06":"2025-01-07","A"].isna().all()
+
+
+def test_cli_correlation_methods_match_frozen_scores_with_ties_and_gaps():
+    rng = np.random.default_rng(17)
+    sample = pd.DataFrame(rng.normal(size=(120, 4)), columns=["Z", "X", "O", "B"])
+    sample.loc[5:9, "X"] = np.nan
+    sample.loc[7, "O"] = 12
+    sample["A"] = sample["Z"]
+    clipped = sample.clip(-8, 8)
+    for method in ("pearson", "spearman"):
+        result = rank_candidates(sample, "O", method)
+        expected = clipped.corr(method=method)["O"].drop("O").abs().sort_index()
+        np.testing.assert_allclose(result.score, expected[result.index])
+        assert result.index.tolist() == expected.sort_values(ascending=False, kind="stable").index.tolist()

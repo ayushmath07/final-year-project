@@ -28,13 +28,22 @@ def rank_candidates(sample, origin, method="blend"):
         raise ValueError("no eligible candidates")
     pct = result.rank(pct=True)
     event = (pct.instant + pct.lag) / 2
-    if method == "event":
+    if method == "pearson":
+        result["score"] = result["corr"]
+    elif method == "spearman":
+        clipped = sample.clip(-8, 8)
+        result["score"] = clipped[result.index].corrwith(clipped[origin], method="spearman").abs()
+    elif method == "event":
         result["score"] = event
     elif method == "blend":
         result["score"] = .90 * pct["corr"] + .10 * event
     else:
-        raise ValueError("method must be 'event' or 'blend'")
-    result["rank"] = result.score.rank(ascending=False)
+        raise ValueError("method must be 'pearson', 'spearman', 'event' or 'blend'")
+    if method in ("pearson", "spearman"):
+        result = result.sort_index()
+        result["rank"] = result.score.rank(ascending=False, method="first")
+    else:
+        result["rank"] = result.score.rank(ascending=False)
     result["origin_shocks"] = int((sample[origin].abs() >= 2).sum())
     return result.sort_values("rank",kind="stable").rename_axis("candidate")
 

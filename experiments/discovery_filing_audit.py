@@ -8,6 +8,7 @@ from pathlib import Path
 from urllib.parse import urljoin
 
 import pandas as pd
+import numpy as np
 import requests
 from bs4 import BeautifulSoup
 
@@ -76,8 +77,13 @@ def fetch():
         source, copy = meta.read_text(encoding="utf-8").splitlines()
         records.append((origin, source, copy, hashlib.sha256(dest.read_bytes()).hexdigest()))
         print("Fetched", origin, dest.stat().st_size, flush=True)
-    pd.DataFrame(records, columns=["origin","sec_original","text_copy","text_sha256"]).to_csv(
-        PILOT / "filings.csv", index=False)
+    manifest = pd.DataFrame(records, columns=["origin","sec_original","text_copy","text_sha256"])
+    path = PILOT / "filings.csv"
+    if path.exists():
+        if not manifest.equals(pd.read_csv(path)):
+            raise ValueError("Retrieved filing differs from the published manifest")
+    else:
+        manifest.to_csv(path, index=False)
 
 
 def normalize(value):
@@ -116,10 +122,42 @@ def search():
         CACHE / "passages.csv", index=False)
 
 
+def summarize():
+    key = pd.read_csv(PILOT / "method_key.csv")
+    queue = pd.read_csv(PILOT / "blind_queue.csv")
+    decisions = pd.read_csv(PILOT / "adjudications.csv")
+    ids = ["case_id", "origin", "candidate"]
+    paired = queue.merge(decisions, on=ids, how="outer", indicator=True, validate="one_to_one")
+    if not paired._merge.eq("both").all() or not paired.status.isin(
+            ["confirmed", "contradicted", "unresolved"]).all():
+        raise ValueError("Every frozen pair requires exactly one valid decision")
+    scored = key.merge(paired[ids + ["status"]], on=["origin", "candidate"],
+                       how="left", validate="many_to_one")
+    counts = scored.groupby(["origin", "method"]).size()
+    if scored.status.isna().any() or len(counts) != 60 or not counts.eq(10).all():
+        raise ValueError("Expected five complete ten-candidate lists per origin")
+    metrics = scored.assign(hit=scored.status.eq("confirmed")).pivot_table(
+        index="origin", columns="method", values="hit", aggfunc="sum").astype(int)
+    if metrics.isna().any().any() or metrics.shape != (12, 5):
+        raise ValueError("Unexpected enrollment")
+    rng = np.random.default_rng(20261211)
+    draws = rng.integers(12, size=(10000, 12))
+    rows = []
+    for method in metrics:
+        delta = (metrics[method] - metrics["correlation"]).to_numpy()
+        lo, hi = np.quantile(delta[draws].mean(axis=1), [.025, .975])
+        states = scored.loc[scored.method.eq(method), "status"].value_counts()
+        rows.append((method, 120, states.get("confirmed", 0), states.get("contradicted", 0),
+                     states.get("unresolved", 0), metrics[method].mean(), delta.mean(), lo, hi))
+    results = pd.DataFrame(rows, columns=["method", "slots", "confirmed", "contradicted",
+                           "unresolved", "confirmed_per_ten", "difference_vs_pearson", "lo95", "hi95"])
+    results.to_csv(PILOT / "results.csv", index=False)
+    metrics.to_csv(PILOT / "hits_by_origin.csv")
+    print(results.to_string(index=False))
+
+
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["fetch", "search"])
-    if parser.parse_args().stage == "fetch":
-        fetch()
-    else:
-        search()
+    stages = {"fetch": fetch, "search": search, "summarize": summarize}
+    parser.add_argument("stage", choices=stages)
+    stages[parser.parse_args().stage]()

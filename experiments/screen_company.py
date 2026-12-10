@@ -12,7 +12,8 @@ def main():
     parser.add_argument("origin")
     parser.add_argument("--market", default="SPY")
     parser.add_argument("--sector-etfs",nargs="+",default=[],help="sector ETF columns for pre-period factor selection")
-    parser.add_argument("--method",choices=["blend","event"],default="blend")
+    parser.add_argument("--method", choices=["pearson", "spearman", "blend", "event"],
+                        default="pearson", help="daily ranking method (default: pearson)")
     parser.add_argument("--start", required=True)
     parser.add_argument("--end", required=True)
     parser.add_argument("--output", help="optional path for all candidate ranks")

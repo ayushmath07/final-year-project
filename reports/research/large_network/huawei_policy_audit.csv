@@ -1,0 +1,6 @@
+ticker,status,evidence,source
+AOS,unresolved,"A. O. Smith reported that a short seller released a report on May 16. This competing company news falls in the event window. The search identified no first-party evidence of a sale to Huawei around 2019.",https://investor.aosmith.com/node/18186/pdf
+ADI,confirmed,"In the August earnings call the CFO explained the suspension and partial resumption of shipments to Huawei.",https://investor.analog.com/static-files/0daab2a0-e88b-43d1-af31-726b134434f1#page=4
+DE,unresolved,"Deere released its results and reduced its outlook on May 17. The search identified no first-party evidence of a sale to Huawei around 2019.",https://www.sec.gov/Archives/edgar/data/315189/000155837019005158/ex-99d1.htm
+MCHP,confirmed,"Microchip disclosed that Huawei historically accounted for 1–2% of net sales and discussed the 2019 restrictions in its quarterly earnings exhibit.",https://www.sec.gov/Archives/edgar/data/827054/000082705419000193/exhibit991q1fy20.htm
+TXN,confirmed,"Texas Instruments discussed its suspension and resumption of product shipments to Huawei in its July 2019 earnings call.",https://investor.ti.com/static-files/37f12005-8e4c-4d8d-b297-916ec4690d73
