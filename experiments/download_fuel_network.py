@@ -1,4 +1,5 @@
 """Download versioned EIA tables and MSHA public records for the fuel-network study."""
+import argparse
 import hashlib
 import json
 from concurrent.futures import ThreadPoolExecutor
@@ -11,6 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CACHE = ROOT / "reports/_build/fuel_network"
 PUDL = "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.1.0/"
 MSHA = "https://arlweb.msha.gov/OpenGovernmentData/DataSets/"
+EIA = "https://www.eia.gov/electricity/data/eia923/archive/xls/"
 SOURCES = {
     name + ".parquet": PUDL + name + ".parquet"
     for name in (
@@ -25,13 +27,20 @@ SOURCES.update({name: MSHA + name for name in (
 
 def chunk(url, start, end, size, etag):
     headers = {"Range": f"bytes={start}-{end}", "Accept-Encoding": "identity"}
-    with requests.get(url, params={"part": f"{start}-{end}"}, headers=headers, timeout=(15, 40)) as resp:
-        resp.raise_for_status()
-        if (resp.status_code != 206 or resp.headers.get("Content-Range") != f"bytes {start}-{end}/{size}"
-                or etag and resp.headers.get("ETag") not in (None, etag)
-                or len(resp.content) != end-start+1):
-            raise ValueError(f"Invalid range {start}-{end} for {url}")
-        return resp.content
+    for attempt in range(3):
+        try:
+            params = {"part": f"{start}-{end}", "attempt": attempt}
+            with requests.get(url, params=params, headers=headers, timeout=(15, 40)) as resp:
+                resp.raise_for_status()
+                if (resp.status_code != 206
+                        or resp.headers.get("Content-Range") != f"bytes {start}-{end}/{size}"
+                        or etag and resp.headers.get("ETag") not in (None, etag)
+                        or len(resp.content) != end-start+1):
+                    raise ValueError(f"Invalid range {start}-{end} for {url}")
+                return resp.content
+        except (requests.RequestException, ValueError):
+            if attempt == 2:
+                raise
 
 
 def acquire(name, url, pool):
@@ -65,14 +74,21 @@ def acquire(name, url, pool):
     return record
 
 
-def main():
+def main(sources, manifest):
     CACHE.mkdir(parents=True, exist_ok=True)
     with ThreadPoolExecutor(max_workers=6) as ranges:
         with ThreadPoolExecutor(max_workers=3) as files:
-            jobs = [files.submit(acquire, name, url, ranges) for name, url in SOURCES.items()]
+            jobs = [files.submit(acquire, name, url, ranges) for name, url in sources.items()]
             records = [job.result() for job in jobs]
-    (CACHE / "inputs.json").write_text(json.dumps(records, indent=2)+"\n", encoding="utf-8")
+    (CACHE / manifest).write_text(json.dumps(records, indent=2)+"\n", encoding="utf-8")
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--receipts", nargs="+", type=int, choices=range(2014, 2025))
+    args = parser.parse_args()
+    if args.receipts:
+        names = sorted({f"f923_{year}.zip" for year in args.receipts})
+        main({name: EIA + name for name in names}, "raw_receipt_files.json")
+    else:
+        main(SOURCES, "inputs.json")

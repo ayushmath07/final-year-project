@@ -98,7 +98,7 @@ def production_collapses(panel, first, last):
                                        "msha_mine_name", "operator", "controller"])
 
 
-def energy_inputs(begin, end):
+def energy_inputs(begin, end, first, last):
     monthly = CACHE / "core_eia923__monthly_fuel_receipts_costs.parquet"
     mines = CACHE / "core_eia923__entity_coalmine.parquet"
     params = [str(monthly), str(mines), pd.Timestamp(begin, 1, 1), pd.Timestamp(end, 12, 1)]
@@ -131,7 +131,16 @@ def energy_inputs(begin, end):
     invalid = grouped.invalid.unstack().reindex(index=index, columns=all_plants).gt(0)
     totals = totals.where(totals.notna() | ~observed, 0).mask(invalid)
     usable = heat.groupby(["date", "plant"]).invalid.transform("sum").eq(0)
-    known = heat[usable & heat.mine.notna() & heat.heat.gt(0)].copy()
+    recent = heat[usable & heat.mine.gt(0) & heat.heat.gt(0) & heat.date.dt.year.gt(2024)].copy()
+    path = OUT / "coal_shipments.csv.gz"
+    metadata = json.loads((OUT / "raw_shipment_sources.json").read_text(encoding="utf-8"))
+    if digest(path) != metadata["output_sha256"]:
+        raise ValueError("Recovered shipment labels have changed")
+    historic = pd.read_csv(path, parse_dates=["date"])
+    missing_years = set(range(first-1, last+1)) - set(historic.date.dt.year)
+    if missing_years:
+        raise ValueError(f"Missing original mine identifiers for {sorted(missing_years)}")
+    known = pd.concat([historic, recent[["mine", "plant", "date", "heat"]]], ignore_index=True)
     known["mine"] = known.mine.astype(int)
     return totals, known
 
@@ -166,6 +175,37 @@ def quality_summary(events, windows, stage):
     return pd.DataFrame(rows)
 
 
+def replacement_checks(edges, events):
+    sample = edges.loc[edges.covered & edges.prior_season_focal_heat.gt(0)
+                       & edges.prior_season_total_heat.gt(0) & edges.post_total_heat.notna()].copy()
+    sample = sample.merge(events[["order_id", "production_change"]], on="order_id", validate="many_to_one")
+    before, after = sample.prior_season_total_heat, sample.post_total_heat
+    focal_before, focal_after = sample.prior_season_focal_heat, sample.post_focal_heat
+    lost = focal_before-focal_after
+    other_change = (after-focal_after)-(before-focal_before)
+    declined = lost.ge(.10*focal_before)
+    sample["focal_loss_fraction"] = lost/focal_before
+    sample["share_replaced"] = (other_change/lost).where(declined)
+    sample["aggregate_deficit"] = (before-after)/before
+    sample["same_season_ship_share"] = focal_before/before
+    return sample
+
+
+def bounds_sensitivity(checks):
+    sample = checks.loc[checks.production_change.between(-1, -.00001)].copy()
+    rows = []
+    for replacement in (0., .25, .5):
+        for disturbance in (.05, .15, .30):
+            cut = -sample.production_change
+            lower = np.maximum(0, (sample.aggregate_deficit - disturbance)/cut)
+            upper = np.minimum(1, (sample.aggregate_deficit + replacement + disturbance)/cut)
+            observed = sample.same_season_ship_share
+            rows.append((replacement, disturbance, len(sample), int(lower.gt(upper).sum()),
+                         int(lower.gt(0).sum()), int((observed.ge(lower) & observed.le(upper)).sum())))
+    return pd.DataFrame(rows, columns=["replacement_limit", "disturbance_limit", "linked_observations",
+                                       "infeasible", "positive_lower_bound", "observed_share_in_interval"])
+
+
 def run(stage, design):
     for item in json.loads((OUT / "source_files.json").read_text(encoding="utf-8")):
         if digest(CACHE / item["file"]) != item["sha256"]:
@@ -180,7 +220,7 @@ def run(stage, design):
         events = select_orders(all_orders, first, last)
         production = mine_production(first-3, last+1, set(events.mine))
     ids = set(events.mine)
-    monthly, known = energy_inputs(first-3, last+1)
+    monthly, known = energy_inputs(first-3, last+1, first, last)
     quarter = monthly.groupby(monthly.index.to_period("Q")).sum(min_count=3)
     mine_heat = {mine: group.pivot_table(index="date", columns="plant", values="heat", aggfunc="sum")
                  for mine, group in known[known.mine.isin(ids)].groupby("mine")}
@@ -263,6 +303,10 @@ def run(stage, design):
                         ("events", first_stage), ("summary", summary)):
         prefix = f"{design}_{stage}"
         frame.to_csv(OUT / f"{prefix}_{name}.csv", index=False, lineterminator="\n", float_format="%.10g")
+    if use_production:
+        checks = replacement_checks(edges, first_stage)
+        checks.to_csv(OUT / f"{prefix}_replacements.csv", index=False, lineterminator="\n", float_format="%.10g")
+        bounds_sensitivity(checks).to_csv(OUT / f"{prefix}_bounds.csv", index=False, lineterminator="\n")
     print(summary.to_string(index=False))
 
 
