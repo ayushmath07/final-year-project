@@ -1,0 +1,458 @@
+[
+  {
+    "month": "2024-07",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2024-07-01",
+            "end_date": "2024-07-31"
+          }
+        ]
+      }
+    },
+    "sha256": "ac2942d2f051906533490470ba1c015928adf6899750eea58e53b7c594030321"
+  },
+  {
+    "month": "2024-08",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2024-08-01",
+            "end_date": "2024-08-31"
+          }
+        ]
+      }
+    },
+    "sha256": "f000a3809def1c82f30f07960caa210cb8b8376784ab061fef4b574d1e9be12d"
+  },
+  {
+    "month": "2024-09",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2024-09-01",
+            "end_date": "2024-09-30"
+          }
+        ]
+      }
+    },
+    "sha256": "87478bfbd0e03c3cdd5c54b4d5d331a4d38cdf74bbb0c98d968035abc1277dee"
+  },
+  {
+    "month": "2024-10",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2024-10-01",
+            "end_date": "2024-10-31"
+          }
+        ]
+      }
+    },
+    "sha256": "7bc45b3f2a2f34c530da077b1f1fd34f95ed5801746610eb0b31011dfa1c0b7f"
+  },
+  {
+    "month": "2024-11",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2024-11-01",
+            "end_date": "2024-11-30"
+          }
+        ]
+      }
+    },
+    "sha256": "29178949c29ac2c8d2e98087957a8086f1e2537bcffb8b741083f1f104e712ae"
+  },
+  {
+    "month": "2024-12",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2024-12-01",
+            "end_date": "2024-12-31"
+          }
+        ]
+      }
+    },
+    "sha256": "5b58ea61d71d0117bb52601eb533ddc6189a223bd7bb7593a614148f6043c383"
+  },
+  {
+    "month": "2025-07",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2025-07-01",
+            "end_date": "2025-07-31"
+          }
+        ]
+      }
+    },
+    "sha256": "7f840da32ee18f2f3fb66ad5357a9471625ecc943608922e3f4fde0e542a69b2"
+  },
+  {
+    "month": "2025-08",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2025-08-01",
+            "end_date": "2025-08-31"
+          }
+        ]
+      }
+    },
+    "sha256": "593d339f434e2713b5c0f3f25898e11f6929d5a811ecbf1e6b087b7822058d4f"
+  },
+  {
+    "month": "2025-09",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2025-09-01",
+            "end_date": "2025-09-30"
+          }
+        ]
+      }
+    },
+    "sha256": "bd626477e10faeb37730378c8eb0ac43e234dd899e956a7ba26d94023cf77dbf"
+  },
+  {
+    "month": "2025-10",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2025-10-01",
+            "end_date": "2025-10-31"
+          }
+        ]
+      }
+    },
+    "sha256": "ae982be8a3af9798a5b452e590f658ce0c2b3dfc1ca5d953cb3da024ae6f0616"
+  },
+  {
+    "month": "2025-11",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2025-11-01",
+            "end_date": "2025-11-30"
+          }
+        ]
+      }
+    },
+    "sha256": "1770f657c9a5b549aa7cbef794cb8638aea7191d7e4e00ac03273299a3507759"
+  },
+  {
+    "month": "2025-12",
+    "rows": 100,
+    "request": {
+      "subawards": true,
+      "page": 1,
+      "limit": 100,
+      "sort": "Sub-Award Amount",
+      "order": "desc",
+      "fields": [
+        "Prime Award ID",
+        "Prime Recipient Name",
+        "Prime Award Recipient UEI",
+        "Sub-Award ID",
+        "Sub-Awardee Name",
+        "Sub-Recipient UEI",
+        "Sub-Award Date",
+        "Sub-Award Amount",
+        "Awarding Agency",
+        "Sub-Award Type"
+      ],
+      "filters": {
+        "award_type_codes": [
+          "A",
+          "B",
+          "C",
+          "D"
+        ],
+        "time_period": [
+          {
+            "start_date": "2025-12-01",
+            "end_date": "2025-12-31"
+          }
+        ]
+      }
+    },
+    "sha256": "38d69a9d9f89f702b3127cba14ed9effcf4976fb8e8c2593f34784e8f1a20f1b"
+  }
+]

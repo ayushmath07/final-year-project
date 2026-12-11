@@ -104,6 +104,12 @@ Shock response alone ranked Oracle first for Paramount Skydance, whose filing re
 
 The five-name Huawei follow-up verified three previously unlabeled suppliers. Prior semiconductor affinity selected all three. The initial policy response selected one of the three and two unresolved firms with contemporaneous company-specific news. [Follow-up evidence](huawei_policy_audit.csv)
 
+### Nonlinear distribution responses
+
+A separate experiment measured next-session changes in a candidate's return distribution conditional on large or small origin moves, using replication across two chronological blocks. In 280-firm simulations, the score recovered 145.45 out of 240 planted links at 504 evaluation sessions and 238.00 at 2,016 sessions. Pearson at the true lag recovered 22.35 and 20.65 at the same review budget. The 11.53× long-panel gain applies to a scale-response mechanism with zero population linear correlation. Across the archived H2 2025 and FY2026 real-company cohorts, the score recovered one and zero documented ties, compared with 15 and five for full-window Pearson. The covered labels cap the maximum observable gain in those cohorts at 5.07× and 6.60×. [Design and results](../distribution_recovery/RESULTS.md)
+
+We construct observationally equivalent structural models in which the same prices arise from direct transmission and from latent common shocks. Independent interventions distinguish the models under the stated exclusion and propagation assumptions. The construction makes the interpretation of H3 and H5 precise. Even a score that detects a nonlinear return response can leave the direct economic link and its direction unidentified from observed returns. [Identification and finite-budget bounds](../distribution_recovery/IDENTIFICATION.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

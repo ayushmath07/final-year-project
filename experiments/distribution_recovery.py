@@ -57,21 +57,25 @@ def best(values, k):
     return np.argsort(-np.where(np.isfinite(values), values, -np.inf), axis=-1, kind="stable")[..., :k]
 
 
-def simulation():
+def simulation(sessions=504):
     rows = []
     origins, targets, budget = 120, 160, 4
+    end = 252 + sessions
+    midpoint = 252 + sessions // 2
     for seed in range(20):
         rng = np.random.default_rng(271800 + seed)
-        source = rng.normal(size=(757, origins))
+        source = rng.normal(size=(end + 1, origins))
         intervention = rng.normal(size=source.shape)
-        noise = rng.normal(size=(756, targets))
+        noise = rng.normal(size=(end + 1, targets))
         edges = np.zeros((origins, targets), dtype=bool)
         for row in edges:
             row[rng.choice(targets, size=2, replace=False)] = True
 
         def destination(exposure):
             scale = 1 + 1.8 * ((np.abs(exposure[:-1]) > 1.15).astype(float) @ edges)
-            return noise * scale
+            observed = noise.copy()
+            observed[1:] *= scale
+            return observed
 
         observed = destination(source)
         masked = destination(source.copy())
@@ -83,7 +87,7 @@ def simulation():
             ("independent", source, noise),
         ):
             thresholds = fit_thresholds(x[:252], y[:252])
-            first, second = slice(252, 499), slice(504, 756)
+            first, second = slice(252, midpoint - 5), slice(midpoint, end)
             left = cdf_contrasts(x[first], y[first], *thresholds)
             right = cdf_contrasts(x[second], y[second], *thresholds)
             distribution = replicated_score(left, right)
@@ -161,9 +165,12 @@ def real():
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("stage", choices=["simulation", "real"])
-    if parser.parse_args().stage == "simulation":
-        result = simulation()
-        result.to_csv(OUT / "simulation_trials.csv", index=False)
+    parser.add_argument("--sessions", type=int, choices=[504, 2016], default=504)
+    args = parser.parse_args()
+    if args.stage == "simulation":
+        result = simulation(args.sessions)
+        suffix = "" if args.sessions == 504 else f"_{args.sessions}"
+        result.to_csv(OUT / f"simulation_trials{suffix}.csv", index=False)
         print(result.groupby(["arm", "method"]).reference_hits.agg(["mean", "min", "max"]))
     else:
         windows, ranks, result = real()
