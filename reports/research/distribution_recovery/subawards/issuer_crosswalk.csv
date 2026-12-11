@@ -1,0 +1,58 @@
+name,ticker,first_date,last_date,source
+3M Company,MMM,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/66740/000006674025000006/mmm-20241231.htm
+Aerojet Rocketdyne Inc,LHX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/202058/000020205825000023/a10-kexhibit21cy24xq4.htm
+Amazon Web Services Inc,AMZN,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1018724/000101872425000004/amzn-20241231xex211.htm
+Bath Iron Works Corporation,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+Bell Textron Inc,TXT,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/217346/000021734625000017/q4202410k-exx21.htm
+Booz Allen Hamilton Holding Corporation,BAH,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1443646/000144364624000075/bah-20240331.htm
+Booz Allen Hamilton Inc,BAH,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1443646/000144364624000075/bah-20240331xex21.htm
+CACI Inc Federal,CACI,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/16058/000001605824000132/caci20240630ex211.htm
+Caterpillar Inc,CAT,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/18230/000001823025000008/cat-20241231.htm
+Curtiss-Wright Electro-Mechanical Corporation,CW,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/26324/000002632421000007/exhibit21_20201231.htm
+Electric Boat Corporation,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+Exotic Metals Forming Company LLC,PH,2024-07-01,2025-12-31,https://investors.parker.com/sec-filings/all-sec-filings/content/0000076334-19-000135/ph-10qxq19302019.htm
+GE Aviation Systems LLC,GE,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ex21subsidiariesofregistra.htm
+GE Aviation Systems Limited,GE,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ex21subsidiariesofregistra.htm
+General Dynamics Corporation,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/gd-20241231.htm
+General Dynamics Information Technology Inc,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+General Dynamics Land Systems Inc,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+General Dynamics Mission Systems Inc,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+General Dynamics One Source LLC,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+General Dynamics Ordnance and Tactical Systems Inc,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+General Dynamics-OTS Inc,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+General Electric Company,GE,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40545/000004054525000015/ge-20241231.htm
+HII Mission Technologies Corp,HII,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1501585/000150158525000006/hii-ex211202410xk.htm
+Hamilton Sundstrand Corporation,RTX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/exhibit212024-12x3110xk.htm
+Hamilton Sundstrand Space Systems International Inc,RTX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/exhibit212024-12x3110xk.htm
+Henry Schein Inc,HSIC,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1000228/000100022825000014/hsic-20241228.htm
+Honeywell International Inc,HON,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/773840/000077384025000010/hon-20241231.htm
+Howmet Aerospace Inc,HWM,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/4281/000000428125000011/hwm-20241231.htm
+Howmet Corporation,HWM,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/4281/000000428125000011/ex21_4q24.htm
+Huntington Ingalls Incorporated,HII,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1501585/000150158525000006/hii-ex211202410xk.htm
+Huntington Ingalls Industries Inc,HII,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1501585/000150158525000006/hii-20241231.htm
+International Business Machines Corporation,IBM,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/51143/000005114325000015/ibm-20241231.htm
+L3 Technologies Inc,LHX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/202058/000020205825000023/a10-kexhibit21cy24xq4.htm
+L3Harris Cincinnati Electronics Corporation,LHX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/202058/000020205825000023/a10-kexhibit21cy24xq4.htm
+L3Harris Interstate Electronics Corporation,LHX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/202058/000020205825000023/a10-kexhibit21cy24xq4.htm
+L3Harris Technologies Inc,LHX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/202058/000020205825000023/hrs-20250103.htm
+Leidos Biomedical Research Inc,LDOS,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1336920/000133692024000008/ldos12292023ex21.htm
+Leidos Inc,LDOS,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1336920/000133692024000008/ldos12292023ex21.htm
+Lockheed Martin Corporation,LMT,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/936468/000093646825000009/lmt-20241231.htm
+Metro Machine Corp,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+Moog Inc,MOG-A,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/67887/000006788724000166/mog-20240928.htm
+National Steel and Shipbuilding Company,GD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/40533/000004053325000008/ex21-20241231.htm
+Northrop Grumman Corporation,NOC,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1133421/000113342125000006/noc-20241231.htm
+Northrop Grumman Systems Corporation,NOC,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/1133421/000113342125000006/noc-12312024xex21.htm
+Parsons Corporation,PSN,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/275880/000095017024014927/psn-ex21_1.htm
+Parsons Government Services Inc,PSN,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/275880/000095017024014927/psn-ex21_1.htm
+RTX Corporation,RTX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/exhibit212024-12x3110xk.htm
+Raytheon Company,RTX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/exhibit212024-12x3110xk.htm
+Rockwell Collins Inc,RTX,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/101829/000010182925000005/exhibit212024-12x3110xk.htm
+Sikorsky Aircraft Corporation,LMT,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/936468/000093646825000009/ex21q42024.htm
+Simmonds Precision Products Inc,RTX,2024-07-01,2025-10-05,https://www.sec.gov/Archives/edgar/data/1260221/000126022125000081/tdg-20250930.htm
+Simmonds Precision Products Inc,TDG,2025-10-07,2025-12-31,https://www.sec.gov/Archives/edgar/data/1260221/000126022125000081/tdg-20250930.htm
+Spirit Aerosystems Inc,BA,2025-12-09,2025-12-31,https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Completes-Acquisition-of-Spirit-AeroSystems/default.aspx
+Spirit Aerosystems Inc,SPR,2024-07-01,2025-12-07,https://investors.boeing.com/investors/news/press-release-details/2025/Boeing-Completes-Acquisition-of-Spirit-AeroSystems/default.aspx
+Textron Systems Corporation,TXT,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/217346/000021734625000017/q4202410k-exx21.htm
+The Boeing Company,BA,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/12927/000001292725000015/ba-20241231.htm
+Woodward Inc,WWD,2024-07-01,2025-12-31,https://www.sec.gov/Archives/edgar/data/108312/000095017024130891/wwd-20240930.htm
