@@ -48,7 +48,7 @@ def rank_candidates(sample, origin, method="blend"):
     return result.sort_values("rank",kind="stable").rename_axis("candidate")
 
 
-def price_residuals(prices, benchmark, start, end, sector_etfs=()):
+def price_residuals(prices, benchmark, start, end, sector_etfs=(), *, include_calibration=False):
     """Fit the market model on the calendar year preceding the evaluation year."""
     start, end = pd.Timestamp(start), pd.Timestamp(end)
     if end < start or prices.index.has_duplicates or not prices.index.is_monotonic_increasing:
@@ -82,4 +82,7 @@ def price_residuals(prices, benchmark, start, end, sector_etfs=()):
         scale = residual[use].std()
         if scale > 0:
             result[ticker] = residual / scale
-    return pd.DataFrame(result,index=prices.loc[:end].index).loc[start:end]
+    residuals = pd.DataFrame(result, index=prices.loc[:end].index)
+    if include_calibration:
+        return residuals.loc[history | (residuals.index >= start)]
+    return residuals.loc[start:end]

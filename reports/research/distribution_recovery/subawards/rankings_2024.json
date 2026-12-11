@@ -1,0 +1,11 @@
+{
+  "year": 2024,
+  "origins": 496,
+  "candidates_per_origin": 495,
+  "sessions": 128,
+  "budget": 10,
+  "rows": 19840,
+  "prices_sha256": "84c4a5d3347bda353387241b4622d60d27c84cbf53f97f270167ad5f48498411",
+  "membership_sha256": "c6397dfba383aa5eee97caaf6bed2f4a84d6f94224c1988915651086fbe8dd9a",
+  "rankings_sha256": "9835403be1c3db60c0f59b9f526d866daea0a568c02460d096b6993f3252aa9b"
+}
