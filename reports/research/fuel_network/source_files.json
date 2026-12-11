@@ -1,0 +1,56 @@
+[
+  {
+    "file": "core_eia923__monthly_fuel_receipts_costs.parquet",
+    "url": "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.1.0/core_eia923__monthly_fuel_receipts_costs.parquet",
+    "bytes": 9757904,
+    "sha256": "0cc2f971fbcd30f9e4656fbd6b23101cae2f40ba3c5412976ee123df7b9f2c70"
+  },
+  {
+    "file": "core_eia923__entity_coalmine.parquet",
+    "url": "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.1.0/core_eia923__entity_coalmine.parquet",
+    "bytes": 82306,
+    "sha256": "9d578bf1f432e12361475d4cbe5ecb306cf2a6aa61bbe31efbdb6f99beb2293b"
+  },
+  {
+    "file": "core_eia923__monthly_generation_fuel.parquet",
+    "url": "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.1.0/core_eia923__monthly_generation_fuel.parquet",
+    "bytes": 48848600,
+    "sha256": "56b276a64d4ce98e42a062533c297b90ea7b6b1cd08b48bda534146d053a6be3"
+  },
+  {
+    "file": "core_eia860__scd_ownership.parquet",
+    "url": "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.1.0/core_eia860__scd_ownership.parquet",
+    "bytes": 477460,
+    "sha256": "011f28b3ff03dc8237b8626feeb224a1510f0e4bbfe477a3244fba3461432cd4"
+  },
+  {
+    "file": "core_eia860__scd_plants.parquet",
+    "url": "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.1.0/core_eia860__scd_plants.parquet",
+    "bytes": 2667316,
+    "sha256": "f02e282fa9d9982045f27f05ac3ff74ed3f09fa70dbc51ec0de6b00605dc157d"
+  },
+  {
+    "file": "core_eia__entity_utilities.parquet",
+    "url": "https://s3.us-west-2.amazonaws.com/pudl.catalyst.coop/v2026.1.0/core_eia__entity_utilities.parquet",
+    "bytes": 365730,
+    "sha256": "52d96ec1c85b5f98be71665811be6a8f686f014e738b426ebfdc86932b74f67e"
+  },
+  {
+    "file": "OrdersIssued.zip",
+    "url": "https://arlweb.msha.gov/OpenGovernmentData/DataSets/OrdersIssued.zip",
+    "bytes": 194418,
+    "sha256": "f86d1aa36c6fe5d85a94ec542450c8bb352dbd6256d29b6327aaadd30a5658ff"
+  },
+  {
+    "file": "MinesProdQuarterly.zip",
+    "url": "https://arlweb.msha.gov/OpenGovernmentData/DataSets/MinesProdQuarterly.zip",
+    "bytes": 54399879,
+    "sha256": "97a42cf0db084f686e9ac6655f2c2f418fa38878baa5f7f80f267682574c7cb1"
+  },
+  {
+    "file": "ControllerOperatorHistory.zip",
+    "url": "https://arlweb.msha.gov/OpenGovernmentData/DataSets/ControllerOperatorHistory.zip",
+    "bytes": 4517506,
+    "sha256": "503377b5bf38db8e481a7b6cc8ff3f8927498f92244e89cf5d41677ebaeb2c15"
+  }
+]

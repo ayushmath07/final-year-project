@@ -1,0 +1,224 @@
+"""Test whether withdrawal orders and aggregate shipments recover coal supply ties."""
+import argparse
+import json
+from zipfile import ZipFile
+
+import duckdb
+import numpy as np
+import pandas as pd
+
+from experiments.correlation_review import digest
+from experiments.distribution_recovery import best
+from experiments.download_fuel_network import CACHE, ROOT
+from experiments.subaward_rankings import pearson
+
+OUT = ROOT / "reports/research/fuel_network"
+K = 10
+STAGES = {"development": (2015, 2019), "holdout": (2021, 2024)}
+
+
+def exposure_bounds(deficit, cut, replacement_limit, disturbance_limit):
+    """Return sharp exposure bounds given positive proportional cuts."""
+    if cut <= 0 or cut > 1 or replacement_limit < 0 or disturbance_limit < 0:
+        raise ValueError("Invalid proportional cut or sensitivity limits")
+    lower = np.maximum(0, (deficit - disturbance_limit) / cut)
+    upper = np.minimum(1, (deficit + replacement_limit + disturbance_limit) / cut)
+    return lower, upper
+
+
+def orders():
+    with ZipFile(CACHE / "OrdersIssued.zip") as archive:
+        with archive.open(archive.namelist()[0]) as stream:
+            rows = pd.read_csv(stream, sep="|", skiprows=2, dtype=str, encoding="cp1252")
+    rows = rows.rename(columns={
+        "Mine ID": "mine", "Mine Name": "msha_mine_name", "Operator Name (Violations)": "operator",
+        "Controller Name @ Violations": "controller", "Violation No.": "order_id",
+        "Violation Date Issued": "issued", "Termination Date": "terminated"})
+    rows = rows.loc[rows["Coal or Metal"].str.strip().eq("C")
+                    & rows["Violator Type"].str.strip().str.casefold().eq("operator")].copy()
+    for col in ("mine", "order_id"):
+        rows[col] = rows[col].str.strip()
+    rows = rows[rows.mine.str.fullmatch(r"\d{7}", na=False)]
+    rows["mine"] = rows.mine.astype(int)
+    for col in ("issued", "terminated"):
+        rows[col] = pd.to_datetime(rows[col].str.strip(), format="%m/%d/%Y", errors="coerce")
+    rows["days"] = (rows.terminated - rows.issued).dt.days
+    rows = rows.sort_values(["issued", "order_id"]).drop_duplicates("order_id")
+    return rows
+
+
+def select_orders(rows, first, last):
+    chosen, last_order = [], {}
+    for row in rows.itertuples():
+        if pd.isna(row.issued) or pd.isna(row.days) or row.days < 14:
+            continue
+        previous = last_order.get(row.mine)
+        last_order[row.mine] = row.issued
+        if first <= row.issued.year <= last:
+            if previous is None or (row.issued - previous).days >= 365:
+                chosen.append(row.Index)
+    return rows.loc[chosen]
+
+
+def mine_production(mines, begin, end):
+    parts = []
+    fields = ["MINE_ID", "CAL_YR", "CAL_QTR", "COAL_PRODUCTION"]
+    with ZipFile(CACHE / "MinesProdQuarterly.zip") as archive:
+        with archive.open(archive.namelist()[0]) as stream:
+            for portion in pd.read_csv(stream, sep="|", usecols=fields, encoding="cp1252",
+                                       chunksize=200_000, dtype={"MINE_ID": str}):
+                portion["MINE_ID"] = pd.to_numeric(portion.MINE_ID, errors="coerce")
+                take = portion.CAL_YR.between(begin, end) & portion.MINE_ID.isin(mines)
+                parts.append(portion.loc[take].copy())
+    data = pd.concat(parts, ignore_index=True)
+    date = pd.to_datetime({"year": data.CAL_YR, "month": 3*data.CAL_QTR-2, "day": 1})
+    data["quarter"] = date.dt.to_period("Q")
+    return data.groupby(["quarter", "MINE_ID"]).COAL_PRODUCTION.sum(min_count=1).unstack()
+
+
+def energy_inputs(begin, end):
+    monthly = CACHE / "core_eia923__monthly_fuel_receipts_costs.parquet"
+    mines = CACHE / "core_eia923__entity_coalmine.parquet"
+    params = [str(monthly), str(mines), pd.Timestamp(begin, 1, 1), pd.Timestamp(end, 12, 1)]
+    heat = duckdb.sql("""
+        WITH mine_lookup AS (
+            SELECT mine_id_pudl, min(mine_id_msha) AS mine
+            FROM read_parquet(?) GROUP BY mine_id_pudl HAVING count(DISTINCT mine_id_msha) = 1
+        )
+        SELECT m.mine, r.plant_id_eia AS plant, r.report_date AS date,
+               sum(r.fuel_received_units * r.fuel_mmbtu_per_unit) FILTER (
+                   WHERE r.fuel_received_units >= 0 AND r.fuel_mmbtu_per_unit > 0) AS heat,
+               count(*) FILTER (WHERE r.fuel_received_units < 0 OR r.fuel_mmbtu_per_unit <= 0
+                  OR r.fuel_received_units IS NULL OR r.fuel_mmbtu_per_unit IS NULL) AS invalid
+          FROM read_parquet(?) r LEFT JOIN mine_lookup m USING (mine_id_pudl)
+         WHERE r.fuel_group_code = 'coal' AND r.report_date BETWEEN ? AND ?
+         GROUP BY 1, 2, 3
+    """, params=[params[1], params[0], *params[2:]]).df()
+    operation = CACHE / "core_eia923__monthly_generation_fuel.parquet"
+    reporting = duckdb.sql("""
+        SELECT DISTINCT plant_id_eia AS plant, report_date AS date FROM read_parquet(?)
+        WHERE report_date BETWEEN ? AND ? AND net_generation_mwh IS NOT NULL
+    """, params=[str(operation), *params[2:]]).df()
+    all_plants = np.sort(heat.plant.unique())
+    index = pd.date_range(pd.Timestamp(begin, 1, 1), pd.Timestamp(end, 12, 1), freq="MS")
+    observed = (reporting.loc[reporting.plant.isin(all_plants)].assign(reported=True)
+                .pivot(index="date", columns="plant", values="reported")
+                .reindex(index=index, columns=all_plants).eq(True))
+    grouped = heat.groupby(["date", "plant"])[["heat", "invalid"]].sum(min_count=1)
+    totals = grouped.heat.unstack().reindex(index=index, columns=all_plants)
+    invalid = grouped.invalid.unstack().reindex(index=index, columns=all_plants).gt(0)
+    totals = totals.where(totals.notna() | ~observed, 0).mask(invalid)
+    usable = heat.groupby(["date", "plant"]).invalid.transform("sum").eq(0)
+    known = heat[usable & heat.mine.notna() & heat.heat.gt(0)].copy()
+    known["mine"] = known.mine.astype(int)
+    return totals, known
+
+
+def quality_summary(events, windows, stage):
+    rows = []
+    if windows.empty:
+        return pd.DataFrame()
+    valid = windows.groupby("mine").size()
+    n_clusters = len(valid)
+    ranks = (windows.pivot(index=["mine", "order_id"], columns="method", values="hits")
+             .groupby(level=0).agg(["sum", "size"]))
+    heights = ranks[("pearson", "size")].to_numpy()
+    highest_hit_mine = ranks.xs("sum", axis=1, level=1).sum(axis=1).idxmax()
+    rng = np.random.default_rng(556091)
+    draws = rng.integers(n_clusters, size=(10000, n_clusters))
+    for method, group in windows.groupby("method"):
+        delta = (ranks[(method, "sum")] - ranks[("pearson", "sum")]).to_numpy()
+        boot = delta[draws].sum(axis=1) / heights[draws].sum(axis=1)
+        lo, hi = np.quantile(boot, [.025, .975]) if n_clusters >= 10 else (np.nan, np.nan)
+        rows.append({
+            "stage": stage, "method": method, "eligible_orders": len(events), "active_mines": n_clusters,
+            "lists": len(group), "reviews": group.reviews.sum(), "hits": group.hits.sum(),
+            "covered_link_events": group.covered.sum(), "oracle_hits": group.oracle.sum(),
+            "highest_hit_mine": highest_hit_mine,
+            "hits_without_highest_hit_mine": group.hits.sum() - ranks.loc[highest_hit_mine, (method, "sum")],
+            "delta_hits_per_list": delta.sum()/heights.sum(), "lo95": lo, "hi95": hi,
+        })
+    return pd.DataFrame(rows)
+
+
+def run(stage):
+    for item in json.loads((OUT / "source_files.json").read_text(encoding="utf-8")):
+        if digest(CACHE / item["file"]) != item["sha256"]:
+            raise ValueError(f"Input snapshot changed for {item['file']}")
+    first, last = STAGES[stage]
+    all_orders = orders()
+    events = select_orders(all_orders, first, last)
+    ids = set(events.mine)
+    monthly, known = energy_inputs(first-3, last+1)
+    quarter = monthly.groupby(monthly.index.to_period("Q")).sum(min_count=3)
+    production = mine_production(ids, first-3, last+1)
+    production = production.reindex(pd.period_range(quarter.index.min(), quarter.index.max(), freq="Q"))
+    mine_heat = {mine: group.pivot_table(index="date", columns="plant", values="heat", aggfunc="sum")
+                 for mine, group in known[known.mine.isin(ids)].groupby("mine")}
+    window_rows, lead_rows, edge_rows, event_rows = [], [], [], []
+    for event in events.itertuples():
+        month = event.issued.to_period("M").start_time
+        baseline = monthly.loc[month-pd.DateOffset(months=12):month-pd.DateOffset(months=1)]
+        post_dates = pd.date_range(month+pd.DateOffset(months=1), periods=2, freq="MS")
+        prior_dates = post_dates-pd.DateOffset(years=1)
+        after, before = monthly.reindex(post_dates), monthly.reindex(prior_dates)
+        candidates = (baseline.gt(0).sum().ge(8) & before.gt(0).sum().eq(2))
+        names = monthly.columns[candidates].to_numpy()
+        q = event.issued.to_period("Q")
+        post_q, base_q = q+1, q-3
+        origin = production[event.mine] if event.mine in production else pd.Series(dtype=float)
+        prod_before, prod_after = origin.get(base_q, np.nan), origin.get(post_q, np.nan)
+        production_change = prod_after/prod_before-1 if prod_before > 0 else np.nan
+        event_rows.append((event.order_id, event.mine, event.issued, event.days, event.msha_mine_name,
+                           event.operator, event.controller, len(names), prod_before, prod_after,
+                           production_change))
+        if len(names) < K:
+            continue
+        focal = mine_heat.get(event.mine, pd.DataFrame()).reindex(index=monthly.index, columns=monthly.columns)
+        labeled = focal.reindex(baseline.index).sum().gt(0)
+        covered = set(labeled.index[labeled & candidates])
+        estimate = np.log1p(before[names].sum(min_count=2)) - np.log1p(after[names].sum(min_count=2))
+        q_dates = pd.period_range(q-8, q-1, freq="Q")
+        x, y = origin.reindex(q_dates).to_numpy(), quarter.reindex(q_dates)[names].to_numpy()
+        correlation = pearson(x[:, None], y)[0]
+        correlation[~(np.isfinite(x[:, None]) & np.isfinite(y)).all(axis=0)] = np.nan
+        for method, scores in (("receipt_shortfall", estimate.to_numpy()), ("pearson", correlation)):
+            selection = best(scores, K)
+            hits = len(covered.intersection(names[selection]))
+            window_rows.append((event.order_id, event.mine, method, len(names), K, int(labeled.sum()),
+                                len(covered), min(K, len(covered)), hits, np.isfinite(scores).sum()))
+            lead_rows.extend((event.order_id, event.mine, method, rank, names[j], scores[j], names[j] in covered)
+                             for rank, j in enumerate(selection, 1))
+        reference_heat = baseline.sum(min_count=1)
+        baseline_focal = focal.reindex(baseline.index).sum()
+        prior_total, after_total = before.sum(min_count=2), after.sum(min_count=2)
+        prior_focal = focal.reindex(prior_dates).fillna(0).sum().where(prior_total.notna())
+        after_focal = focal.reindex(post_dates).fillna(0).sum().where(after_total.notna())
+        for plant in labeled.index[labeled]:
+            edge_rows.append((event.order_id, event.mine, plant, bool(candidates[plant]),
+                              baseline_focal[plant]/reference_heat[plant], prior_focal[plant],
+                              after_focal[plant], prior_total[plant], after_total[plant]))
+
+    windows = pd.DataFrame(window_rows, columns=["order_id", "mine", "method", "candidates", "reviews",
+                                                "labels", "covered", "oracle", "hits", "finite_scores"])
+    leads = pd.DataFrame(lead_rows, columns=["order_id", "mine", "method", "rank", "plant", "score", "verified"])
+    edges = pd.DataFrame(edge_rows, columns=["order_id", "mine", "plant", "covered", "pre_event_share",
+                                           "prior_season_focal_heat", "post_focal_heat",
+                                           "prior_season_total_heat", "post_total_heat"])
+    first_stage = pd.DataFrame(event_rows, columns=["order_id", "mine", "issued", "days", "mine_name",
+                                                   "operator", "controller", "candidates", "prior_production",
+                                                   "post_production", "production_change"])
+    risks = all_orders.loc[all_orders.issued.dt.year.between(first, last)]
+    print(stage, len(risks), "operator coal orders,",
+          risks.terminated.isna().sum(), "missing termination;", len(events), "enrolled")
+    summary = quality_summary(events, windows, stage)
+    for name, frame in (("coverage", windows), ("leads", leads), ("edges", edges),
+                        ("events", first_stage), ("summary", summary)):
+        frame.to_csv(OUT / f"{stage}_{name}.csv", index=False, lineterminator="\n", float_format="%.10g")
+    print(summary.to_string(index=False))
+
+
+if __name__ == "__main__":
+    cli = argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("stage", choices=STAGES)
+    run(cli.parse_args().stage)

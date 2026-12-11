@@ -1,0 +1,28 @@
+# Can localized mine disruptions reveal their customers?
+
+Federal fuel receipts identify physical mine-to-plant shipments by mine ID, plant ID and month. Federal withdrawal orders provide independently recorded events at mines. The order may cover only part of a site. Its issuance date does not establish when investors learned about it. The first evaluation uses operating data to measure whether the orders produced detectable supply changes before using them as stock-market events. [EIA fuel receipts](https://www.eia.gov/electricity/data/eia923/) · [EIA plant data](https://www.eia.gov/electricity/data/eia860/) · [MSHA withdrawal orders](https://arlweb.msha.gov/OpenGovernmentData/OGIMSHA.asp) · [Versioned PUDL access](https://docs.catalyst.coop/pudl/en/v2026.1.0/data_access.html)
+
+## Enrollment and fixed measurements
+
+- Use 2015–2019 for development and 2021–2024 for holdout. Enroll an order when it is issued to the operator, has a recorded termination at least 14 days later, and has a coal mine identifier. Retain the first eligible order at the same mine in any 365-day period to reduce reused disruptions. If an order persists longer than a calendar quarter, report that duration without moving its announcement date. Leave unknown termination dates outside this test and report their counts.
+- Check independently reported mine production in the quarter following issuance relative to the same calendar quarter of the previous year. Missing records stay missing. Report the first-stage effect both for all covered orders and for orders of at least 30 days. The primary ranking includes eligible events regardless of whether quarterly output fell. A secondary analysis of large production changes must be identified explicitly.
+- Use heat input in MMBtu as the common unit. Compute an event's mine-to-plant label from receipts in the twelve full months before the event month. No receipts in the held-out outcome windows enter enrollment or labels. A covered plant is a positive link if it received coal with a reported mine ID matching the ordered mine. Report the share of that plant's coal heat attributed to the mine.
+- Set the candidate roster before the event. Use every plant with at least one positive coal shipment in eight of the twelve pre-event months, at least two shipments in the corresponding prior-year season, and a known plant ID. A covered plant can count for several different mines. Other receipts without mine IDs still enter total coal deliveries. Keep the uncovered labels.
+- For each candidate use the change in total coal heat receipts between the first two full months after the event and the same two months one year earlier. All named suppliers enter total heat. Score delivered shortfall as the negative log ratio, using one MMBtu in both terms for zero reporting. Require evidence that the EIA plant filed operating data during both periods before treating a receipt-free outcome period as zero. In the absence of that independent operating evidence leave its score missing, rank it last, and retain its review slot eligibility.
+- Compare with Pearson on the preceding eight quarterly mine-production and plant-receipt observations, where both were observed. Use absolute Pearson as a ranking baseline. Ties break by plant ID. Both methods have a ten-plant budget. Report hit totals, the count of eligible events and the oracle ceiling, results after omitting the single highest-hit mine, and an uncertainty interval from paired mine resampling if at least ten independent mines were represented.
+
+Primary outcomes are total receipts and previously observed supplier relationships. Also report changes in receipts from the affected mine and other sources on the pre-existing edges. These last two quantities diagnose supply loss and substitution. They are unavailable to the ranking algorithm. The retrospective datasets can neither certify that the whole mine closed nor certify that an order was unexpected. Later validation using stock prices requires public-news dates, listed-company identity at the event date, and evidence that the orders moved physical supply.
+
+## Partial identification from aggregate deliveries
+
+Let $w$ be the share of a buyer's baseline deliveries from a mine. Suppose a disruption cuts that component by fraction $a>0$, and let $d$ be the observed deficit as a share of baseline total deliveries. Let replacement receipts be between zero and $b$ and let other changes contribute a signed disturbance bounded in absolute value by $e$. Write $d=aw-r+u$ with $0\le r\le b$ and $|u|\le e$. Then
+
+$$
+w\in\left[\max(0,(d-e)/a),\;\min(1,(d+b+e)/a)\right].
+$$
+
+The interval is sharp. For any proposed share in the interval, $d-aw$ lies in $[-b-e,e]$, exactly the set of feasible values of $-r+u$. If the interval is empty, the data and assumptions conflict. Repeated shocks give the intersection of their intervals when the exposure is stable across events. A zero deficit is compatible with a substantial link when alternatives can replace the lost deliveries. A positive lower bound survives unknown substitution under the stated disturbance bound. The model assumes a proportional delivery reduction to the buyer. An aggregate production decline at the mine alone does not establish that assumption.
+
+The leading empirical question is whether the order first stage is strong enough to use this logic in practice. The aggregate receipt score uses observed differences directly. Any application of the exposure bounds must label assumed $a$, $b$, and $e$ as sensitivity parameters until data support them.
+
+Run `python -m experiments.download_fuel_network` to download the versioned reference tables and official event archives to the ignored research cache.
