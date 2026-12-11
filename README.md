@@ -10,6 +10,8 @@ for rerunning the comparison without downloading the full price archive.
 
 A [twelve-company discovery pilot](reports/research/discovery_pilot/RESULTS.md) froze each method's top ten before collecting fresh filing evidence. Across 412 unique pairs, the annual filings verified five direct commercial ties. The blend found three in 120 slots, Pearson and Spearman found two each, shock response found two, and a uniform control found zero.
 
+The [federal subcontract holdout](reports/research/distribution_recovery/SUBAWARD_COHORT.md) independently documented 32 covered relationships while screening 494 companies. Pearson recovered ten. The nonlinear distribution and volatility methods recovered one and two. A [formal result](reports/research/distribution_recovery/IDENTIFICATION.md) describes when return data alone leave the underlying network unidentified.
+
 ### Approach
 
 1. Build synchronized adjusted-close panels from a historical US market snapshot with 12.31 million observations and a separate Mendeley benchmark with 465 companies. Use dated index membership when defining the market-wide candidate roster.

@@ -1,0 +1,16 @@
+origin,candidate,method,rank,score,confirmed,previous,new
+RTX,HWM,distribution,6,0.0462787356322,True,,True
+LMT,RTX,predictive_scale,7,0.108037257824,True,True,False
+NOC,RTX,predictive_scale,9,0.122139993457,True,True,False
+GE,HWM,pearson_lag,7,0.22719268908,True,True,False
+LMT,GD,pearson_lag,4,0.351667969367,True,True,False
+GD,NOC,pearson_full,7,0.398063820244,True,True,False
+GE,HWM,pearson_full,1,0.63551721455,True,True,False
+LMT,LHX,pearson_full,5,0.327518549033,True,True,False
+LMT,RTX,pearson_full,8,0.284096110722,True,True,False
+LMT,GD,pearson_full,10,0.28262376846,True,True,False
+NOC,LHX,pearson_full,1,0.456406060964,True,,True
+RTX,LHX,pearson_full,2,0.479547668543,True,True,False
+RTX,HWM,pearson_full,4,0.350424778751,True,,True
+RTX,LMT,pearson_full,8,0.284096110722,True,,True
+RTX,NOC,pearson_full,10,0.274004754465,True,True,False

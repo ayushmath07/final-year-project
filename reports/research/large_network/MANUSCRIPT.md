@@ -110,6 +110,8 @@ A separate experiment measured next-session changes in a candidate's return dist
 
 We construct observationally equivalent structural models in which the same prices arise from direct transmission and from latent common shocks. Independent interventions distinguish the models under the stated exclusion and propagation assumptions. The construction makes the interpretation of H3 and H5 precise. Even a score that detects a nonlinear return response can leave the direct economic link and its direction unidentified from observed returns. [Identification and finite-budget bounds](../distribution_recovery/IDENTIFICATION.md)
 
+A separate federal subcontract benchmark froze price-only top-ten lists before opening the 2025 contract records. The dated ownership crosswalk linked 76 sampled award records to 32 distinct directed commercial relationships across eight origins in a 494-company price roster. Full-window Pearson recovered ten. A lagged Pearson comparison and an out-of-block volatility predictor each recovered two, and the distribution score recovered one. The last score and full-window Pearson both identified the 2025 RTX–Howmet tie. The test uses independent documentary labels, with a ceiling of 3.20× Pearson because of label coverage. [Federal subcontract benchmark](../distribution_recovery/SUBAWARD_COHORT.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

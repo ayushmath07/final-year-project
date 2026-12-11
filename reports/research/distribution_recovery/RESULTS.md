@@ -30,7 +30,7 @@ The score found fewer documented links in both archived cohorts. Relative to ful
 
 ## Independent data collection
 
-We archived 1,200 federal contract subaward records. The acquisition rules use July–December 2024 for development and reserve July–December 2025 for evaluation. Dated ownership and entity matching are needed before the contract records become usable company-level labels. [Subaward cohort](SUBAWARD_COHORT.md) · [Download manifest](subaward_manifest.json)
+We archived 1,200 federal contract subaward records and evaluated the July–December 2025 held-out period over 494 companies. SEC ownership records and the federal data verified 32 eligible directed parent-company ties using the frozen crosswalk. The distribution score recovered one and a new cross-block volatility predictor two, compared with ten for full-window Pearson. [Subaward design and results](SUBAWARD_COHORT.md) · [Download manifest](subaward_manifest.json)
 
 ## Reproduce
 

@@ -7,6 +7,7 @@ import io
 import json
 import re
 from pathlib import Path
+from zipfile import ZipFile
 
 import numpy as np
 import pandas as pd
@@ -39,14 +40,23 @@ def issuer_map():
     return entries
 
 
-def raw_rows(year):
+def records_from_snapshot(year, read_file):
     manifest = json.loads((DEST.parent / "subaward_manifest.json").read_text(encoding="utf-8"))
     months = [month for month in manifest if month["month"].startswith(f"{year}-")]
     for month in months:
-        content = (CACHE / f"{month['month']}.json").read_bytes()
+        content = read_file(f"{month['month']}.json")
         if hashlib.sha256(content).hexdigest() != month["sha256"]:
             raise ValueError(f"Federal snapshot changed for {month['month']}")
         yield from json.loads(content)["results"]
+
+
+def raw_rows(year):
+    archive = DEST / "federal_sources.zip"
+    if archive.exists():
+        with ZipFile(archive) as frozen:
+            yield from records_from_snapshot(year, frozen.read)
+    else:
+        yield from records_from_snapshot(year, lambda name: (CACHE / name).read_bytes())
 
 
 def resolve(entries, name, day):
