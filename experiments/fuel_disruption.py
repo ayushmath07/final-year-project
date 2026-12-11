@@ -1,5 +1,6 @@
 """Test whether withdrawal orders and aggregate shipments recover coal supply ties."""
 import argparse
+from io import StringIO
 import json
 from zipfile import ZipFile
 
@@ -28,8 +29,9 @@ def exposure_bounds(deficit, cut, replacement_limit, disturbance_limit):
 
 def orders():
     with ZipFile(CACHE / "OrdersIssued.zip") as archive:
-        with archive.open(archive.namelist()[0]) as stream:
-            rows = pd.read_csv(stream, sep="|", skiprows=2, dtype=str, encoding="cp1252")
+        lines = archive.read(archive.namelist()[0]).decode("cp1252").splitlines()
+    header = next(i for i, line in enumerate(lines) if line.startswith("Coal or Metal|"))
+    rows = pd.read_csv(StringIO("\n".join(lines[header:])), sep="|", dtype=str)
     rows = rows.rename(columns={
         "Mine ID": "mine", "Mine Name": "msha_mine_name", "Operator Name (Violations)": "operator",
         "Controller Name @ Violations": "controller", "Violation No.": "order_id",
@@ -60,7 +62,7 @@ def select_orders(rows, first, last):
     return rows.loc[chosen]
 
 
-def mine_production(mines, begin, end):
+def mine_production(begin, end, mines=None):
     parts = []
     fields = ["MINE_ID", "CAL_YR", "CAL_QTR", "COAL_PRODUCTION"]
     with ZipFile(CACHE / "MinesProdQuarterly.zip") as archive:
@@ -68,12 +70,32 @@ def mine_production(mines, begin, end):
             for portion in pd.read_csv(stream, sep="|", usecols=fields, encoding="cp1252",
                                        chunksize=200_000, dtype={"MINE_ID": str}):
                 portion["MINE_ID"] = pd.to_numeric(portion.MINE_ID, errors="coerce")
-                take = portion.CAL_YR.between(begin, end) & portion.MINE_ID.isin(mines)
+                take = portion.CAL_YR.between(begin, end)
+                if mines is not None:
+                    take &= portion.MINE_ID.isin(mines)
                 parts.append(portion.loc[take].copy())
     data = pd.concat(parts, ignore_index=True)
     date = pd.to_datetime({"year": data.CAL_YR, "month": 3*data.CAL_QTR-2, "day": 1})
     data["quarter"] = date.dt.to_period("Q")
-    return data.groupby(["quarter", "MINE_ID"]).COAL_PRODUCTION.sum(min_count=1).unstack()
+    panel = data.groupby(["quarter", "MINE_ID"]).COAL_PRODUCTION.sum(min_count=1).unstack()
+    panel = panel.loc[:, panel.gt(0).any()]
+    return panel.reindex(pd.period_range(f"{begin}Q1", f"{end}Q4", freq="Q"))
+
+
+def production_collapses(panel, first, last):
+    same_season = panel.shift(4)
+    sustained = (panel.gt(0).rolling(8).sum().shift(1).ge(7)
+                 & panel.rolling(8, min_periods=7).median().shift(1).ge(100_000))
+    recent = panel.shift(1).ge(.5*panel.shift(5)) & panel.shift(5).gt(0)
+    triggered = panel.ge(0) & same_season.gt(0) & panel.le(.25*same_season) & sustained & recent
+    triggered &= ~triggered.shift(1, fill_value=False).rolling(3, min_periods=1).max().astype(bool)
+    rows = []
+    for q, valid in triggered.iterrows():
+        if first <= q.year <= last:
+            rows.extend((f"{int(mine):07d}-{q}", int(mine), q.start_time, np.nan, "", "", "")
+                        for mine in triggered.columns[valid])
+    return pd.DataFrame(rows, columns=["order_id", "mine", "issued", "days",
+                                       "msha_mine_name", "operator", "controller"])
 
 
 def energy_inputs(begin, end):
@@ -129,11 +151,14 @@ def quality_summary(events, windows, stage):
     for method, group in windows.groupby("method"):
         delta = (ranks[(method, "sum")] - ranks[("pearson", "sum")]).to_numpy()
         boot = delta[draws].sum(axis=1) / heights[draws].sum(axis=1)
-        lo, hi = np.quantile(boot, [.025, .975]) if n_clusters >= 10 else (np.nan, np.nan)
+        enough = n_clusters >= 10 and group.oracle.sum() > 0
+        lo, hi = np.quantile(boot, [.025, .975]) if enough else (np.nan, np.nan)
         rows.append({
             "stage": stage, "method": method, "eligible_orders": len(events), "active_mines": n_clusters,
             "lists": len(group), "reviews": group.reviews.sum(), "hits": group.hits.sum(),
             "covered_link_events": group.covered.sum(), "oracle_hits": group.oracle.sum(),
+            "covered_high_share": group.high_share.sum(), "hits_high_share": group.hits_high_share.sum(),
+            "finite_reviews": group.finite_reviews.sum(),
             "highest_hit_mine": highest_hit_mine,
             "hits_without_highest_hit_mine": group.hits.sum() - ranks.loc[highest_hit_mine, (method, "sum")],
             "delta_hits_per_list": delta.sum()/heights.sum(), "lo95": lo, "hi95": hi,
@@ -141,31 +166,38 @@ def quality_summary(events, windows, stage):
     return pd.DataFrame(rows)
 
 
-def run(stage):
+def run(stage, design):
     for item in json.loads((OUT / "source_files.json").read_text(encoding="utf-8")):
         if digest(CACHE / item["file"]) != item["sha256"]:
             raise ValueError(f"Input snapshot changed for {item['file']}")
     first, last = STAGES[stage]
-    all_orders = orders()
-    events = select_orders(all_orders, first, last)
+    use_production = design == "production"
+    if use_production:
+        production = mine_production(first-3, last+1)
+        events = production_collapses(production, first, last)
+    else:
+        all_orders = orders()
+        events = select_orders(all_orders, first, last)
+        production = mine_production(first-3, last+1, set(events.mine))
     ids = set(events.mine)
     monthly, known = energy_inputs(first-3, last+1)
     quarter = monthly.groupby(monthly.index.to_period("Q")).sum(min_count=3)
-    production = mine_production(ids, first-3, last+1)
-    production = production.reindex(pd.period_range(quarter.index.min(), quarter.index.max(), freq="Q"))
     mine_heat = {mine: group.pivot_table(index="date", columns="plant", values="heat", aggfunc="sum")
                  for mine, group in known[known.mine.isin(ids)].groupby("mine")}
     window_rows, lead_rows, edge_rows, event_rows = [], [], [], []
     for event in events.itertuples():
         month = event.issued.to_period("M").start_time
         baseline = monthly.loc[month-pd.DateOffset(months=12):month-pd.DateOffset(months=1)]
-        post_dates = pd.date_range(month+pd.DateOffset(months=1), periods=2, freq="MS")
+        months = 3 if use_production else 2
+        offset = 0 if use_production else 1
+        post_dates = pd.date_range(month+pd.DateOffset(months=offset), periods=months, freq="MS")
         prior_dates = post_dates-pd.DateOffset(years=1)
         after, before = monthly.reindex(post_dates), monthly.reindex(prior_dates)
-        candidates = (baseline.gt(0).sum().ge(8) & before.gt(0).sum().eq(2))
+        candidates = baseline.gt(0).sum().ge(8) & before.gt(0).sum().ge(2)
         names = monthly.columns[candidates].to_numpy()
         q = event.issued.to_period("Q")
-        post_q, base_q = q+1, q-3
+        post_q = q if use_production else q+1
+        base_q = post_q-4
         origin = production[event.mine] if event.mine in production else pd.Series(dtype=float)
         prod_before, prod_after = origin.get(base_q, np.nan), origin.get(post_q, np.nan)
         production_change = prod_after/prod_before-1 if prod_before > 0 else np.nan
@@ -177,21 +209,32 @@ def run(stage):
         focal = mine_heat.get(event.mine, pd.DataFrame()).reindex(index=monthly.index, columns=monthly.columns)
         labeled = focal.reindex(baseline.index).sum().gt(0)
         covered = set(labeled.index[labeled & candidates])
-        estimate = np.log1p(before[names].sum(min_count=2)) - np.log1p(after[names].sum(min_count=2))
+        reference_heat = baseline.sum(min_count=1)
+        baseline_focal = focal.reindex(baseline.index).sum()
+        high_share = set(baseline_focal.index[(baseline_focal/reference_heat).ge(.25)]) & covered
+        prior_total, after_total = before.sum(min_count=months), after.sum(min_count=months)
+        estimate = np.log1p(prior_total[names]) - np.log1p(after_total[names])
         q_dates = pd.period_range(q-8, q-1, freq="Q")
         x, y = origin.reindex(q_dates).to_numpy(), quarter.reindex(q_dates)[names].to_numpy()
         correlation = pearson(x[:, None], y)[0]
         correlation[~(np.isfinite(x[:, None]) & np.isfinite(y)).all(axis=0)] = np.nan
-        for method, scores in (("receipt_shortfall", estimate.to_numpy()), ("pearson", correlation)):
+        methods = {"receipt_shortfall": estimate.to_numpy(), "pearson": correlation}
+        if use_production:
+            history = np.log1p(quarter.reindex(q_dates-4)[names]).set_axis(q_dates)
+            seasonal = history - np.log1p(quarter.reindex(q_dates)[names])
+            center = seasonal.median()
+            spread = 1.4826 * seasonal.sub(center).abs().median()
+            adjusted = ((estimate-center) / spread.clip(lower=.15)).where(seasonal.count() >= 6)
+            methods["historical_shortfall"] = adjusted.to_numpy()
+        for method, scores in methods.items():
             selection = best(scores, K)
             hits = len(covered.intersection(names[selection]))
             window_rows.append((event.order_id, event.mine, method, len(names), K, int(labeled.sum()),
-                                len(covered), min(K, len(covered)), hits, np.isfinite(scores).sum()))
+                                len(covered), min(K, len(covered)), hits, len(high_share),
+                                len(high_share.intersection(names[selection])), np.isfinite(scores).sum(),
+                                np.isfinite(scores[selection]).sum()))
             lead_rows.extend((event.order_id, event.mine, method, rank, names[j], scores[j], names[j] in covered)
                              for rank, j in enumerate(selection, 1))
-        reference_heat = baseline.sum(min_count=1)
-        baseline_focal = focal.reindex(baseline.index).sum()
-        prior_total, after_total = before.sum(min_count=2), after.sum(min_count=2)
         prior_focal = focal.reindex(prior_dates).fillna(0).sum().where(prior_total.notna())
         after_focal = focal.reindex(post_dates).fillna(0).sum().where(after_total.notna())
         for plant in labeled.index[labeled]:
@@ -200,7 +243,8 @@ def run(stage):
                               after_focal[plant], prior_total[plant], after_total[plant]))
 
     windows = pd.DataFrame(window_rows, columns=["order_id", "mine", "method", "candidates", "reviews",
-                                                "labels", "covered", "oracle", "hits", "finite_scores"])
+        "labels", "covered", "oracle", "hits", "high_share", "hits_high_share", "finite_scores",
+        "finite_reviews"])
     leads = pd.DataFrame(lead_rows, columns=["order_id", "mine", "method", "rank", "plant", "score", "verified"])
     edges = pd.DataFrame(edge_rows, columns=["order_id", "mine", "plant", "covered", "pre_event_share",
                                            "prior_season_focal_heat", "post_focal_heat",
@@ -208,17 +252,23 @@ def run(stage):
     first_stage = pd.DataFrame(event_rows, columns=["order_id", "mine", "issued", "days", "mine_name",
                                                    "operator", "controller", "candidates", "prior_production",
                                                    "post_production", "production_change"])
-    risks = all_orders.loc[all_orders.issued.dt.year.between(first, last)]
-    print(stage, len(risks), "operator coal orders,",
-          risks.terminated.isna().sum(), "missing termination;", len(events), "enrolled")
+    if use_production:
+        print(stage, len(events), "enrolled coal production collapses")
+    else:
+        risks = all_orders.loc[all_orders.issued.dt.year.between(first, last)]
+        print(stage, len(risks), "operator coal orders,",
+              risks.terminated.isna().sum(), "missing termination;", len(events), "enrolled")
     summary = quality_summary(events, windows, stage)
     for name, frame in (("coverage", windows), ("leads", leads), ("edges", edges),
                         ("events", first_stage), ("summary", summary)):
-        frame.to_csv(OUT / f"{stage}_{name}.csv", index=False, lineterminator="\n", float_format="%.10g")
+        prefix = f"{design}_{stage}"
+        frame.to_csv(OUT / f"{prefix}_{name}.csv", index=False, lineterminator="\n", float_format="%.10g")
     print(summary.to_string(index=False))
 
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("stage", choices=STAGES)
-    run(cli.parse_args().stage)
+    cli.add_argument("--design", choices=["orders", "production"], default="orders")
+    args = cli.parse_args()
+    run(args.stage, args.design)
