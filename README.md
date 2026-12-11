@@ -12,6 +12,8 @@ A [twelve-company discovery pilot](reports/research/discovery_pilot/RESULTS.md) 
 
 The [federal subcontract holdout](reports/research/distribution_recovery/SUBAWARD_COHORT.md) independently documented 32 covered relationships while screening 494 companies. Pearson recovered ten. The nonlinear distribution and volatility methods recovered one and two. A [formal result](reports/research/distribution_recovery/IDENTIFICATION.md) describes when return data alone leave the underlying network unidentified.
 
+A physical fuel-delivery benchmark shows that replacement supply can mask a documented link in aggregate outcomes. It evaluates 22 held-out mine production collapses with 42 covered mine–plant link instances. [Fuel-network results](reports/research/fuel_network/RESULTS.md)
+
 ### Approach
 
 1. Build synchronized adjusted-close panels from a historical US market snapshot with 12.31 million observations and a separate Mendeley benchmark with 465 companies. Use dated index membership when defining the market-wide candidate roster.

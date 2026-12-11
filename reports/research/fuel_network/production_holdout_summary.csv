@@ -1,0 +1,4 @@
+stage,method,eligible_orders,active_mines,lists,reviews,hits,covered_link_events,oracle_hits,covered_high_share,hits_high_share,finite_reviews,highest_hit_mine,hits_without_highest_hit_mine,delta_hits_per_list,lo95,hi95
+holdout,historical_shortfall,22,20,22,220,2,42,41,18,0,220,503505,2,-0.1363636364,-0.36,0.05
+holdout,pearson,22,20,22,220,5,42,41,18,4,220,503505,3,0,0,0
+holdout,receipt_shortfall,22,20,22,220,4,42,41,18,2,220,503505,2,-0.04545454545,-0.2,0.09523809524

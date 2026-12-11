@@ -1,0 +1,4 @@
+stage,method,eligible_orders,active_mines,lists,reviews,hits,covered_link_events,oracle_hits,covered_high_share,hits_high_share,finite_reviews,highest_hit_mine,hits_without_highest_hit_mine,delta_hits_per_list,lo95,hi95
+development,historical_shortfall,83,80,83,830,5,168,143,41,2,830,4601456,3,-0.09638554217,-0.1927710843,-0.02352941176
+development,pearson,83,80,83,830,13,168,143,41,8,820,4601456,12,0,0,0
+development,receipt_shortfall,83,80,83,830,4,168,143,41,2,830,4601456,3,-0.1084337349,-0.2045523001,-0.02469135802

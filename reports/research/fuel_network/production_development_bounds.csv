@@ -1,0 +1,10 @@
+replacement_limit,disturbance_limit,linked_observations,infeasible,positive_lower_bound,observed_share_in_interval
+0.0,0.05,126,28,80,20
+0.0,0.15,126,17,57,38
+0.0,0.3,126,6,38,73
+0.25,0.05,126,8,80,51
+0.25,0.15,126,5,57,71
+0.25,0.3,126,4,38,91
+0.5,0.05,126,6,80,69
+0.5,0.15,126,4,57,83
+0.5,0.3,126,2,38,97

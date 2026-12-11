@@ -1,0 +1,5 @@
+order_id,mine,method,candidates,reviews,labels,covered,oracle,hits,high_share,hits_high_share,finite_scores,finite_reviews
+9209393,3608766,receipt_shortfall,188,10,0,0,0,0,0,0,185,10
+9209393,3608766,pearson,188,10,0,0,0,0,0,0,0,0
+8283999,4407150,receipt_shortfall,176,10,0,0,0,0,0,0,175,10
+8283999,4407150,pearson,176,10,0,0,0,0,0,0,170,10

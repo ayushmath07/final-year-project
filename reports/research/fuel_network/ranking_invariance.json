@@ -1,0 +1,22 @@
+[
+  {
+    "file": "orders_development_leads.csv",
+    "compared_rows": 200,
+    "rankings_sha256": "fa0944e7106e76801333d3aba8e5885c2d4097c3c79a559ccdf3397840064079"
+  },
+  {
+    "file": "orders_holdout_leads.csv",
+    "compared_rows": 40,
+    "rankings_sha256": "15a1a9accf7f8be7cdd3ffda2a70361d2be53eb749a0bde476eab0bc9a2be7ec"
+  },
+  {
+    "file": "production_development_leads.csv",
+    "compared_rows": 2490,
+    "rankings_sha256": "ab2b6f85e58efe4a221104170e92ee2da2fa455fad56d4114408ae013256f991"
+  },
+  {
+    "file": "production_holdout_leads.csv",
+    "compared_rows": 660,
+    "rankings_sha256": "a48e26ea83b01fb93bdf3fa70e6159aa40e8657402555f2e831953739ab829a7"
+  }
+]

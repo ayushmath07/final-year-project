@@ -140,6 +140,7 @@ def energy_inputs(begin, end, first, last):
     missing_years = set(range(first-1, last+1)) - set(historic.date.dt.year)
     if missing_years:
         raise ValueError(f"Missing original mine identifiers for {sorted(missing_years)}")
+    recent["date"] = recent.date.astype("datetime64[ns]")
     known = pd.concat([historic, recent[["mine", "plant", "date", "heat"]]], ignore_index=True)
     known["mine"] = known.mine.astype(int)
     return totals, known
