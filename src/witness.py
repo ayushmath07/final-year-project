@@ -86,7 +86,8 @@ def tail_bound(x, y, anchor, tick, hits):
     num, den = [1], 1
     for xs, ys in groups.values():
         factor, base = bin_bound(xs, ys, tick, hits)
-        if base != 1:
+        # A singleton bin has denominator 1 but can contribute a certain hit.
+        if len(factor) > 1:
             num = multiply(num, factor, hits)
             den *= base
     if len(num) <= hits:

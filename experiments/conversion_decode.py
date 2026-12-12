@@ -9,13 +9,13 @@ from experiments.conversion_rank import cohort, METHODS
 from experiments.correlation_review import digest
 
 
-def frozen():
-    metadata = json.loads((OUT/"freeze.json").read_text())
-    path = OUT/"ranks.csv.gz"
+def frozen(out=OUT, methods=METHODS):
+    metadata = json.loads((out/"freeze.json").read_text())
+    path = out/"ranks.csv.gz"
     if digest(path) != metadata["rank_sha256"]:
         raise ValueError("Changed predictions")
     rows = pd.read_csv(path, float_precision="round_trip")
-    cases = pd.read_csv(OUT/"cases.csv")
+    cases = pd.read_csv(out/"cases.csv")
     if (len(rows) != metadata["pairs"] or rows.duplicated(["origin", "candidate"]).any()
             or not rows.groupby("origin").size().eq(metadata["candidates"]).all()
             or rows.candidate.nunique() != metadata["candidates"]
@@ -23,21 +23,21 @@ def frozen():
             or not rows.kind.eq(rows.origin.map(cases.set_index("origin").kind)).all()
             or set(rows.origin) & set(rows.candidate)):
         raise ValueError("Incomplete predictions")
-    for method in METHODS:
+    for method in methods:
         expected = rows.groupby("origin")[method].rank(method="first", ascending=False)
         if not expected.eq(rows[method+"_rank"]).all():
             raise ValueError("Changed ordering")
     return metadata, rows, cases
 
 
-def decode():
-    _, rows, cases = frozen()
-    _, population = panel()
+def decode(out=OUT, dates=DATES, methods=METHODS):
+    _, rows, cases = frozen(out,methods)
+    _, population = panel(dates)
     original, incumbents = cohort(population)
     assert cases.equals(original)
     assert set(incumbents) == set(rows.candidate)
     names = []
-    for day, kind in zip(DATES, ("exit", "arrival")):
+    for day, kind in zip(dates, ("exit", "arrival")):
         securities = cases.loc[cases.kind == kind, "origin"].to_list()
         if kind == "arrival":
             securities.extend(incumbents.tolist())
@@ -64,7 +64,7 @@ def decode():
     book["key"] = book.security.str[:10]
     if not book.key.is_unique:
         raise ValueError("Short key collision")
-    book.to_csv(OUT/"identities.csv", index=False, lineterminator="\n")
+    book.to_csv(out/"identities.csv", index=False, lineterminator="\n")
     issuers = book.set_index("security").issuer
     classes = book.set_index("security").class_name
     cases["issuer"] = cases.origin.map(issuers)

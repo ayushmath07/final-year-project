@@ -39,6 +39,9 @@ def test_pivot_bound_and_complete_scan_after_selection():
 
 
 def test_integer_endpoint_and_overflow_guards():
+    # All bins are singletons. A perfect proportional match is guaranteed.
+    singleton = [20,40,80,160,320]
+    assert scan(singleton,singleton).surprise == 0
     assert scan([100,100,100],[24,26,45]).consensus == 2
     assert scan([10**10],[30]).consensus == 0
     assert scan([],[]).tested == 0
