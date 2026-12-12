@@ -1,0 +1,16 @@
+origin,year,candidate,name,source
+TXN,2019,CDNS,Cadence Design Systems,14
+TXN,2019,TMO,Thermo Fisher Scientific,14
+GM,2020,NUE,Nucor,15
+GM,2020,HON,Honeywell International,15
+GM,2020,WRK,WestRock,15
+GM,2020,FDX,FedEx Corporation,15
+GM,2020,ADI,Analog Devices (Overdrive only),15
+INTC,2020,AMAT,Applied Materials,16
+INTC,2020,LRCX,Lam Research,16
+INTC,2020,SNPS,Synopsys,16
+INTC,2020,CDNS,Cadence Design Systems,16
+INTC,2020,KEYS,Keysight Technologies,16
+INTC,2020,KLAC,KLA Corporation,16
+INTC,2020,MSFT,Microsoft Corporation,16
+INTC,2020,TXN,Texas Instruments,16
