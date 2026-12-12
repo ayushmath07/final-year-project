@@ -1,0 +1,29 @@
+key,status,target,ratio,note,source,additional
+0527f5910e,cash,,,Blackstone paid $65.47 cash,https://www.sec.gov/Archives/edgar/data/1283630/000119312522212615/d373681dex991.htm,https://www.sec.gov/Archives/edgar/data/1283630/000119312522216177/d390151dex991.htm
+172053b70d,cash,,,Blackstone bought PS Business Parks for cash,https://www.sec.gov/Archives/edgar/data/866368/000156761922014257/xslF345X03/doc1.xml,
+1749722491,cash,,,Google paid $23 cash,https://www.sec.gov/Archives/edgar/data/1370880/000110465922099685/tm2225787d1_posasr.htm,
+18825e21e2,cash,,,Cargill and Continental Grain paid $203 cash,https://www.sec.gov/Archives/edgar/data/812128/000119312522200042/d382821dex991.htm,https://www.sec.gov/Archives/edgar/data/812128/000119312521265589/d215336dprem14a.htm
+228d4451df,outside,,,$220 plus 0.91 II-VI shares. Both II-VI and successor Coherent Corp are outside continuing set,https://www.sec.gov/Archives/edgar/data/820318/000082031822000019/iivi-20220630.htm,https://www.sec.gov/Archives/edgar/data/886982/000119312526402146/cohren01_prelim.htm
+2731807462,cash,,,Bristol Myers Squibb cash acquisition,https://news.bms.com/news/details/2022/Bristol-Myers-Squibb-Completes-Acquisition-of-Turning-Point-Therapeutics-Expanding-Precision-Oncology-Portfolio/default.aspx,https://www.sec.gov/Archives/edgar/data/1595893/000119312522167430/d525291d8k.htm
+510ac419cc,replacement,,,Jacobs Solutions became parent in holding company reorganization,https://www.sec.gov/Archives/edgar/data/52988/000162828026052573/jec-20260626.htm,
+52b24b123a,replacement,,,DigitalBridge reverse split,https://www.sec.gov/Archives/edgar/data/1679688/000167968822000105/dbrg-20220822.htm,
+6320ddad32,transfer,1ba8e2b15c,0.4506,2022-07-06 Entegris common plus $133 cash per CMC Materials share,https://www.sec.gov/Archives/edgar/data/1101302/000114036122025275/ny20004647x3_8k.htm,https://www.sec.gov/Archives/edgar/data/1101302/000110130224000009/entg-20231231.htm
+6a43b1650d,replacement,,,SPX Technologies holding company reorganization,https://www.sec.gov/Archives/edgar/data/88205/000008820526000008/spxc-20251231.htm,
+7006690cd7,cash,,,Brookfield cash acquisition of CDK,https://bbuc.brookfield.com/sites/brookfield-bbu-v2/files/Brookfield-BBU-IR-V2/quarterly-reports/bbu-q3-2022-ex-99-1.pdf#page=13,https://www.sec.gov/Archives/edgar/data/1609702/000095014222001328/eh220242462_ex9901.htm
+7819f15a09,cash,,,Cummins paid $36.50 cash,https://www.sec.gov/Archives/edgar/data/26172/000110465922026575/tm227550d1_8k.htm,
+8e9d50ad63,replacement,,,II-VI renamed Coherent Corp after acquiring Coherent Inc,https://www.sec.gov/Archives/edgar/data/886982/000119312526402146/cohren01_prelim.htm,
+9958806281,cash,,,Ericsson paid $21 cash,https://www.ericsson.com/en/press-releases/2022/7/ericsson-completes-acquisition-of-vonage,https://www.sec.gov/Archives/edgar/data/1272830/000127283021000327/vonagefaqsv2.htm
+9e00354aad,cash,,,ManTech cash merger at $96,https://www.sec.gov/Archives/edgar/data/892537/000089924322031131/xslF345X03/doc4.xml,
+b237b90df9,replacement,,,GSK consolidated shares after Haleon separation,https://www.gsk.com/media/9399/220727-gsk-form-8937-attachment-final.pdf#page=1,https://www.sec.gov/Archives/edgar/data/1131399/000165495422009794/a8881s20.htm
+b3f63f553e,outside,,,Legacy Healthcare Realty converted into HTA shares. HTA and new line both outside continuing set,https://www.sec.gov/Archives/edgar/data/899749/000119312522199274/d373008d8k.htm,https://www.sec.gov/Archives/edgar/data/1360604/000136060424000026/R11.htm
+bdca4ba8db,replacement,,,Annaly reverse split,https://www.sec.gov/Archives/edgar/data/1043219/000119312522250257/d394917d8k.htm,
+c2c5f70f36,replacement,,,Centennial became Permian Resources at Colgate combination,https://www.sec.gov/Archives/edgar/data/1944739/000110465922099239/tm2225202d6_sc13d.htm,
+d32210fda7,replacement,,,HTA renamed Healthcare Realty at combination,https://www.sec.gov/Archives/edgar/data/1360604/000136060424000026/R11.htm,
+f05ffede2f,cash,,,SailPoint purchased for $65.25 cash,https://www.sec.gov/Archives/edgar/data/1627857/000119312522222355/d477742dex991.htm,
+37732f3c33,outside,,,Haleon distributed by GSK. Old GSK key had 38 later holders and new key 5e7cde8804 only 53 prior,https://www.gsk.com/media/9399/220727-gsk-form-8937-attachment-final.pdf#page=1,https://www.sec.gov/Archives/edgar/data/1131399/000165495422009757/a7293s.htm
+4ee25a4497,replacement,,,Permian Resources formerly Centennial,https://www.sec.gov/Archives/edgar/data/1944739/000110465922099239/tm2225202d6_sc13d.htm,
+6886b1affc,replacement,,,Annaly reverse split,https://www.sec.gov/Archives/edgar/data/1043219/000119312522250257/d394917d8k.htm,
+6c1aa32358,replacement,,,Jacobs holding company reorganization,https://www.sec.gov/Archives/edgar/data/52988/000162828026052573/jec-20260626.htm,
+84ea954cbc,replacement,,,DigitalBridge reverse split,https://www.sec.gov/Archives/edgar/data/1679688/000167968822000105/dbrg-20220822.htm,
+baa88efd49,replacement,,,New Healthcare Realty line formerly HTA. Neither predecessor is continuing,https://www.sec.gov/Archives/edgar/data/1360604/000136060424000026/R11.htm,https://www.sec.gov/Archives/edgar/data/899749/000119312522199274/d373008d8k.htm
+d27c3ba026,replacement,,,Coherent Corp formerly II-VI. Neither predecessor is continuing,https://www.sec.gov/Archives/edgar/data/886982/000119312526402146/cohren01_prelim.htm,https://www.sec.gov/Archives/edgar/data/820318/000082031822000019/iivi-20220630.htm

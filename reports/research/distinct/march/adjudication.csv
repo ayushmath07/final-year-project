@@ -1,0 +1,22 @@
+key,status,target,ratio,note,source,additional
+1d66e5f9c8,cash,,,CyrusOne taken private in cash,https://www.sec.gov/Archives/edgar/data/1553023/000110465922038090/tm229713d1_ex99-1.htm,https://www.sec.gov/Archives/edgar/data/1553023/000110465921154474/tm2134342-2_defm14a.htm
+292f6bac69,cash,,,Pfizer paid $100 cash,https://www.sec.gov/Archives/edgar/data/78003/000007800322000091/pfe-07032022xex99.htm,
+323807dba4,replacement,,,Shell B ADS consolidated into single line,https://www.sec.gov/Archives/edgar/data/1306965/000117184322000621/f6k_013122.htm,
+44e40ad39d,transfer,b34a37294b,1.7234,2022-02-14 AMD common per Xilinx share,https://www.sec.gov/Archives/edgar/data/743988/000110465922021762/tm226258d1_8k.htm,
+53c16d4595,transfer,1d04c16671,1.1336,2022-02-15 Old National common per First Midwest share,https://www.sec.gov/Archives/edgar/data/707179/000114036122005787/ny20002365x21_8k.htm,
+5bdbaa7b15,transfer,1bcec488b6,0.062,2022-01-03 First Citizens Class A per CIT share,https://www.sec.gov/Archives/edgar/data/1171825/000114036122000350/brhc10032348_8k.htm,
+62e3dfa186,replacement,,,HollyFrontier rolled into new HF Sinclair holding company,https://www.sec.gov/Archives/edgar/data/48039/000119312522088087/d341944d1512b.htm,
+8a92312776,transfer,eebd6d6b7d,0.7935,2022-02-08 Agnico Eagle common per Kirkland Lake share,https://www.sec.gov/Archives/edgar/data/2809/000110465922019441/tm225210d3_ex99-1.htm,
+8bc225d2ad,cash,,,ILPT merger paid $21 cash on common,https://www.sec.gov/Archives/edgar/data/67625/000149315222005511/form8-k.htm,
+a1bb5c9287,cash,,,Microsoft paid $56 cash,https://www.sec.gov/Archives/edgar/data/1002517/000119312521113805/d100489ddefa14a.htm,
+a1c75612ee,replacement,,,2022-01-31 BHP unification one Limited ADS (222f7978e1) per plc ADS. Same group. Include only in sensitivity,https://www.sec.gov/Archives/edgar/data/811809/000119312522022277/d307001d6k.htm,https://www.bhp.com/news/media-centre/releases/2022/01/bhp-unification-scheme-of-arrangement-becomes-effective
+df48abb0c5,outside,,,Athene paid 1.149 new Apollo shares. New key f9bb4efb0c had only 36 prior holders,https://www.sec.gov/Archives/edgar/data/1858681/000185868123000026/apo-20230630.htm,
+e2dd4f3780,replacement,,,Shell A ADS consolidated into single line,https://www.sec.gov/Archives/edgar/data/1306965/000117184322000621/f6k_013122.htm,
+fdfdcd553a,transfer,2f41e99c38,0.463,2022-01-31 Webster common per Sterling share,https://www.sec.gov/Archives/edgar/data/1070154/000156761922002151/ny20002371x4_8k.htm,
+ff42159230,transfer,a41968cdd9,0.2838,2022-02-28 S&P Global common per IHS Markit share,https://www.sec.gov/Archives/edgar/data/64040/000110465923035863/tm231918d3_ars.pdf#page=62,
+80e6881562,transfer,757f7e942e,1/10,2022-03-01 ZimVie per Zimmer Biomet share,https://www.sec.gov/Archives/edgar/data/1136869/000119312522061356/d650132d8k.htm,
+a9282fd141,replacement,,,Shell unified A and B lines,https://www.sec.gov/Archives/edgar/data/1306965/000117184322000621/f6k_013122.htm,
+d180a737cd,replacement,,,SL Green special dividend and reverse split,https://www.sec.gov/Archives/edgar/data/1040971/000104097122000005/a21q4supplemental.htm,
+d406d4ac8f,transfer,586d3bb33b,1.267788,2022-03-10 BellRing distribution per Post Holdings share,https://www.postholdings.com/investors/bellring-spinoff/,https://www.sec.gov/Archives/edgar/data/1772016/000119312522217441/d367126d424b7.htm
+e8b2374dd8,replacement,,,HF Sinclair replaced HollyFrontier which is an exit,https://www.sec.gov/Archives/edgar/data/48039/000119312522088087/d341944d1512b.htm,
+feff60ed83,transfer,4398410751,1/3,2022-02-01 Constellation shares per Exelon share,https://www.sec.gov/Archives/edgar/data/1868275/000110465922010603/tm224960d4_8k.htm,
