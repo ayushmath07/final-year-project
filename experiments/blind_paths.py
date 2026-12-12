@@ -38,7 +38,8 @@ def simulate():
             y=(x[:,parent]+r+rng.integers(3,size=n)+
                rng.choice(3,size=(t,n),p=[p,(1-p)/2,(1-p)/2]))%3
             score,active,shift=blind(x,y)
-            pearson=abs(np.corrcoef(x.T,y.T)[:n,n:])
+            with np.errstate(invalid="ignore", divide="ignore"):
+                pearson=abs(np.corrcoef(x.T,y.T)[:n,n:])
             def hits(s):
                 # Each destination investigates one possible parent.
                 return int((np.nan_to_num(s).argmax(axis=0)==parent).sum())
