@@ -1,0 +1,17 @@
+period,method,targets,slots,hits,tie_low,tie_high,tie_mean,including_bhp,first_slots,first_hits,zero_first,capped_hits,first_including_bhp
+march,distinct,9,10,9,9,9,9.0,10,21,9,0,9,10
+march,surprise,9,10,8,8,8,8.0,9,21,9,3,8,10
+march,consensus,9,10,8,8,8,8.0,9,21,9,0,9,10
+march,pearson,9,10,0,0,0,0.0,0,21,7,0,6,7
+march,signed_log,9,10,2,2,2,2.0,2,21,8,0,6,9
+march,positive_log,9,10,7,7,7,7.0,7,21,8,0,8,9
+march,spearman,9,10,3,3,3,3.0,3,21,8,0,6,9
+march,jaccard,9,10,8,8,8,8.0,8,21,8,0,8,9
+september,distinct,1,10,1,1,1,1.0,1,28,1,4,1,1
+september,surprise,1,10,0,0,0,0.0,0,28,1,14,1,1
+september,consensus,1,10,1,1,1,1.0,1,28,1,0,1,1
+september,pearson,1,10,0,0,0,0.0,0,28,0,0,0,0
+september,signed_log,1,10,0,0,0,0.0,0,28,0,0,0,0
+september,positive_log,1,10,0,0,0,0.0,0,28,0,0,0,0
+september,spearman,1,10,0,0,0,0.0,0,28,0,0,0,0
+september,jaccard,1,10,0,0,0,0.0,0,28,0,0,0,0

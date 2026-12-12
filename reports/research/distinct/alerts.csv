@@ -1,0 +1,9 @@
+period,rule,slots,hits,unsupported,bhp
+march,raw_six,80,9,71,1
+march,distinct_six,24,9,15,1
+march,surprise,10,8,2,1
+march,surprise_six,10,8,2,1
+september,raw_six,383,1,382,0
+september,distinct_six,3,1,2,0
+september,surprise,30,0,30,0
+september,surprise_six,0,0,0,0

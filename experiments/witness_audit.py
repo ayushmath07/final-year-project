@@ -30,12 +30,12 @@ def maximum_interval(x,y):
     return best,tick
 
 
-def audit():
-    review = pd.read_csv(OUT/"audit.csv",dtype={"terms":str,"key":str,"choice":str})
+def audit(out=OUT, periods=PERIODS):
+    review = pd.read_csv(out/"audit.csv",dtype={"terms":str,"key":str,"choice":str})
     records = []
-    for label,dates in PERIODS.items():
+    for label,dates in periods.items():
         subset = review[(review.period==label) & review.hit]
-        book = pd.read_csv(OUT/label/"identities.csv",dtype=str).set_index("key").security
+        book = pd.read_csv(out/label/"identities.csv",dtype=str).set_index("key").security
         managers,_ = panel(dates)
         ids = pd.Index(book.loc[sorted(set(subset.key)|set(subset.choice))].to_list())
         start,end = [pd.DataFrame(holdings(d,managers,ids).toarray(),columns=ids) for d in dates]
@@ -53,11 +53,18 @@ def audit():
                     or support(x,y,Fraction(pair.estimated_tick,GRID))!=pair.supporting):
                 raise ValueError("Unreproducible support")
             actual = Fraction(pair.terms)
+            extra = {}
+            if hasattr(pair, "distinct_tick"):
+                estimate = Fraction(pair.distinct_tick, GRID)
+                if support(x,y,estimate) != pair.witnesses:
+                    raise ValueError("Support at selected distinct rate differs")
+                extra = dict(distinct_count=pair.distinct, distinct_tick=pair.distinct_tick,
+                             distinct_error_pct=100*abs(float(estimate/actual-1)) if estimate else None)
             records.append(dict(period=label,issuer=pair.issuer,partner=pair.partner,
                                 actual=str(actual),actual_count=support(x,y,actual),
                                 peak_tick=tick,peak_count=peak,scan_count=pair.supporting,
                                 peak_error_pct=100*abs(float(Fraction(tick,GRID)/actual-1)),
-                                scan_error_pct=pair.scan_error_pct))
+                                scan_error_pct=pair.scan_error_pct, **extra))
     return pd.DataFrame(records)
 
 

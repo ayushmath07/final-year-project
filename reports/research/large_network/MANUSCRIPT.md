@@ -180,6 +180,16 @@ We froze the rankings before decoding issuer names. The registered primary budge
 
 The model-based alert threshold yielded six documented and 33 unsupported pairs. Every unsupported alert concerned Paramount Skydance. Ten managers accounted for 261 of the 295 matching observations in those alerts. An exploratory check found proportionality among the same managers across hundreds of other holdings. These patterns violate the interpretation of matching as evidence specific to the proposed transaction. [Full results, documentation and limitations](../witnesses/RESULTS.md)
 
+### Filtering repeated portfolios on disjoint historical quarters
+
+We tested a correlation-free modification on December 2021 to March 2022 and June to September 2022. The preceding 2025 and 2026 work informed the design. At each conversion rate, managers agreeing within one share form a graph. Two managers conflict if at least 25 other continuing holdings have later share ratios in a common multiplicative band of width 1.001. The score maximizes the independence number of the conflict graph over the ratio grid, suppressing counts below four. It measures diversity under a specified test. It cannot guarantee statistical independence.
+
+If support for each spurious rate is covered by B cliques and e additional managers, its independent support is at most B+e. Genuine rates with at least four and strictly more than B+e mutually nonconflicting supporters are separated. These sufficient hypotheses are unverified in general. A [construction and proof](../distinct/THEORY.md) exhibit a genuine conversion with zero Pearson correlation below 1,000 competitors in absolute correlation. Unrestricted net trades, however, can reproduce the same inventories without any conversion.
+
+We published 175,385 anonymized rankings before issuer lookup and fixed evidence classifications before examining leaders. Of 49 cases, nine March and one September transfer had eligible partners. Ten checks per transition recovered all ten, compared with nine for unfiltered counts, eight for conditional surprise, zero for raw Pearson and seven for positive log Pearson. No cutoff tie changed those totals. All ten inferred rates were within 0.1% relative error of disclosed terms. A second implementation agreed on every pair's support calculation. The data share reporting conventions and possibly filers with development.
+
+A post hoc one-guess-per-origin cap at the same total budget raised Pearson to six and unfiltered counts to ten. The apparent gain depends partly on how slots are allocated. Requiring six supporters reduced unsupported flags from 453 to 17 after filtering, retaining ten verified transfers. This last comparison uses unequal budgets. [Evidence, code and transaction sources](../distinct/RESULTS.md)
+
 ### Joint identification when individual pairs are independent
 
 Suppose each source has d children. After lag alignment each child copies its parent's ternary history plus a common uniform random sequence and a fixed individual offset modulo three. The sequence is independent of the source panel and assignment. Every destination alone is then uniform conditional on all sources and the assignment. Under a uniform balanced assignment, any ranking using all m sources and only that destination has top-K success at most K/m.

@@ -4,6 +4,12 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We observed a tenfold difference in one real comparison using share counts. A general tenfold advantage remains unproven.**
 
+## When do ten similar portfolios tell us the same thing?
+
+We tried counting managers separately only when their other holdings did not repeat the same pattern. In two fresh historical tests, we checked 20 pairs and found **all 10 eligible share transfers**. The other ten checks produced no eligible match. The simple count found nine, the best correlation comparison seven, and ordinary correlation zero. If each security got at most one guess, ordinary correlation found six and both counting rules found ten.
+
+The filter helped most when deciding how many leads to send for review. Requiring six matching managers produced 463 leads. Checking for repeated portfolios reduced that to 27, with the same ten verified transfers. Each estimated share exchange rate was within 0.1% of the announced rate. These are traces of completed transactions in share counts. Finding a hidden supplier from stock prices remains harder. [2022 results and sources](distinct/RESULTS.md) · [How a real transfer can have zero correlation](distinct/THEORY.md)
+
 ## Can we find a business partner we haven't seen before?
 
 We hid the partners' names and pairings in US subcontract records and looked for repeated matches in daily spending totals. The method found **223 later matches in 500 checks**, versus two for ordinary correlation and 192 for correlation on logged amounts with at least five shared dates. At the smaller, primary budget the stronger correlation rule won 120 to 115. [Original test](contract_flows/README.md)

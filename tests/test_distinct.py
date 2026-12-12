@@ -56,3 +56,61 @@ def test_refine_exit_and_arrival():
     assert ranks.distinct.tolist()==[5,5]
     assert ranks.at_scan.tolist()==[5,5]
     assert ranks.distinct_tick.tolist()==[495000,1990910]
+
+
+def test_clique_audit_checks_an_alternative_rate():
+    from experiments.distinct_check import crosscheck
+    x = np.full(11,100)
+    y = np.array([100]*6+[200]*5)
+    controls = np.full((11,26),500)
+    controls[6:,1:] = 0
+    assert crosscheck(x,y,np.arange(11),controls,0,GRID)==(6,5,1990000,5,1)
+
+
+def test_zero_pearson_with_1000_higher_ranked_competitors():
+    from experiments.conversion_rank import pearson
+    from src.witness import scan
+    x = np.r_[np.tile(np.arange(100,801,100),25),np.zeros(100,dtype=int)]
+    y = np.r_[np.tile([100,200,300,400,500,600,700,-400],25),np.full(100,300)]
+    delta = np.zeros((300,1001),dtype=np.int64)
+    delta[:,0] = y
+    delta[200:,1:] = np.arange(1,1001)
+    before = np.zeros_like(delta)
+    before[:,0] = 1000
+    before[200:,1:] = 50
+    after = before+delta
+    assert (x>0).sum()==200 and (before>0).sum(axis=0).min()>=100
+    assert (after>0).sum(axis=0).min()>=100
+    assert len(x)*int(x@y)==int(x.sum())*int(y.sum())
+    corr = pearson(x,delta)
+    assert corr[0]<1e-12 and (corr[1:]>corr[0]).all()
+    use = np.flatnonzero((x>=20)&(y>=20))
+    result = robust_scan(x[use],y[use],use,lambda a,b:shared_pattern(after[a],after[b],0))
+    assert result.distinct==175
+    for change in delta[:,1:].T:
+        take = (x>=20)&(change>=20)
+        assert scan(x[take],change[take]).consensus==0
+
+
+def test_sealed_predictions_and_all_slots():
+    from experiments.distinct_evidence import OUT, evaluate
+    results = evaluate()
+    for name, table in results.items():
+        expected = pd.read_csv(OUT/(name+".csv"),dtype={"terms":str,"key":str,"choice":str})
+        table = table.reset_index(drop=True)
+        if "terms" in table:
+            table["terms"] = table.terms.replace("",np.nan)
+        pd.testing.assert_frame_equal(table,expected,check_dtype=False,rtol=1e-12,atol=1e-12)
+    summary = results["results"]
+    assert summary.slots.eq(10).all()
+    assert summary.groupby("method").first_slots.sum().eq(49).all()
+    assert summary.tie_low.le(summary.hits).all() and summary.hits.le(summary.tie_high).all()
+    scores = summary.groupby("method").hits.sum()
+    assert scores.distinct == 10 and scores.consensus == 9
+    assert scores.pearson == 0 and scores.positive_log == 7
+    audit = results["audit"]
+    actual = audit[audit.hit].sort_values(["period","issuer"])
+    terms = pd.read_csv(OUT/"terms.csv").sort_values(["period","issuer"])
+    assert len(actual)==len(terms)==10
+    assert actual.distinct_tick.tolist()==terms.distinct_tick.tolist()
+    assert terms.distinct_error_pct.max() < .1
