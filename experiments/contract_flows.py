@@ -31,7 +31,13 @@ def download(year, pages=10, months=12):
                                           time_period=[dict(start_date=start,end_date=end)]))
                 if not path.exists():
                     for attempt in range(5):
-                        r = session.post(API, json=query, timeout=60)
+                        try:
+                            r = session.post(API, json=query, timeout=90)
+                        except (requests.Timeout, requests.ConnectionError):
+                            if attempt == 4:
+                                raise
+                            time.sleep(2**attempt)
+                            continue
                         if r.ok:
                             break
                         time.sleep(2**attempt)

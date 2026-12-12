@@ -1,0 +1,17 @@
+# What can daily totals identify?
+
+Let X and Y be positive activity totals of an active buyer and vendor on a day. Suppose an unknown common transfer z contributes to both. Under nonnegative accounting, the largest fraction of their combined activity that one transfer could explain is 2 min(X,Y)/(X+Y). Express that fraction as odds against the remaining fraction after dividing it by two. This yields min(X,Y)/max(X,Y), denoted K. Equivalently K is the maximum, over feasible 0 ≤ z ≤ min(X,Y), of z/(X+Y−z). This local bound ignores all other margins. Rounded inputs give a compatibility measure, not a certified bound on the underlying dollars.
+
+A buyer choosing a candidate in proportion to K gives mass K/row_sum. A vendor choosing a buyer gives K/column_sum. The geometric mean is K/sqrt(row_sum column_sum). It is at most one and decreases as comparable alternatives enter. Give inactive pairs zero and transform the result to log(1+10 mass), limiting a day's contribution to log(11).
+
+For any fixed exposure counts, the minimum sum after deleting one day's evidence equals the sum less its largest term. Therefore a positive score certifies support on at least two distinct days. It need not identify two transactions with each other. Dividing by the fourth root of the active-count product penalizes exposure while allowing additional repetitions to increase the score. This exponent and the log scale are heuristic. A constant rescaling of the two panels together before scoring has no effect. One large day can still change other firms' competition and the normalization. No calibrated probabilities are claimed.
+
+## A failure mode of ordinary correlation
+
+Let two nonconstant sparse daily series be X=a e_t and Y=b e_t with a,b positive and e_t a single calendar indicator. After centering, their vectors are proportional, so Pearson is exactly one regardless of amounts. The same occurs under log1p and binary transforms. If B buyers and S vendors each have only that day active, there are BS perfect pairs before self exclusions. With equal amounts and B=S, every permutation of the supplier assignments gives identical totals. No algorithm using only those series can identify the assignment uniformly. Under uniform random permutation a single guess per buyer succeeds with probability 1/B.
+
+More generally, changes (+δ,−δ,−δ,+δ) around a two-by-two rectangle preserve both margins whenever counts remain nonnegative. The experiment tests ranking and later persistence, not exact inversion. Equal margins can hide different historical networks and exactly the same network can produce a different subsequent award roster. Each date with independent ambiguity therefore needs evidence beyond the daily totals for full reconstruction.
+
+## What would falsify a stronger interpretation?
+
+The fixed-budget comparison asks about ordinary correlation across all active entities. An advantage that disappears for multi-day histories or a minimum number of joint dates is evidence about sparsity and eligibility. A genuine advantage over support-aware methods would need to survive the same comparisons. Estimating significance from independent pair trials is inappropriate because buyers and suppliers repeat. Report fixed-list resampling by buyer and by vendor separately, plus leave-one-group-out contrasts without ranking replacements. These cannot capture all common calendar shocks, shared ownership or dependence between years.
