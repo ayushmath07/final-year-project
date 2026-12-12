@@ -1,0 +1,7 @@
+# Controlled confirmation after the exploratory simulation
+
+The 80 exploratory trials compared windows of 240, 1,000 and 2,000 sessions. For a separate finite-sample check, freeze the following before running it. This is a mathematical model check and cannot confirm performance on stocks.
+
+Use 10,000 fresh independent simulated panels in blocks of 100 with generator seed 933024. Each panel has 4,000 sessions, one true driver and 488 independent distractors, each an independent standard Gaussian path. The outcome is 0.3 times the driver times an independent daily fair sign plus independent standard Laplace noise. Use the previously frozen four-path score with disjoint 20-session blocks. There is no refitting, adjustment or clipping of these ideal innovations. Compare the chance the true driver makes the first ten of 489 proposals, using a simultaneous one-sided confidence level of at least 95%.
+
+Integrate out distractors. For the new score require true evidence at least 976 and subtract 0.05 from the threshold exceedance probability as an upper bound on the probability that ten or more nulls reach that threshold. For Pearson use the exact spherical null tail conditional on the outcome and true driver, followed by the binomial chance of at most nine distractors beating the true absolute correlation. Apply one-sided Hoeffding bounds with error 0.025 each to both means across independent panels. Report both bounds and their ratio regardless of outcome. A lower ratio above ten supports the tenfold claim in this specified model only.
