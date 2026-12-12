@@ -5,6 +5,9 @@ from math import comb
 import numpy as np
 import pytest
 from src.witness import scan, bin_bound, tail_bound, GRID
+from experiments.witness_audit import maximum_interval
+from experiments.witness_rank import compare
+from scipy.stats import spearmanr
 
 
 def test_coefficient_dominates_all_small_assignment_moments():
@@ -55,3 +58,21 @@ def test_integer_endpoint_and_overflow_guards():
     assert good.supporting == np.sum(abs(good.estimated_tick*x-(x//4)*GRID) <= GRID)
     assert good.surprise > 100 and abs(good.estimated_tick/GRID-.25)<.001
     assert scan(x,x[::-1]//4).surprise == 0
+
+
+def test_sweep_and_controls_against_independent_implementations():
+    rng = np.random.default_rng(99541)
+    for _ in range(30):
+        x = rng.integers(20,10**7,60)
+        y = rng.integers(20,10**7,60)
+        y[:12] = x[:12]//2
+        result = scan(x,y)
+        assert maximum_interval(x,y)[0] == result.consensus
+    x = rng.integers(0,8,100)
+    y = rng.integers(-10,10,(100,4))
+    controls = compare(x,y)
+    for i,v in enumerate(y.T):
+        assert np.isclose(controls["spearman"][i],abs(spearmanr(x,v).statistic))
+        assert np.isclose(controls["pearson"][i],abs(np.corrcoef(x,v)[0,1]))
+        assert np.isclose(controls["positive_log"][i],
+                          abs(np.corrcoef(np.log1p(x),np.log1p(v.clip(min=0)))[0,1]))
