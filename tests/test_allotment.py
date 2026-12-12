@@ -6,6 +6,8 @@ import pytest
 
 from src.allotment import fit, simplest, transfer, validate
 from experiments.allotment_rank import complete_key
+from experiments.allotment_evidence import evaluate
+from experiments.allotment_family import signals
 
 
 def test_closed_intervals_and_denominator_minimality():
@@ -53,3 +55,21 @@ def test_planted_distribution_with_separate_validation():
         transfer(x, -y, fold)
     assert complete_key("03783310") == "037833100"
     assert complete_key("037833100") == "037833100"
+
+
+def test_all_frozen_targets_and_competing_signals():
+    matched, summary = evaluate()
+    assert len(matched) == 10 and matched.candidates.sum() == 4948
+    assert matched.issuer_report.str.startswith("https://").all()
+    assert matched.exact_original.sum() == 7
+    assert matched.exact_effective.sum() == 8
+    assert matched.relative_error.max() < .005
+    assert matched.price_rank.min() == 80
+    assert matched.excess_rank.min() == 131
+    assert summary.query("k == 1").set_index("method").hits.to_dict() == {
+        "price": 0, "excess": 0, "shares": 6, "logshares": 7,
+        "jaccard": 6, "consensus": 10, "transfer": 10}
+    strong = signals()
+    others = strong[strong.parent.isna()]
+    assert len(strong) == 12 and set(zip(others.origin, others.candidate)) == {
+        ("GEV", "GEHC"), ("Q", "CTVA")}

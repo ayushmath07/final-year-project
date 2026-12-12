@@ -4,6 +4,14 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have yet to demonstrate a tenfold improvement over correlation on real companies.**
 
+## When the number of shares gives away a link
+
+Suppose many investors receive one share in a new company for every four shares they own in its parent. We can look for that pattern across thousands of portfolios without knowing the parent or the ratio in advance.
+
+We tested ten newly listed companies, each with roughly 495 possible parents. **The first choice was correct in all ten cases.** Correlation on stock prices found none. Correlation on log share counts found seven. A simpler rule that counted how many portfolios fit a common ratio also found all ten.
+
+We also found a trap. GE distributed GE HealthCare shares at one for three and GE Vernova at one for four. Their investors could therefore end up with three Vernova shares for every four HealthCare shares. We recovered exactly that ratio, although neither business distributed the other. A strong match can reveal shared history while leaving the direct relationship uncertain. [Issuer reports, methods and limits](allotments/RESULTS.md)
+
 ## What changed when we removed industry moves?
 
 We saved predictions for 490 companies before opening June 2025 filings. We looked for stocks that each manager held in unusually large proportions compared with the index. In 530 checks, the original paired method found 18 such holdings and correlation found 15. The difference was too small to establish a reliable win. Using separate industry groups to strip out shared price moves reduced our count to eight.
