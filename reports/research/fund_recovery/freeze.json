@@ -1,0 +1,11 @@
+{
+  "pairs": 16081,
+  "files": {
+    "funds.csv": "282fd12e3faca4c8c4764c8ac74af65cfd45d69c8c263ba10995adf2ba5cbe78",
+    "returns.csv.gz": "d6b04d911ced76e0bd4a308121fb88184c0c52db5736c24dc4ea57a877fceb2c",
+    "proofs.npz": "385fe11d561203ec6564e0b5b1eb00163947d33bcdb4addb06b35b8ad68988ce",
+    "ranks.csv.gz": "1bcb28536206ff3d08abe8f73c293e7589f23150a891cfbbeb20d47b0e9872b9",
+    "../mandates/issuers.csv": "909bfabb666e492c3e73cf574cf049e604b0dd793bc64c62387d3aac382e8079",
+    "../mandates/sectors.csv": "6732da29863b2062e83ba3837f2544a9ed0f5ff2a7014c36944969dba09cea79"
+  }
+}
