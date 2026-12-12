@@ -1,0 +1,8 @@
+provider,carrier_ein,naic,name_pattern,company,evidence
+CI,591031071,67369,CIGNA,Cigna Health and Life Insurance Company,https://www.sec.gov/Archives/edgar/data/1739940/000114036125008834/ef20045064_ars.pdf#page=164
+CVS,066033492,60054,AETNA,Aetna Life Insurance Company,https://www.sec.gov/Archives/edgar/data/64803/000006480325000007/cvs-20241231.htm
+HIG,060838648,70815,HARTFORD,Hartford Life and Accident Insurance Company,https://www.sec.gov/Archives/edgar/data/874766/000087476625000042/hartford_ars2025.pdf#page=303
+MET,135581829,65978,METROPOLITAN LIFE|METLIFE,Metropolitan Life Insurance Company,https://www.sec.gov/Archives/edgar/data/1099219/000109921925000044/met-20241231.htm
+PFG,420127290,61271,PRINCIPAL LIFE,Principal Life Insurance Company,https://www.sec.gov/Archives/edgar/data/9712/000000971225000042/plicrilanvpfs123124.htm
+PRU,221211670,68241,PRUDENTIAL,Prudential Insurance Company of America,https://www.sec.gov/Archives/edgar/data/1137774/000113777425000044/pru-20241231.htm
+UNH,362739571,79413,UNITED HEALTH|UNITEDHEALTH,UnitedHealthcare Insurance Company,https://www.sec.gov/Archives/edgar/data/731766/000073176625000063/unhex21112312024.htm

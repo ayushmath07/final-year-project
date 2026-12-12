@@ -1,0 +1,32 @@
+[
+  {
+    "file": "roster.csv",
+    "url": "https://raw.githubusercontent.com/datasets/s-and-p-500-companies/a9ae84af4152b8d9a7ef821eccda708a7a44469e/data/constituents.csv",
+    "sha256": "8e6fe8c2c42336234beeafe1c68942045dfe4a91da1717039ce549f2ad82047f"
+  },
+  {
+    "file": "plans_2022.zip",
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2022/Latest/F_SCH_A_2022_Latest.zip",
+    "sha256": "f896cb193503dcc38ba5be8e5329d9a6619ec8dafdcabc426a798f22c7f771ca"
+  },
+  {
+    "file": "2023q1.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/financial_statements/sub/2023q1.parquet",
+    "sha256": "24105ed4e9db61ecd087ca690db79c0adf13a3afc3fb9ea8c0f5b3392c5b9af1"
+  },
+  {
+    "file": "2023q2.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/financial_statements/sub/2023q2.parquet",
+    "sha256": "87eedfab568313c4853377a8a0e7afe338bf19dd0ad0d11b4e424363ea1b481f"
+  },
+  {
+    "file": "2023q3.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/financial_statements/sub/2023q3.parquet",
+    "sha256": "78bf663b10a19c23ee240f983bf9f0fced8c283cbe79436c7b01c4b91116863a"
+  },
+  {
+    "file": "2023q4.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/financial_statements/sub/2023q4.parquet",
+    "sha256": "f163c7f519ce0d7d4386455b7dceec95bc67f7dd51f0a5dd10cb9f0450a0c55f"
+  }
+]

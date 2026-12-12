@@ -1,0 +1,9 @@
+{
+  "raw_rows": 339329,
+  "calendar_overlap": 213733,
+  "eligible_sponsor_rows": 4517,
+  "eligible_sponsors": 313,
+  "identifier_matches": 1421,
+  "accepted_rows": 1414,
+  "edges": 533
+}
