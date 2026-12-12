@@ -6,6 +6,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 **[Read the findings in plain language](reports/research/FINDINGS.md)** · [Research paper](reports/research/large_network/MANUSCRIPT.md)
 
+In [two anonymous 2025 holdouts](reports/research/witnesses/RESULTS.md), the share-ratio count recovered 10 verified transfers in 20 checks versus one for raw Pearson and six for the strongest log-transformed Pearson control. The new statistical score also found six. Repeated portfolio patterns accounted for a cluster of unsupported alerts. The observed 10× comparison is specific to this budget, benchmark and type of transfer.
+
 In an [anonymous test of 151,776 pairs](reports/research/conversions/RESULTS.md), we froze every ranking before revealing company names. A simple share-ratio count found all eight eligible transfers in 36 checks, the split-group test found seven, raw correlation two and the best log-transformed correlation six. The forced lists still wasted most checks on cases without an eligible transfer.
 
 In a [test of ten corporate distributions](reports/research/allotments/RESULTS.md), share counts identified the distributing company on the first try in all ten cases among roughly 495 candidates each. Price correlation found zero. Correlation on log share counts found seven and simple ratio matching also found ten. The evidence comes from portfolios after the transfers. It does not demonstrate tenfold discovery of hidden suppliers from prices.

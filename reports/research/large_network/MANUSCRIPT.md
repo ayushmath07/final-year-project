@@ -168,6 +168,14 @@ At one check per security, split-group evidence identified seven eligible transf
 
 Under a uniform permutation model with a hidden set of unchanged positions and known unit conversion, the optimal likelihood ranking reduces to the number of exact matches. With eight unchanged positions among 200 and 4,216 candidates it reaches 99.03% first-choice success. A constructed concentration pattern caps absolute Pearson at 4.51% on identical inputs. This separation is conditional. None of the eight verified cases passed the sufficient dominance check on their observed marginal counts. [Exact power and assumptions](../conversions/THEORY.md)
 
+### Full-sample transfer scan and two historical holdouts
+
+We evaluated 236,794 anonymous pairs across two additional 2025 transitions. Each coholder proposed a ratio at the left endpoint of its compatible interval. Conditional on that row and the multiset of counts in each size bin, we bounded the factorial moments of the number of other matches using the row and column degrees of the assignment graph. A union bound accounted for the ratio search. These results require conditional exchangeability within bins. [Derivation and exact small-case checks](../witnesses/THEORY.md)
+
+We froze the rankings before decoding issuer names. The registered primary budget was ten checks globally per transition. Of 13 verified eligible transfers, the new score found six. The pooled count comparator found ten, raw Pearson one, and Pearson on logarithms of positive increases six. The observed tenfold count ratio comes from one raw Pearson hit across both periods. March produced four versus zero and September six versus one. At one choice per origin, the pooled count found 12 versus three for raw Pearson. No repeatable tenfold advantage over the stronger comparators was established.
+
+The model-based alert threshold yielded six documented and 33 unsupported pairs. Every unsupported alert concerned Paramount Skydance. Ten managers accounted for 261 of the 295 matching observations in those alerts. An exploratory check found proportionality among the same managers across hundreds of other holdings. These patterns violate the interpretation of matching as evidence specific to the proposed transaction. [Full results, documentation and limitations](../witnesses/RESULTS.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

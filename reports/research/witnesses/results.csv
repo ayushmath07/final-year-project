@@ -1,0 +1,15 @@
+period,method,targets,global_slots,global_hits,tie_min,tie_max,tie_mean,first_slots,first_hits,unresolved_slots
+march,surprise,5,10,3,3,3,3.0,22,5,0
+march,consensus,5,10,4,4,5,4.0588235294117645,22,5,0
+march,pearson,5,10,0,0,0,0.0,22,2,0
+march,signed_log,5,10,2,2,2,2.0,22,3,0
+march,positive_log,5,10,3,3,3,3.0,22,3,0
+march,spearman,5,10,2,2,2,2.0,22,2,0
+march,jaccard,5,10,3,3,3,3.0,22,3,0
+september,surprise,8,10,3,3,3,3.0,37,7,0
+september,consensus,8,10,6,6,6,6.0,37,7,0
+september,pearson,8,10,1,1,1,1.0,37,1,0
+september,signed_log,8,10,1,1,1,1.0,37,2,0
+september,positive_log,8,10,3,3,3,3.0,37,4,0
+september,spearman,8,10,1,1,1,1.0,37,2,0
+september,jaccard,8,10,3,3,3,3.0,37,5,0

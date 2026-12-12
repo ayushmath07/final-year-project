@@ -7,6 +7,9 @@ import pytest
 from src.witness import scan, bin_bound, tail_bound, GRID
 from experiments.witness_audit import maximum_interval
 from experiments.witness_rank import compare
+from experiments.witness_evidence import evaluate, OUT
+from experiments.witness_overlap import common_scale, independent_size
+import pandas as pd
 from scipy.stats import spearmanr
 
 
@@ -76,3 +79,30 @@ def test_sweep_and_controls_against_independent_implementations():
         assert np.isclose(controls["pearson"][i],abs(np.corrcoef(x,v)[0,1]))
         assert np.isclose(controls["positive_log"][i],
                           abs(np.corrcoef(np.log1p(x),np.log1p(v.clip(min=0)))[0,1]))
+
+
+def test_conflict_graph_and_scale():
+    assert independent_size(6,[(0,1),(1,2),(2,0),(3,4)]) == 3
+    assert independent_size(3,[]) == 3
+    assert common_scale(np.array([20,30,40,50]),np.array([40,60,80,50])) == 3
+
+
+def test_registered_budget_predictions_and_outcomes():
+    table, leaders, review = evaluate()
+    assert table.global_slots.eq(10).all()
+    assert table.groupby("method").first_slots.sum().eq(59).all()
+    hits = dict(consensus=10, surprise=6, pearson=1, signed_log=3,
+                positive_log=6, spearman=3, jaccard=6)
+    assert table.groupby("method").global_hits.sum().to_dict() == hits
+    assert leaders.groupby("method").hit.sum().to_dict() == hits
+    assert review.hit.sum()==13
+    assert review.alert.sum()==39 and (review.alert & review.hit).sum()==6
+    assert set(review[review.alert & ~review.hit].key)=={"3433dc5388"}
+    assert table[table.method=="consensus"].tie_min.sum()==10
+    assert table[table.method=="consensus"].tie_max.sum()==11
+    assert not leaders.choice.eq("9fe6356198").any()
+    terms = pd.read_csv(OUT/"terms.csv")
+    assert len(terms)==13 and terms.peak_error_pct.max() < .318
+    profiles = pd.read_csv(OUT/"profiles.csv")
+    assert profiles[~profiles.hit].distinct_25.max()==5
+    assert profiles[profiles.hit & profiles.alert].distinct_25.min()==14

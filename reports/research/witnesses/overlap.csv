@@ -1,0 +1,15 @@
+period,issuer,pairs,matches,managers,max_repeats,ten_most_frequent,all_pairs,median_shared
+march,ENLINK MIDSTREAM LLC,1,5,5,1,5,5,
+march,HEARTLAND FINL USA INC,1,19,19,1,10,19,
+march,MATTERPORT INC,1,6,6,1,6,6,
+march,MILLROSE PPTYS INC,1,34,34,1,10,34,
+march,SANDISK CORP,1,29,29,1,10,29,
+september,ANSYS INC,1,17,17,1,10,17,
+september,BROOKLINE BANCORP INC DEL,1,13,13,1,10,13,
+september,CHAMPIONX CORPORATION,1,9,9,1,9,9,
+september,FOOT LOCKER INC,1,3,3,1,3,3,
+september,GCI LIBERTY INC,1,23,23,1,10,23,
+september,HESS CORP,1,15,15,1,10,15,
+september,PACIFIC PREMIER BANCORP,1,14,14,1,10,14,
+september,PARAMOUNT SKYDANCE CORP,33,295,32,33,261,1,7.0
+september,REDFIN CORP,1,12,12,1,10,12,

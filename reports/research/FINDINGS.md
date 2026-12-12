@@ -2,7 +2,15 @@
 
 **Phase B findings · 12 December 2026**
 
-Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have yet to demonstrate a tenfold improvement over correlation on real companies.**
+Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We observed a tenfold difference in one real comparison using share counts. A general tenfold advantage remains unproven.**
+
+## What happened when we could investigate only 20 pairs?
+
+We hid the names in two sets of SEC filings and ranked 236,794 possible pairs. The simple rule counted how often investors gained shares in one company in proportion to their holdings in another. With ten checks per period, it found **10 verified transfers versus one for ordinary correlation**. The strongest logarithmic correlation comparison found six. Our new probability-based method also found six.
+
+The result changed with the budget. When we checked one candidate for each of 59 securities, the simple rule found 12 and ordinary correlation found three. These experiments use the traces of completed mergers and distributions in portfolios. They tell us little about hidden suppliers from stock prices alone.
+
+There was also a clear failure. The statistical test raised 33 unsupported alerts for the same company. Ten managers accounted for most of those matches, and some portfolios held hundreds of other stocks in almost identical proportions. Repeated agreement among managers can exaggerate the evidence for a link. [Full results and issuer records](witnesses/RESULTS.md) · [Mathematical assumptions](witnesses/THEORY.md)
 
 ## Can we identify a buyer after a stock disappears?
 
