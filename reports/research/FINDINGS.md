@@ -4,7 +4,13 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have yet to demonstrate a tenfold improvement over correlation on real companies.**
 
-## The clearest real-world test
+## What the insurance records revealed
+
+We saved predictions for 462 potential employers before opening the 2024 insurance records. We found 554 documented links to seven insurers. With ten checks per employer, our new method found 20 and ordinary correlation found 21. Each found only three links missing from the 2022 records.
+
+There is a trap in how we measure success. Putting the same seven insurers on every list would find every covered link and appear to beat correlation by 26 times. That trick tells us nothing about which employer chose which insurer. When we gave every method the same seven choices and allowed just one check, last time's insurer was a much better guide than either stock-price method. [Results and mathematical explanation](plan_network/RESULTS.md)
+
+## The federal contract test
 
 We ranked potential partners for 494 companies and saved the lists before checking federal subcontract records. Each method had ten places per company, or 4,940 places in total. The records documented 32 distinct relationships in this group. Here is how many each method found.
 

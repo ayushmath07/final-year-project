@@ -1,0 +1,11 @@
+k,method,hits,profiles,best_constant,min_bits_lower,min_bits_upper
+1,code,74,58,143,0,0
+1,frequency,143,58,143,0,0
+1,pearson,67,58,143,0,0
+1,peers,120,58,143,0,0
+1,repeat,242,58,143,0.5122716074,0.5122716775
+3,code,243,58,358,0,0
+3,frequency,347,58,358,0,0
+3,pearson,226,58,358,0,0
+3,peers,343,58,358,0,0
+3,repeat,477,58,358,0.5880490588,0.58804913

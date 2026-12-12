@@ -1,0 +1,16 @@
+{
+  "2022": {
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2022/Latest/F_5500_2022_Latest.zip",
+    "sha256": "4152dc4cd07fc629143eaadf22f404e4a1e28de2fbc7a2eb7a505d257161e971",
+    "rows": 1414,
+    "verified": 1414,
+    "reports": 539
+  },
+  "2024": {
+    "url": "https://askebsa.dol.gov/FOIA%20Files/2024/Latest/F_5500_2024_Latest.zip",
+    "sha256": "dd2e819ea02498b5a24be13496ddd5ff9d20b1466174df6cb4dabc0fb5d69acd",
+    "rows": 1473,
+    "verified": 1473,
+    "reports": 531
+  }
+}
