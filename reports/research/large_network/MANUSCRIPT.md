@@ -142,6 +142,14 @@ We matched each potential driver stock's large and quiet days within months and 
 
 Before accessing June 2024 Form 13F data we froze 239,610 ordered pair rankings. Forty-six listed managers filed original holdings reports. Thirty had at least one mapped nonself position. Across 460 reviews, the paired score identified one of 272 largest covered positions, Pearson two and an index-weight control 182. Reassigning entire portfolio profiles at random gave 180.33 expected index-control hits. Among the ten largest positive overweights per manager where available, the methods recovered four, seven and 39 respectively. The paired method selected same-sector firms in 78.9% of slots versus 12.1% among the largest positions. An investment manager can exercise discretion over client assets without experiencing their returns directly. This setting therefore distinguishes similarity of risk from evidence of investment discretion. [Full results and evidence](../mandates/RESULTS.md)
 
+### Sector confounding and portfolio turnover
+
+We froze all 239,610 ordered ranks before obtaining June 2025 Form 13F filings. The primary operator subtracts a different same-sector reference median from each endpoint, excluding both endpoint folds. Under an additive common sector path and independent issuer errors this cancels the sector path while retaining independent inputs under each null orientation. The method averages paired evidence over both assignments of the disjoint reference groups. The target was the ten largest positive excess portfolio weights relative to the corresponding index, with fewer targets when necessary.
+
+Across 53 filers and 530 reviews, the new method recovered 8 of 285 targets, versus 15 for market-adjusted Pearson and 9 for Pearson using identical sector controls. The original paired score found 18, all within sector. Its advantage over market-adjusted Pearson was 0.057 hits per filer with a paired 95% bootstrap interval of [−0.038, 0.151]. Sector controls reduced same-sector selections from 380 to 274 while losing ten hits overall. This comparison also changes the scale and market adjustment.
+
+Prior disclosed overweights supplemented by index weights found 161 targets. Of these, 159 were repeats and two lacked comparable coverage. Retaining every eligible prior pick left room for at most five of 95 comparable entrants even with perfect selection in the remaining slots. In a subsequent audit, 16 entrants across three managers were absent from prior covered positions. No ranking recovered any of them. These results distinguish persistence from discovery on overlapping annual cohorts. [Protocol, sharp retention bound and evidence](../sector_split/RESULTS.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

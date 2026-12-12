@@ -4,6 +4,12 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have yet to demonstrate a tenfold improvement over correlation on real companies.**
 
+## What changed when we removed industry moves?
+
+We saved predictions for 490 companies before opening June 2025 filings. We looked for stocks that each manager held in unusually large proportions compared with the index. In 530 checks, the original paired method found 18 such holdings and correlation found 15. The difference was too small to establish a reliable win. Using separate industry groups to strip out shared price moves reduced our count to eight.
+
+Reusing last year's list and filling empty slots by index size found 161. That sounds like a tenfold win until we check what it found. Of the 161 hits, 159 were repeats. Among 95 comparable entries new to the top ten, 16 had no matching holding in last year's covered reports. All seven methods missed those 16. [Results, proof and records](sector_split/RESULTS.md)
+
 ## Why two stocks can look connected
 
 We ranked every possible pair among 490 companies, then opened the SEC portfolio reports. With ten checks each for 46 reporting managers, our new score found one of the 272 largest covered positions. Correlation found two. Both tended to select other companies in the manager's industry.

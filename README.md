@@ -6,6 +6,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 **[Read the findings in plain language](reports/research/FINDINGS.md)** · [Research paper](reports/research/large_network/MANUSCRIPT.md)
 
+In the [June 2025 portfolio follow-up](reports/research/sector_split/RESULTS.md), we tested whether removing sector moves reveals distinctive holdings. In 530 checks, the new score found 8 overweights, ordinary correlation 15 and the original paired method 18. Reusing earlier disclosures found 161, including 159 repeats. All methods missed the 16 comparable entrants absent from the earlier covered holdings.
+
 In the [SEC portfolio experiment](reports/research/mandates/RESULTS.md), we ranked 239,610 pairs before opening the filings. Stock reactions recovered one largest-position link versus two for Pearson. A [controlled mathematical result](reports/research/mandates/THEORY.md) establishes when sign changes hide a response from Pearson and why a long record can still reveal it.
 
 The [employee benefit-plan study](reports/research/plan_network/RESULTS.md) identified 554 documented employer–insurer relationships. A four-state price score recovered 20 versus 21 for Pearson across 4,620 reviews. We also show how a fixed list of the seven covered insurers could produce a misleading 26× result without learning anything about individual employers.
