@@ -1,0 +1,12 @@
+origin,year,candidate,name,source
+INTC,2023,AMAT,Applied Materials,10
+INTC,2023,LRCX,Lam Research,10
+INTC,2023,KEYS,Keysight Technologies,10
+INTC,2024,AMAT,Applied Materials,12
+INTC,2024,LRCX,Lam Research,12
+INTC,2024,KEYS,Keysight Technologies,12
+INTC,2024,KLAC,KLA Corporation,12
+LDOS,2023,INTC,Intel Corporation,5
+GM,2023,APTV,Aptiv,7
+NOC,2024,FAST,Fastenal Company,11
+NOC,2024,ETN,Eaton Corporation,11
