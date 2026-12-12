@@ -6,6 +6,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 **[Read the findings in plain language](reports/research/FINDINGS.md)** · [Research paper](reports/research/large_network/MANUSCRIPT.md)
 
+In a [2025 test of physical supply links](reports/research/fuel_signatures/RESULTS.md), we froze predictions before collecting shipment records. Coal composition and supplier size identified a supplier on the first try at 101 of 245 plants. Correlation on production and consumption identified 14. Correlation using similar composition and size information identified 95, and a simpler matching rule identified 105.
+
 The distribution method found 11.53 times as many links as correlation in one controlled simulation setting. In the real federal contract test, correlation led with 10 verified links out of 32. The two experimental methods found one and two.
 
 An independent [correlation and shortlist review](reports/research/correlation_review/README.md)

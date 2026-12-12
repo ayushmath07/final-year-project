@@ -124,6 +124,12 @@ We fixed two news dates per outage before measuring stock responses in a retrosp
 
 A subsequent dominance analysis established a limit for this family of methods. Any score strictly increasing in both losses must rank every candidate with at least as large a loss on each date and a strictly larger loss on one ahead of the target. Counting these competitors gives sharp best possible ranks of 96, 187 and 325 on the two raw adjusted losses. The restriction concerns the direction and timing of the assumed response. Other features or a different economic mechanism can escape it. [Event evidence, ranks and proof](../infrastructure_clocks/RESULTS.md)
 
+### Transfer to a later year of physical shipments
+
+We tested whether observations of a product can identify a supplier when aggregate quantities obscure the link. We built reference distributions of mine heat, sulfur and ash from receipts at plants outside each target plant's fold. For each boiler observation we measured the log decline in total kernel intensity when omitting one supplier, with a fixed outside contribution and supply weights proportional to the square root of external tons. A plant's score for that supplier averages these declines by tons burned. We selected bandwidth and supply exponent on 2022 outcomes. Before collecting the 2025 annual receipt file we froze all 20,098 rankings of possible plant–mine pairs using 2022–2024 measurements.
+
+Among 245 plants the first choice was verified 101 times versus 14 for absolute production–consumption correlation. Giving a correlation comparator fuel composition histograms and a size adjustment reduced the difference to 101 versus 95, or +2.45 percentage points [−0.82, +6.12] under paired plant resampling. Simple size-weighted kernel similarity reached 105. At ten checks per plant the proposed score recovered 349 of 407 covered pairs, including 14 of 18 first observed in 2025. The survey contained 626 identified pairs, including 54 first observed relative to 2014–2024. Access to the target's own prior purchase records raised overall top-ten recovery to 375 but recovered zero first appearances. These results support the information content of physical measurements. They cannot establish a tenfold gain on equities or consistent improvement from the deletion operation. [Method, holdout results and coverage](../fuel_signatures/RESULTS.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

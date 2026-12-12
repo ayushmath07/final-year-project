@@ -30,6 +30,14 @@ At the Big Bend power plant, deliveries from one mine fell to zero while total c
 
 We also tested whether stock losses around public announcements about two outages would reveal exposed companies. None of the three documented companies reached the top ten. We chose those cases knowing the relationships, so this small study helps explain the method's limitations. [Outage dates and rankings](infrastructure_clocks/RESULTS.md)
 
+## What helped us find real suppliers
+
+We compared the coal burned at 245 power plants with coal delivered by mines to other plants. We used heat, sulfur and ash measurements and accounted for supplier size. Before downloading the 2025 records, we saved every prediction on GitHub.
+
+Our first choice was a documented supplier at **101 of 245 plants**. Comparing production and consumption over time found 14. That looks like a large gain, but the gap shrank when the comparison method received the same kinds of coal measurements and supplier sizes. It found 95. A simpler matching rule found 105.
+
+With ten checks per plant we found 349 of 407 documented links on the candidate lists. Of those 349, only 14 were absent from our earlier records. The biggest lesson is that physical evidence helps distinguish suppliers. Stock prices alone have yet to show the same ability. [Full experiment and limitations](fuel_signatures/RESULTS.md)
+
 ## What is ready and what remains open
 
 The daily screening tool ranks possible partners using market-adjusted correlation by default. The experimental methods remain available for comparison. The [paper](large_network/MANUSCRIPT.md) reports all six hypotheses and eight experiment families. The [mathematical analysis](distribution_recovery/IDENTIFICATION.md) shows how a direct business effect and a shared outside influence can produce exactly the same stock-price history under specified assumptions.
