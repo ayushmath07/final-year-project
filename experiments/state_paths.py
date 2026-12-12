@@ -33,7 +33,7 @@ def prepare(path):
     import duckdb
     members = duckdb.read_parquet(
         str(ROOT/"data/real/membership_intervals.parquet")).df()
-    for year, origins in [(2021, ["INTC", "TXN"]), (2022, ["CSCO", "MMM"])]:
+    for year, origins in [(2021, ["INTC", "TXN", "GM", "F", "PG"]), (2022, ["CSCO", "MMM", "INTC", "LDOS", "BA", "PG"])]:
         date = pd.Timestamp(year-1, 12, 31)
         names = set(members.loc[(members.start <= date) & (members.end.fillna(date) >= date), "ticker"])
         raw = duckdb.sql("""select date,ticker,adj_close from read_parquet(?)
@@ -48,7 +48,7 @@ def prepare(path):
 
 def rank():
     frames = []
-    for year, origins in [(2021, ["INTC", "TXN"]), (2022, ["CSCO", "MMM"])]:
+    for year, origins in [(2021, ["INTC", "TXN", "GM", "F", "PG"]), (2022, ["CSCO", "MMM", "INTC", "LDOS", "BA", "PG"])]:
         r = pd.read_csv(OUT/f"returns_{year}.csv.gz")
         market = r.pop("SPY")
         excess = r.sub(market,axis=0)
