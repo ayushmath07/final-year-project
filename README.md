@@ -4,6 +4,10 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[Read the findings in plain language](reports/research/FINDINGS.md)** · [Research paper](reports/research/large_network/MANUSCRIPT.md)
+
+The distribution method found 11.53 times as many links as correlation in one controlled simulation setting. In the real federal contract test, correlation led with 10 verified links out of 32. The two experimental methods found one and two.
+
 An independent [correlation and shortlist review](reports/research/correlation_review/README.md)
 adds a frozen separate-date benchmark, a research memo and small derived inputs
 for rerunning the comparison without downloading the full price archive.

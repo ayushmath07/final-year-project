@@ -1,0 +1,37 @@
+# What can stock prices tell us about business relationships?
+
+**Phase B findings · 12 December 2026**
+
+Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have yet to demonstrate a tenfold improvement over correlation on real companies.**
+
+## The clearest real-world test
+
+We ranked potential partners for 494 companies and saved the lists before checking federal subcontract records. Each method had ten places per company, or 4,940 places in total. The records documented 32 distinct relationships in this group. Here is how many each method found.
+
+| What the method looks for | Verified links found |
+|---|---:|
+| Two stocks moving together after adjusting for the market | 10 of 32 |
+| A change in how much a partner's stock fluctuates the next day | 2 of 32 |
+| A repeated change in the pattern of a partner's next-day returns | 1 of 32 |
+
+These counts measure recovery of known relationships. A pair missing from the records may still do business together. [Original results](distribution_recovery/subawards/results_2025.csv) · [How the test worked](distribution_recovery/SUBAWARD_COHORT.md)
+
+**Why changing the weights cannot fix this result.** For 27 of the 32 documented relationships, at least ten other candidates scored higher on both experimental measures. Any rule that always puts those competitors first can recover at most five relationships. Even knowing the answers would leave that rule behind correlation's ten. This limit applies to these two scores and this test. [Pair-by-pair evidence](distribution_recovery/subawards/pair_limits.csv)
+
+There is a second limit. Even a perfect method could find only 32 documented links here. With correlation already finding ten, the largest measurable improvement is 3.2×. Testing a tenfold claim requires a different independent benchmark with enough verified relationships.
+
+## Why the simulation looked so promising
+
+In one simulated network, a shock to a supplier made its customer's stock more volatile without making the two prices move in the same direction. Across 20 trials with 280 companies and 2,016 trading days, our distribution method found an average of 238 of 240 planted links. Correlation found 20.65 at the same review budget. That is **11.53×** under this specific mechanism. With 504 trading days the advantage fell to 6.51×. [Simulation results and assumptions](distribution_recovery/RESULTS.md)
+
+## How a real connection can disappear from view
+
+At the Big Bend power plant, deliveries from one mine fell to zero while total coal deliveries rose. Across 26 cases where deliveries from a known mine fell by at least 10%, other suppliers fully offset the loss in six. Looking only at total deliveries can hide the loss of an important supplier. [Fuel records and comparisons](fuel_network/RESULTS.md)
+
+We also tested whether stock losses around public announcements about two outages would reveal exposed companies. None of the three documented companies reached the top ten. We chose those cases knowing the relationships, so this small study helps explain the method's limitations. [Outage dates and rankings](infrastructure_clocks/RESULTS.md)
+
+## What is ready and what remains open
+
+The daily screening tool ranks possible partners using market-adjusted correlation by default. The experimental methods remain available for comparison. The [paper](large_network/MANUSCRIPT.md) reports all six hypotheses and eight experiment families. The [mathematical analysis](distribution_recovery/IDENTIFICATION.md) shows how a direct business effect and a shared outside influence can produce exactly the same stock-price history under specified assumptions.
+
+The next research question is whether independent information about contract size, supplier replacement or the timing of disruptions can distinguish those explanations. A convincing test needs fresh companies and records, rankings fixed before verification, and the same number of investigations for every method.
