@@ -6,6 +6,8 @@ Stock returns can help prioritize company pairs for commercial investigation. We
 
 A positive control using institutional share counts reconstructed all ten distributing parents on the first choice, compared with seven for log-count correlation and zero for return correlation. This illustrates the value of observing a mechanical consequence of a link. It does not imply similar performance for commercial relationships from prices alone.
 
+A separate identification result shows how a network can be recovered even with independent source–destination pairs. Recovery requires cross-sectional restrictions. The specific exact model failed all 18 historical checks, and three prospective ranking locks on retrospective issuer records did not establish a tenfold commercial advantage.
+
 ## 1 Research question and related work
 
 When news moves one company's stock, other firms' prices can move because of supply contracts, shared industry exposure, common customers, or changes in expected demand. This paper asks whether the timing and sign of a price response after an unusually large customer return help recover commercial ties that were withheld from scoring. The target is a prioritized list for investigation. Commercial validation comes from filings, contracts, or operating records.
@@ -175,6 +177,20 @@ We evaluated 236,794 anonymous pairs across two additional 2025 transitions. Eac
 We froze the rankings before decoding issuer names. The registered primary budget was ten checks globally per transition. Of 13 verified eligible transfers, the new score found six. The pooled count comparator found ten, raw Pearson one, and Pearson on logarithms of positive increases six. The observed tenfold count ratio comes from one raw Pearson hit across both periods. March produced four versus zero and September six versus one. At one choice per origin, the pooled count found 12 versus three for raw Pearson. No repeatable tenfold advantage over the stronger comparators was established.
 
 The model-based alert threshold yielded six documented and 33 unsupported pairs. Every unsupported alert concerned Paramount Skydance. Ten managers accounted for 261 of the 295 matching observations in those alerts. An exploratory check found proportionality among the same managers across hundreds of other holdings. These patterns violate the interpretation of matching as evidence specific to the proposed transaction. [Full results, documentation and limitations](../witnesses/RESULTS.md)
+
+### Joint identification when individual pairs are independent
+
+Suppose each source has d children. After lag alignment each child copies its parent's ternary history plus a common uniform random sequence and a fixed individual offset modulo three. The sequence is independent of the source panel and assignment. Every destination alone is then uniform conditional on all sources and the assignment. Under a uniform balanced assignment, any ranking using all m sources and only that destination has top-K success at most K/m.
+
+First differences eliminate offsets. Let A be the multiset of differenced source histories and H the translations preserving A. Feasible shifts align d copies of A to the destination multiset. Given one solution v, all solutions form v + H. Integration recovers offsets for every capacity-respecting matching. A unique graph requires and suffices to have distinct source histories after differencing and trivial H, assuming feasibility. With uniform assignments, shifts and offsets, a child facing signature multiplicity c has optimal K-review success min(1,K/(c|H|)). The [proof](../state_paths/THEORY.md) derives the matching minimax guarantee, a corruption bound and the limits of multi-hop interpretation.
+
+Matching marginal histograms recovered only one of 249 links per trial under perfectly balanced counts. A subsequent full-trajectory decoder recovered every link in those same 20 trials. For 2019–24 stock panels divided into alternating equal groups by ticker, no exact solution existed at lags zero, one or two. This falsifies that specification for those partitions. It supplies no evidence for a hidden common shift in actual supplier networks.
+
+### Separate issuer award records
+
+We froze rankings before joining direct names in three successive studies. At ten reviews per eligible buyer-year, a split categorical rule recovered two awardees in 30 reviews, compared with one for absolute raw Pearson and two for market-adjusted Pearson. Both successes also appeared without market context. A likelihood mixture in 2023–24 recovered three in 50 against six raw and four adjusted. Only 11 mapped positives were available, so even a perfect ranking could not double raw recovery there. A histogram-based shift estimator on earlier 2019–20 records recovered zero in 20, as did both controls. At 25 per buyer raw Pearson recovered two there and the shift estimator zero.
+
+These retrospective tests use independent issuer documentation, overlapping firms, incomplete awards and complete-year transformations. They measure known positive recovery. They neither establish new commercial ties nor exclude large gains in other populations. With unrestricted contract sets compatible with a fixed return law, a uniform random set of s suppliers among n candidates limits worst-case expected K-review recovery to Ks/n, attained by random sampling. A universal tenfold guarantee is thus impossible. [Methods, protocols, controls, all six hypotheses and eight experiment families](../state_paths/README.md)
 
 ## 5 Evaluation of the six hypotheses
 

@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[When every pair is independent](reports/research/state_paths/README.md)** · [Proof and optimal review budget](reports/research/state_paths/THEORY.md). A joint decoder identified every planted link in 20 balanced trials with 249 sources. Its exact assumptions failed in all 18 historical panel checks. In the later supplier award test a categorical likelihood rule found three documented links in 50 reviews versus six for raw Pearson. No tenfold business-link improvement was demonstrated.
+
 **[Read the findings in plain language](reports/research/FINDINGS.md)** · [Research paper](reports/research/large_network/MANUSCRIPT.md)
 
 In [two anonymous 2025 holdouts](reports/research/witnesses/RESULTS.md), the share-ratio count recovered 10 verified transfers in 20 checks versus one for raw Pearson and six for the strongest log-transformed Pearson control. The new statistical score also found six. Repeated portfolio patterns accounted for a cluster of unsupported alerts. The observed 10× comparison is specific to this budget, benchmark and type of transfer.
