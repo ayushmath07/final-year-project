@@ -1,0 +1,39 @@
+ticker,status,partner,closed,shares,note,source,additional
+COV-201501,fixed,MDT,2015-01-26,0.956,Covidien to Medtronic plus $35.19. Old MDT shares rolled one for one into the new parent,https://www.sec.gov/Archives/edgar/data/64670/000006467015000005/mdt-2015q3x10q.htm,https://www.sec.gov/Archives/edgar/data/1613103/000161310315000008/mdt-plcx2015q3x10q.htm
+PETM-201503,cash,,,,PetSmart take-private at $83,https://www.sec.gov/Archives/edgar/data/863157/000119312515087596/d887827dex991.htm,
+NBR,index,,,,Nabors moved to MidCap 400,https://press.spglobal.com/2015-03-13-Celgene-Kinder-Morgan-and-Actavis-Set-to-Join-the-S-P-100-Several-Constituent-Changes-Announced-for-S-P-500-S-P-MidCap-400-and-S-P-SmallCap-600,
+AVP,index,,,,Avon left index in March rebalance,https://press.spglobal.com/2015-03-13-Celgene-Kinder-Morgan-and-Actavis-Set-to-Join-the-S-P-100-Several-Constituent-Changes-Announced-for-S-P-500-S-P-MidCap-400-and-S-P-SmallCap-600,
+DNR,index,,,,Denbury moved to MidCap 400,https://press.spglobal.com/2015-03-13-Celgene-Kinder-Morgan-and-Actavis-Set-to-Join-the-S-P-100-Several-Constituent-Changes-Announced-for-S-P-500-S-P-MidCap-400-and-S-P-SmallCap-600,
+WIN,index,,,,Windstream moved to MidCap 400,https://press.spglobal.com/2015-03-27-Realty-Income-Set-to-Join-S-P-500-Windstream-Douglas-Emmett-to-Join-the-S-P-MidCap-400-Gentherm-Echo-Global-Logistics-to-Join-the-S-P-SmallCap-600,
+LO-201506,fixed,RAI-201707,2015-06-12,0.2909,Lorillard to Reynolds American plus $50.50,https://www.sec.gov/Archives/edgar/data/1275283/000119312515221972/d941569dex991.htm,https://www.sec.gov/Archives/edgar/data/1424847/000119312515221980/d941804d8k.htm
+QEP,index,,,,QEP Resources moved to MidCap 400,https://press.spglobal.com/2015-06-19-The-Priceline-Group-Set-to-Join-the-S-P-100-Baxalta-to-Join-the-500-Other-Changes-to-S-P-MidCap-400-S-P-SmallCap-600,
+ATI,index,,,,Allegheny Technologies moved to MidCap 400,https://press.spglobal.com/2015-06-24-Columbia-Pipeline-to-Join-the-S-P-500-Other-Changes-to-S-P-MidCap-400-S-P-SmallCap-600,
+MWV-201507,outside,,,,MeadWestvaco received WestRock common. WRK first entered on July 2,https://www.sec.gov/Archives/edgar/data/1159297/000095015715000752/form8-k.htm,
+KRFT-201507,outside,,,,Kraft exchanged into new Heinz holding shares. KHC entered on July 6,https://www.sec.gov/Archives/edgar/data/1067983/000119312516582004/d174504d10q.htm,
+NE-202102,index,,,,Noble moved to MidCap 400,https://press.spglobal.com/2015-07-14-PayPal-Holdings-Set-to-Join-S-P-100-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600,
+PLL-201508,cash,,,,Danaher paid cash for Pall,https://www.sec.gov/Archives/edgar/data/75829/000094787115000588/ss447337_8k.htm,
+HSP-201509,cash,,,,Pfizer paid cash for Hospira,https://www.sec.gov/Archives/edgar/data/78003/000007800315000051/pfe-9272015x10q.htm,
+JOY-201704,index,,,,Joy Global moved to MidCap 400,https://press.spglobal.com/2015-09-30-Verisk-Analytics-Set-to-Join-the-S-P-500-Joy-Global-to-Join-S-P-MidCap-400,
+GNW,index,,,,Genworth moved to MidCap 400,https://press.spglobal.com/2015-11-09-Synchrony-Financial-Set-to-Join-the-S-P-500-Genworth-Financial-to-Join-S-P-MidCap-400-Rovi-to-Join-S-P-SmallCap-600,
+DXC,index,,,,Computer Sciences predecessor moved to MidCap 400 in CSRA split,https://press.spglobal.com/2015-11-23-CSRA-to-Join-the-S-P-500-Computer-Sciences-to-Join-S-P-MidCap-400-Phibro-Animal-Health-to-Join-S-P-SmallCap-600,https://www.sec.gov/Archives/edgar/data/1688568/000168856818000036/dxcfy1810-k.htm
+CMCSK-201512,replacement,,,,Comcast reclassified Class A Special shares into Class A,https://www.sec.gov/Archives/edgar/data/902739/000119312516452423/d49239d10k.htm,
+FOSL,index,,,,Fossil moved to MidCap 400,https://press.spglobal.com/2015-12-28-Willis-Group-Holdings-Set-to-Join-the-S-P-500-Fossil-Group-to-Join-S-P-MidCap-400-Adeptus-Health-to-Join-S-P-SmallCap-600,
+BRCM-201601,election,AVGO,2016-02-01,0.4378,Broadcom Corporation to Avago successor Broadcom Limited. Stock election not prorated,https://www.sec.gov/Archives/edgar/data/1649338/000119312516446865/d47106dex992.htm,https://www.sec.gov/Archives/edgar/data/1649345/000164934516000009/broadcomcaymanlpq12016.htm
+PCP-201601,cash,,,,Berkshire paid cash for Precision Castparts,https://www.sec.gov/Archives/edgar/data/1067983/000119312517160889/d364161d10q.htm,
+PCL-201602,fixed,WY,2016-02-19,1.6,Plum Creek to Weyerhaeuser,https://www.sec.gov/Archives/edgar/data/849213/000119312516470147/d131792d8k.htm,
+CNX,index,,,,CONSOL Energy moved to MidCap 400,https://press.spglobal.com/2016-03-01-American-Water-Works-Set-to-Join-the-S-P-500-CONSOL-Energy-to-Join-S-P-MidCap-400,
+ESV,index,,,,Ensco moved to MidCap 400,https://press.spglobal.com/2016-03-24-Hologic-Centene-Set-to-Join-the-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600,
+CAM-201604,fixed,SLB,2016-04-01,0.716,Cameron to Schlumberger plus $14.44,https://www.sec.gov/Archives/edgar/data/941548/000110465916109460/a16-6473_2ex99d1.htm,
+THC,index,,,,Tenet moved to MidCap 400,https://press.spglobal.com/2016-04-07-Ulta-Salon-Cosmetics-Fragrance-Set-to-Join-the-S-P-500-Tenet-Healthcare-to-Join-S-P-MidCap-400,
+GME,index,,,,GameStop moved to MidCap 400,https://press.spglobal.com/2016-04-19-Global-Payments-Set-to-Join-the-S-P-500-GameStop-to-Join-S-P-MidCap-400-Chuys-Holdings-and-Krispy-Kreme-to-Join-SmallCap-600,
+TWC-201605,outside,,,,Charter combined with Time Warner Cable. CHTR entered only in September,https://www.sec.gov/Archives/edgar/data/1091667/000119312516593941/d196732dex991.htm,
+ARG-201605,cash,,,,Air Liquide paid cash for Airgas,https://www.sec.gov/Archives/edgar/data/804212/000119312516599268/d176924dex991.htm,
+CCE,outside,,,,Coca-Cola European Partners new ordinary shares plus cash. No separate CCEP candidate,https://www.sec.gov/Archives/edgar/data/1650107/000119312516610063/d189272dex43.htm,
+BXLT-201606,outside,,,,Baxalta received Shire ADSs and cash. No Shire candidate,https://www.sec.gov/Archives/edgar/data/936402/000095010316015416/R10.htm,
+GAS-201606,cash,,,,Southern paid cash for AGL Resources,https://www.sec.gov/Archives/edgar/data/92122/000009212216000168/so8-kaglclosing7x16.htm,
+TE-201606,cash,,,,Emera paid cash for TECO Energy,https://www.sec.gov/Archives/edgar/data/1127248/000119312517076922/d360590dex991.htm,
+JCI-201609,election,JCI,2016-09-02,0.8357,Legacy Johnson Controls to Tyco successor. Stock electors received prorated shares plus $5.7293. JCI series represents Tyco side,https://www.sec.gov/Archives/edgar/data/833444/000083344416000216/jciplc201610-k.htm,https://www.sec.gov/Archives/edgar/data/53669/000110465916143072/a16-17944_18k.htm
+HOT-201609,fixed,MAR,2016-09-23,0.8,Starwood to Marriott plus $21,https://www.sec.gov/Archives/edgar/data/1048286/000162828017001506/mar-q42016x10k.htm,https://www.sec.gov/Archives/edgar/data/1048286/000119312516718014/d241360d8k.htm
+DO,index,,,,Diamond Offshore moved to MidCap 400,https://press.spglobal.com/2016-09-27-Coty-Set-to-Join-the-S-P-500-Diamond-Offshore-Drilling-to-Join-S-P-MidCap-400-Tile-Shop-to-Join-S-P-SmallCap-600,
+LM,index,,,,Legg Mason moved to MidCap 400,https://press.spglobal.com/2016-11-29-Mid-America-Apartment-Communities-AmSurg-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600?asPDF=1#page=2,https://press.spglobal.com/2016-11-29-Mid-America-Apartment-Communities-AmSurg-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600?asPDF=1#page=1
+OI,index,,,,Owens-Illinois moved to MidCap 400,https://press.spglobal.com/2016-11-29-Mid-America-Apartment-Communities-AmSurg-to-Join-S-P-500-Others-to-Join-S-P-MidCap-400-and-S-P-SmallCap-600?asPDF=1#page=1,
