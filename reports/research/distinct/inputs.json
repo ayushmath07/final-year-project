@@ -1,0 +1,50 @@
+[
+  {
+    "file": "20211231_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/2022q1.parquet",
+    "size": 106572,
+    "sha256": "8f46432c2c0d59d836103c2d3a2b201b636ce825241f9b1be057cb6622adf7d4"
+  },
+  {
+    "file": "20211231_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/2022q1.parquet",
+    "size": 47118162,
+    "sha256": "0b6ddadc79233e340bc1ae6a46d864487d0a3b4de01a7aa5c2c5043c60dd88b2"
+  },
+  {
+    "file": "20220331_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/2022q2.parquet",
+    "size": 107566,
+    "sha256": "06e55ff9f82e7c744dc42d299f31efed9e3bec5e22631f6222f849780649efd3"
+  },
+  {
+    "file": "20220331_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/2022q2.parquet",
+    "size": 46567619,
+    "sha256": "b50ea81789ab3d326deb5b6de961758c27513746bf94d37c3d056b42b47252ca"
+  },
+  {
+    "file": "20220630_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/2022q3.parquet",
+    "size": 107955,
+    "sha256": "683d197f8ef7e72e8d0559f6a1721e77a2b21f9a569c2957699b156e5de23c32"
+  },
+  {
+    "file": "20220630_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/2022q3.parquet",
+    "size": 45985890,
+    "sha256": "4a81e822d7eef4be9a46b3e4d904fe5958945da5953efdf84a65d8efc43a9ace"
+  },
+  {
+    "file": "20220930_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/2022q4.parquet",
+    "size": 109013,
+    "sha256": "1ce6a352f4c42e98cb56843a6eab3b8eea4097180d2ed3b326dcb00a46bced15"
+  },
+  {
+    "file": "20220930_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/2022q4.parquet",
+    "size": 46174357,
+    "sha256": "55b9c01d41b71a470383a5c779f1d36f689c2e88a66e960eaefceeb77c3da3ec"
+  }
+]

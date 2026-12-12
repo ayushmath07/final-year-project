@@ -19,8 +19,8 @@ def tie_range(data, method, k):
             base+good*left/len(tied))
 
 
-def labels(label, cases, frame):
-    root = OUT/label
+def labels(label, cases, frame, out=OUT):
+    root = out/label
     book = pd.read_csv(root/"identities.csv",dtype=str)
     names = book.set_index("key").issuer
     docs = pd.read_csv(root/"adjudication.csv",dtype=str,keep_default_na=False).set_index("key")

@@ -24,7 +24,7 @@ def compare(focus, change):
                 jaccard=((positive>0)&indicator).sum(0)/((positive>0)|indicator).sum(0))
 
 
-def rank_period(label, dates):
+def rank_period(label, dates, *, out=OUT, methods=METHODS, refine=None):
     managers, counts = panel(dates)
     cases, universe = cohort(counts)
     ids = universe.append(pd.Index(cases.origin))
@@ -55,12 +55,14 @@ def rank_period(label, dates):
             pieces.append(frame)
         print(label, start+current.shape[1], "/", len(universe), flush=True)
     ranks = pd.concat(pieces,ignore_index=True).sort_values(["origin","candidate"])
-    for method in METHODS:
+    if refine is not None:
+        refine(ranks, ids, universe, before, after)
+    for method in methods:
         if not np.isfinite(ranks[method]).all():
             raise ValueError(method)
         ranks[method+"_rank"] = ranks.groupby("origin")[method].rank(
             method="first", ascending=False).astype(int)
-    dest = OUT/label
+    dest = out/label
     dest.mkdir(exist_ok=True,parents=True)
     cases.to_csv(dest/"cases.csv",index=False,lineterminator="\n")
     path = dest/"ranks.csv.gz"
