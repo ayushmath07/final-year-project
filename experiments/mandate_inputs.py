@@ -16,16 +16,16 @@ HF = "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/s
 QUARTER = "01jun2024-31aug2024.parquet"
 
 
-def download(stage):
-    OUT.mkdir(exist_ok=True, parents=True)
-    CACHE.mkdir(exist_ok=True, parents=True)
+def download(stage, *, cache=CACHE, out=OUT, sp=SP, quarter=QUARTER):
+    out.mkdir(exist_ok=True, parents=True)
+    cache.mkdir(exist_ok=True, parents=True)
     if stage == "roster":
-        files = {f"{s}.csv": SP.format(s) for s in ("wikipedia", "ishares", "tidyquant")}
+        files = {f"{s}.csv": sp.format(s) for s in ("wikipedia", "ishares", "tidyquant")}
     else:
-        files = {f"{s}.parquet": HF + s + "/" + QUARTER for s in ("submission", "infotable")}
+        files = {f"{s}.parquet": HF + s + "/" + quarter for s in ("submission", "infotable")}
     records = []
     for file, url in files.items():
-        target = CACHE / file
+        target = cache / file
         if not target.is_file():
             with requests.get(url, timeout=120) as r:
                 r.raise_for_status()
@@ -34,7 +34,7 @@ def download(stage):
                 target.write_bytes(r.content)
         records.append(dict(file=file, url=url, sha256=digest(target), size=target.stat().st_size))
         print(file, target.stat().st_size, flush=True)
-    manifest = OUT / (stage + "_inputs.json")
+    manifest = out / (stage + "_inputs.json")
     if manifest.exists() and records != json.loads(manifest.read_text()):
         raise ValueError("Input has changed since the archived snapshot")
     manifest.write_text(json.dumps(records, indent=2)+"\n")

@@ -14,8 +14,8 @@ SLOPES = (.1, .3)
 METHODS = ["paired", "long", "folded", "pearson", "weight"]
 
 
-def universe():
-    wiki, ivv, tidy = [pd.read_csv(CACHE / f"{name}.csv", dtype=str)
+def universe(cache=CACHE):
+    wiki, ivv, tidy = [pd.read_csv(cache / f"{name}.csv", dtype=str)
                        for name in ("wikipedia", "ishares", "tidyquant")]
     wiki["symbol"] = wiki.Symbol.str.replace(".", "-", regex=False)
     ivv["symbol"] = ivv.symbol.replace({"BRKB": "BRK-B", "BFB": "BF-B"})
@@ -38,16 +38,21 @@ def digest_key(value):
     return hashlib.sha256(value.encode("ascii")).hexdigest()
 
 
-def sample(roster):
+def price_panel(roster, start, end):
     names = sorted(set(roster.ticker) | {"SPY"})
     raw = duckdb.sql("""
         SELECT ticker, date, adj_close FROM read_parquet(?)
-        WHERE date BETWEEN '2021-12-20' AND '2024-06-28'
+        WHERE date BETWEEN ? AND ?
         AND source <> 'carried-patch' AND ticker IN (SELECT unnest(?))
-    """, params=[str(DATA / "prices.parquet"), names]).df()
+    """, params=[str(DATA / "prices.parquet"), f"{pd.Timestamp(start).year-2}-12-20", end, names]).df()
     panel = raw.pivot(index="date", columns="ticker", values="adj_close").sort_index()
-    z = price_residuals(panel.loc[panel.SPY.notna()], "SPY", "2023-07-01", "2024-06-28")
-    return z.loc[:, z.notna().all() & z.std().gt(0)].sort_index(axis=1).clip(-8, 8)
+    return panel.loc[panel.SPY.notna()]
+
+
+def sample(roster, start="2023-07-01", end="2024-06-28"):
+    z = price_residuals(price_panel(roster, start, end), "SPY", start, end)
+    z = z.loc[:, z.notna().all() & z.std().gt(0)].sort_index(axis=1)
+    return z.clip(-8, 8)
 
 
 def pair_days(driver, months):

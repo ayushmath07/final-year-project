@@ -32,28 +32,28 @@ def sector_audit(panel, links):
     pd.DataFrame(rows).to_csv(OUT / "sector_audit.csv", index=False, lineterminator="\n")
 
 
-def roster():
-    frame = pd.read_csv(OUT / "issuers.csv")
+def roster(out=OUT):
+    frame = pd.read_csv(out / "issuers.csv")
     return frame[frame.eligible].copy()
 
 
-def extract():
-    wiki = pd.read_csv(CACHE/"wikipedia.csv")
+def extract(*, cache=CACHE, out=OUT, period="30-JUN-2024"):
+    wiki = pd.read_csv(cache/"wikipedia.csv")
     wiki["ticker"] = wiki.Symbol.str.replace(".", "-", regex=False)
     wiki.rename(columns={"GICS Sector": "sector"})[["ticker", "sector"]].to_csv(
-        OUT / "sectors.csv", index=False, lineterminator="\n")
-    for f in json.loads((OUT/"filings_inputs.json").read_text()):
-        if digest(CACHE / f["file"]) != f["sha256"]:
+        out / "sectors.csv", index=False, lineterminator="\n")
+    for f in json.loads((out/"filings_inputs.json").read_text()):
+        if digest(cache / f["file"]) != f["sha256"]:
             raise ValueError("Filing source changed")
-    ids = roster()
-    filings = duckdb.read_parquet(str(CACHE/"submission.parquet")).df()
+    ids = roster(out)
+    filings = duckdb.read_parquet(str(cache/"submission.parquet")).df()
     filings["CIK"] = filings.CIK.astype(int)
-    filings = filings[(filings.PERIODOFREPORT == "30-JUN-2024") & (filings.SUBMISSIONTYPE == "13F-HR")]
+    filings = filings[(filings.PERIODOFREPORT == period) & (filings.SUBMISSIONTYPE == "13F-HR")]
     issuers = ids[["CIK", "ticker"]].drop_duplicates().rename(columns={"ticker": "origin"})
     managers = filings.merge(issuers, on="CIK", validate="many_to_one")
     managers["filed"] = pd.to_datetime(managers.FILING_DATE, format="%d-%b-%Y")
     managers = managers.sort_values(["filed", "ACCESSION_NUMBER"]).drop_duplicates("CIK")
-    table_data = duckdb.read_parquet(str(CACHE/"infotable.parquet"))
+    table_data = duckdb.read_parquet(str(cache/"infotable.parquet"))
     rows = duckdb.sql("""
         SELECT t.ACCESSION_NUMBER, t.INFOTABLE_SK, m.origin, t.NAMEOFISSUER, t.TITLEOFCLASS,
                t.CUSIP, CAST(t.VALUE AS BIGINT) AS reported_value
@@ -71,9 +71,9 @@ def extract():
         managers[label+"_rows"] = managers.origin.map(group.groupby("origin").size()).fillna(0).astype(int)
         managers[label+"_value"] = managers.origin.map(
             group.groupby("origin").reported_value.sum()).fillna(0).astype("int64")
-    managers.sort_values("origin").to_csv(OUT/"managers.csv", index=False, lineterminator="\n")
+    managers.sort_values("origin").to_csv(out/"managers.csv", index=False, lineterminator="\n")
     covered.sort_values(["origin","candidate","INFOTABLE_SK"]).to_csv(
-        OUT/"evidence.csv.gz", index=False, lineterminator="\n", compression={"method": "gzip", "mtime": 0})
+        out/"evidence.csv.gz", index=False, lineterminator="\n", compression={"method": "gzip", "mtime": 0})
     print("Managers, positive share rows, eligible rows", len(managers), len(rows), len(covered))
 
 
@@ -93,13 +93,13 @@ def targets(positions, origins, index_weights):
     return pd.DataFrame(out, columns="kind origin candidate position value share excess".split())
 
 
-def frozen():
-    meta = json.loads((OUT/"freeze.json").read_text())
-    path = OUT/"ranks.csv.gz"
+def frozen(out=OUT):
+    meta = json.loads((out/"freeze.json").read_text())
+    path = out/"ranks.csv.gz"
     if digest(path) != meta["rank_sha256"]:
         raise ValueError("Rankings changed")
     data = pd.read_csv(path, float_precision="round_trip")
-    names = set(roster().ticker)
+    names = set(roster(out).ticker)
     if (len(data) != len(names)*(len(names)-1) or set(data.origin) != names
             or set(data.candidate) != names or data.candidate.eq(data.origin).any()
             or data.duplicated(["origin", "candidate"]).any()):
