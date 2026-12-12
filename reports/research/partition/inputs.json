@@ -1,0 +1,164 @@
+[
+  {
+    "file": "sub2025q4.parquet",
+    "url": "https://huggingface.co/datasets/trader298/sec-nport/resolve/a9ace4083d364415e6e558c3514d9e6aa3519519/SUBMISSION/year=2025/quarter=4/data.parquet",
+    "sha256": "97352e804b75ce5e59bf701a46ec34a35f39a1cc4769b94a8b97f111e9219cd4",
+    "size": 60872
+  },
+  {
+    "file": "info2025q4.parquet",
+    "url": "https://huggingface.co/datasets/trader298/sec-nport/resolve/a9ace4083d364415e6e558c3514d9e6aa3519519/FUND_REPORTED_INFO/year=2025/quarter=4/data.parquet",
+    "sha256": "7202854417bfd80974fd65d55ab1a0fe80b6840eb1bbc018616e3648ff32a00b",
+    "size": 2333641
+  },
+  {
+    "file": "partition/ishares.csv",
+    "url": "https://raw.githubusercontent.com/riazarbi/sp500-scraper/ea45780d708ad279629ce2f9dd20cb86e7ba6505/ishares/sp500/csv/20250630.csv",
+    "sha256": "c300a970b9c8b8df6510e7a197a24cae3f874603c2510652423a12b095145e67",
+    "size": 101885
+  },
+  {
+    "file": "partition/wikipedia.csv",
+    "url": "https://raw.githubusercontent.com/riazarbi/sp500-scraper/ea45780d708ad279629ce2f9dd20cb86e7ba6505/wikipedia/sp500/csv/20250630.csv",
+    "sha256": "55c973cb69896018c294882ab974fdf3e664e8745a064e0f88eb1573e1d8d3ac",
+    "size": 65139
+  },
+  {
+    "file": "partition/tidyquant.csv",
+    "url": "https://raw.githubusercontent.com/riazarbi/sp500-scraper/ea45780d708ad279629ce2f9dd20cb86e7ba6505/tidyquant/sp500/csv/20250630.csv",
+    "sha256": "010750039034f8b59e1f6cc2c8a26e45548aa55007ebf3994af20faeb44ce585",
+    "size": 44950
+  },
+  {
+    "file": "RSPC.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPC?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "13978fe36ca2738829792ef620fe1c6ef7411745b572a143e02d505fad1f7ffd",
+    "size": 12631
+  },
+  {
+    "file": "RSPD.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPD?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "613af620f96c20658427f92bbfd700e065950091c69288db7e181977fa847c66",
+    "size": 12590
+  },
+  {
+    "file": "RSPS.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPS?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "520bf323dcb2a3ba767ee6d30921f83debf3e5e1aaee77f06946bc832d7b5908",
+    "size": 12879
+  },
+  {
+    "file": "RSPG.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPG?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "f53da876becafd896c185fa5feceaf10855b20ae14363e37a3e847f09e767b2f",
+    "size": 12479
+  },
+  {
+    "file": "RSPF.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPF?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "774201809ce3d7205729ebf262f41c9fd473e6b4e525720b3a81e43cce974bea",
+    "size": 12317
+  },
+  {
+    "file": "RSPH.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPH?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "505e405ed078207ce7557b6d0c217b5c2d20a76d04bcb83d5c04846bcfc66821",
+    "size": 12904
+  },
+  {
+    "file": "RSPN.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPN?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "ed7a26749996b4c25dad917756e8f2208d355bcfdfefb202cfcf499292b5e823",
+    "size": 12613
+  },
+  {
+    "file": "RSPM.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPM?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "afa71573e6fc3ba2f8e9ae4fc54dc96b874a2fac4bb205ef12341474f5d973f9",
+    "size": 12485
+  },
+  {
+    "file": "RSPR.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPR?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "73bd773483f8d311430543731644712f845e90b49f28af81ca58383e25641756",
+    "size": 12668
+  },
+  {
+    "file": "RSPT.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPT?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "f1f8deec38ae2e19d03e876d1b4ae4cbb3886e7765738293d78c5974d4a6c044",
+    "size": 12784
+  },
+  {
+    "file": "RSPU.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSPU?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "994184fb83c9c83e7048878b352f701449c51786e1a4397c4d7e93db9195c18e",
+    "size": 12315
+  },
+  {
+    "file": "FCOM.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FCOM?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "575c55536848518c4318622d616254bfd416a4d1d19806bd57b5d4ec49d985fe",
+    "size": 12536
+  },
+  {
+    "file": "FDIS.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FDIS?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "2a0e690421693ad6a675a2176c8212b4ebf46a684a7dbc3b766f4e8160e39ad6",
+    "size": 12614
+  },
+  {
+    "file": "FSTA.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FSTA?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "0cd60631e91f916fa7b5ec366221f35fd17ba26100abe0c5e2d600c1e9a1e2e8",
+    "size": 12751
+  },
+  {
+    "file": "FENY.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FENY?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "9b03f8c65efb23c2dcf4745bd923bccba081ec9536fb6f8859271d777a8f8e9a",
+    "size": 13102
+  },
+  {
+    "file": "FNCL.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FNCL?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "d2d7e8a6e015289b2bc990ad9949c9c6416f2baefa3da961b17d500e1531b0fa",
+    "size": 12391
+  },
+  {
+    "file": "FHLC.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FHLC?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "bc53061e69d831f64f1accffd817a37b7327b5a4073efb91ae2b906d9e57197a",
+    "size": 12552
+  },
+  {
+    "file": "FIDU.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FIDU?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "58d3fc2dc3396baa36dc8c91dd92b642edd4dba75e830f3de603d4c33f8ca1fc",
+    "size": 12206
+  },
+  {
+    "file": "FMAT.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FMAT?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "bb75bc35f2baaa85543573e80edfd09aaa929c71ef14f721f3cb93e74014f6cc",
+    "size": 12560
+  },
+  {
+    "file": "FREL.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FREL?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "75fbc51116b3ac4912499549444ac7cbbdde20036733df09a40e8a5fe1d993ba",
+    "size": 12951
+  },
+  {
+    "file": "FTEC.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FTEC?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "e9aae2421e363379afd6d0b405b0e1258a5333309d2479aad6bfd769e8cf37c0",
+    "size": 12640
+  },
+  {
+    "file": "FUTY.json",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/FUTY?period1=1748736000&period2=1762041600&interval=1d",
+    "sha256": "ed4a78ed1e2ceedc5921a05b736b58e9f6182168308ca73c969ebba41fe08208",
+    "size": 12666
+  }
+]

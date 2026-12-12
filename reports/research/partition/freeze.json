@@ -1,0 +1,14 @@
+{
+  "pairs": 10802,
+  "files": {
+    "inputs.json": "12b4ecf73d83916e76b89b4696d7e783c82c3d844a327c3a350ada2d594b787c",
+    "paths.csv.gz": "0994dda6aa5c068e58cdbcd982b8601c7421f9e414bace71ad96414e783c4fa6",
+    "funds.csv": "eefbdf49422c2da4996f25dd2a149343c4d279ec16ad99844872fb00961f2cba",
+    "issuers.csv": "4f0c33068372f62acfea766a00f1aa34e927043d3f504cfec6ff87b242ede607",
+    "witness.npy": "4f53f6d580720e32e40f754efbf41bf164a3d0845b685d16a24b84da6fff3210",
+    "controls.csv.gz": "fda3327617996bd15e6f143d8608819ed591f0e69a45f280460b9480cdce6c14",
+    "proofs.npz": "1899787383e5c00de61c9612222c8317bc78d32e4f73a96bbc37150421921286",
+    "search.json": "e57369e57a42d0a62c730179e95121cae8bf3798bee7d429e14a5b15a9551f26",
+    "ranks.csv.gz": "d653a447b5fc5d9f236e1b68dd48f39ab24ce790cbd8c5f06eadb4cc52a09746"
+  }
+}

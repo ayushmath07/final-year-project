@@ -1,0 +1,23 @@
+fund,family,series,sector,name,accession,date,filed
+RSPC,Invesco,S000063395,Communication Services,Invesco S&P 500 Equal Weight Communication Services ETF,0001209466-25-000667,2025-10-31,2025-12-29
+RSPD,Invesco,S000060798,Consumer Discretionary,Invesco S&P 500 Equal Weight Consumer Discretionary ETF,0001209466-25-000624,2025-10-31,2025-12-29
+RSPS,Invesco,S000060809,Consumer Staples,Invesco S&P 500 Equal Weight Consumer Staples ETF,0001209466-25-000626,2025-10-31,2025-12-29
+RSPG,Invesco,S000060811,Energy,Invesco S&P 500 Equal Weight Energy ETF,0001209466-25-000632,2025-10-31,2025-12-29
+RSPF,Invesco,S000060813,Financials,Invesco S&P 500 Equal Weight Financials ETF,0001209466-25-000653,2025-10-31,2025-12-29
+RSPH,Invesco,S000060814,Health Care,Invesco S&P 500 Equal Weight Health Care ETF,0001209466-25-000652,2025-10-31,2025-12-29
+RSPN,Invesco,S000060815,Industrials,Invesco S&P 500 Equal Weight Industrials ETF,0001209466-25-000637,2025-10-31,2025-12-29
+RSPM,Invesco,S000060816,Materials,Invesco S&P 500 Equal Weight Materials ETF,0001209466-25-000642,2025-10-31,2025-12-29
+RSPR,Invesco,S000060788,Real Estate,Invesco S&P 500 Equal Weight Real Estate ETF,0001209466-25-000634,2025-10-31,2025-12-29
+RSPT,Invesco,S000060789,Information Technology,Invesco S&P 500 Equal Weight Technology ETF,0001209466-25-000664,2025-10-31,2025-12-29
+RSPU,Invesco,S000060790,Utilities,Invesco S&P 500 Equal Weight Utilities ETF,0001209466-25-000656,2025-10-31,2025-12-29
+FCOM,Fidelity,S000042579,Communication Services,Fidelity MSCI Communication Services Index ETF,0001410368-25-040135,2025-10-31,2025-12-22
+FDIS,Fidelity,S000042570,Consumer Discretionary,Fidelity MSCI Consumer Discretionary Index ETF,0001410368-25-040139,2025-10-31,2025-12-22
+FSTA,Fidelity,S000042572,Consumer Staples,Fidelity MSCI Consumer Staples Index ETF,0001410368-25-040136,2025-10-31,2025-12-22
+FENY,Fidelity,S000042573,Energy,Fidelity MSCI Energy Index ETF,0001410368-25-040138,2025-10-31,2025-12-22
+FNCL,Fidelity,S000042574,Financials,Fidelity MSCI Financials Index ETF,0001410368-25-040131,2025-10-31,2025-12-22
+FHLC,Fidelity,S000042575,Health Care,Fidelity MSCI Health Care Index ETF,0001410368-25-040130,2025-10-31,2025-12-22
+FIDU,Fidelity,S000042576,Industrials,Fidelity MSCI Industrials Index ETF,0001410368-25-040132,2025-10-31,2025-12-22
+FMAT,Fidelity,S000042578,Materials,Fidelity MSCI Materials Index ETF,0001410368-25-040137,2025-10-31,2025-12-22
+FREL,Fidelity,S000047984,Real Estate,Fidelity MSCI Real Estate Index ETF,0001410368-25-040140,2025-10-31,2025-12-22
+FTEC,Fidelity,S000042577,Information Technology,Fidelity MSCI Information Technology Index ETF,0001410368-25-040134,2025-10-31,2025-12-22
+FUTY,Fidelity,S000042571,Utilities,Fidelity MSCI Utilities Index ETF,0001410368-25-040133,2025-10-31,2025-12-22
