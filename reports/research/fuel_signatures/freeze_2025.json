@@ -1,0 +1,11 @@
+{
+  "year": 2025,
+  "sha256": "4526f37adcfc905d52ab52f1a98db4801e24886487c9fcc6b5d5940d19ea87be",
+  "plants": 245,
+  "mines": 91,
+  "pairs": 20098,
+  "candidate_range": [
+    75,
+    89
+  ]
+}

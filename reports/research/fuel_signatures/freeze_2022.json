@@ -1,0 +1,11 @@
+{
+  "year": 2022,
+  "sha256": "e8f248d9ca428712439396095a2c732cac86b52a468f21daef99681033cfe396",
+  "plants": 301,
+  "mines": 110,
+  "pairs": 29155,
+  "candidate_range": [
+    84,
+    103
+  ]
+}
