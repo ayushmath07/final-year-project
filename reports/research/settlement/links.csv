@@ -1,0 +1,8 @@
+year,ticker,partner,status,closed,shares,candidates,slope,balanced_rank,pooled_rank,pearson_rank,late_rank,adjusted_rank,spearman_rank
+2015,COV-201501,MDT,fixed,2015-01-26,0.956,482,0.7,1,1,1,1,1,1
+2015,LO-201506,RAI-201707,fixed,2015-06-12,0.2909,499,0.43,1,1,1,1,1,1
+2016,BRCM-201601,AVGO,election,2016-02-01,0.4378,499,0.51,1,1,1,2,1,1
+2016,PCL-201602,WY,fixed,2016-02-19,1.6,498,1.24,1,1,1,1,1,1
+2016,CAM-201604,SLB,fixed,2016-04-01,0.716,496,0.89,1,1,1,1,1,1
+2016,JCI-201609,JCI,election,2016-09-02,0.8357,500,1.0,1,1,1,1,1,1
+2016,HOT-201609,MAR,fixed,2016-09-23,0.8,499,0.75,1,1,1,1,1,1

@@ -4,6 +4,12 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We observed a tenfold difference in one real comparison using share counts. A general tenfold advantage remains unproven.**
 
+## When can stock prices reveal a buyer?
+
+When a buyer promises its own shares, the value of the deal moves with the buyer's stock. We looked at 38 companies leaving a US index, with roughly 500 possible partners each. Seven qualifying deals paid shares. **Our price rule and ordinary correlation both picked the right partner first in all seven.** The other 31 guesses had no qualifying match.
+
+The timing matters. All seven deals were public by the time these price windows began. Six had enough data to repeat the test earlier. Moving the price window back a year cut both methods from six hits to one. This is evidence that prices reflect a known commitment. The experiment cannot establish that prices predicted the deal. [Results and transaction records](settlement/RESULTS.md)
+
 ## When do ten similar portfolios tell us the same thing?
 
 We tried counting managers separately only when their other holdings did not repeat the same pattern. In two fresh historical tests, we checked 20 pairs and found **all 10 eligible share transfers**. The other ten checks produced no eligible match. The simple count found nine, the best correlation comparison seven, and ordinary correlation zero. If each security got at most one guess, ordinary correlation found six and both counting rules found ten.

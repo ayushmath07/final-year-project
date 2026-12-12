@@ -190,6 +190,14 @@ We published 175,385 anonymized rankings before issuer lookup and fixed evidence
 
 A post hoc one-guess-per-origin cap at the same total budget raised Pearson to six and unfiltered counts to ten. The apparent gain depends partly on how slots are allocated. Requiring six supporters reduced unsupported flags from 453 to 17 after filtering, retaining ten verified transfers. This last comparison uses unequal budgets. [Evidence, code and transaction sources](../distinct/RESULTS.md)
 
+### Price-only detection near a stock merger
+
+For a fixed cash-plus-stock contract, price differences remove the constant payment. We searched for one positive slope minimizing the worst normalized absolute residual across two nonoverlapping blocks, two lags and both signs of buyer changes. The accepted slopes at any prescribed residual tolerance form intersecting interval constraints. Only adjusted prices enter the score. The design presumes a departing index name and a known removal date. [Design, derivation and evidence](../settlement/RESULTS.md)
+
+Of 56 index exits in 2015–16, 38 had complete price windows and 18,892 candidate pairs. Seven involved a qualifying fixed-share combination with a listed candidate, including two elections. The proposed rule, pooled ablation, raw and adjusted Pearson, and Spearman each found two of two in 2015 and five of five in 2016 with one check per exit. Each also found seven under ten checks globally per year. This fixes the maximum gain over full-window Pearson at 1× for either budget. All seven agreements preceded the price windows and four windows included closing day.
+
+Two post hoc timing checks show why these results are limited. Ending five sessions earlier preserved all seven Pearson matches and reduced the proposed score to six because of insufficient downward moves for Medtronic. Among 33 exits with complete longer histories on common candidate slates, both rules found six of six near closing and one at each of 252 and 504 sessions earlier. This distinguishes the observed final-period signal from evidence for forecasting unannounced transactions. The samples are small and removal dates and membership are retrospective.
+
 ### Joint identification when individual pairs are independent
 
 Suppose each source has d children. After lag alignment each child copies its parent's ternary history plus a common uniform random sequence and a fixed individual offset modulo three. The sequence is independent of the source panel and assignment. Every destination alone is then uniform conditional on all sources and the assignment. Under a uniform balanced assignment, any ranking using all m sources and only that destination has top-K success at most K/m.

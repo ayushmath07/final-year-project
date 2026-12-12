@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[What prices reveal near a merger](reports/research/settlement/RESULTS.md)** · Among 38 index exits, our price rule and ordinary correlation each ranked all seven eligible stock deals first. In the six cases with longer histories, both found six near closing and only one when the window moved a year earlier. All seven deals had already been announced by the final window.
+
 **[Testing repeated portfolio patterns on 2022 filings](reports/research/distinct/RESULTS.md)** · In 20 checks, filtering managers with nearly proportional other holdings recovered all 10 eligible stock transfers. The unfiltered rule found nine and the strongest correlation comparison seven. Limiting each security to one guess erased the one-hit advantage over unfiltered counts. [Zero-correlation example and limits](reports/research/distinct/THEORY.md)
 
 **[What if we rule out known pairs?](reports/research/flow_novel/README.md)** · Of 223 later subcontract matches, 219 had already appeared in that input year's sample. After removing every input-year pair and reranking, the same screen found 13 matches in 500 checks. Activity alone found 16. A separate benchmark with access to prior partner lists found 37.
