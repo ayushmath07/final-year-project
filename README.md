@@ -14,6 +14,8 @@ The [federal subcontract holdout](reports/research/distribution_recovery/SUBAWAR
 
 A physical fuel-delivery benchmark shows that replacement supply can mask a documented link in aggregate outcomes. It evaluates 22 held-out mine production collapses with 42 covered mine–plant link instances. [Fuel-network results](reports/research/fuel_network/RESULTS.md)
 
+A [public outage study](reports/research/infrastructure_clocks/RESULTS.md) tested whether stock losses after two news dates could identify customers of Freeport LNG or downstream exposure to Lila Canyon. All three documented parents missed the top ten. Even the best rule that always favors larger losses on each date could place them only at ranks 96, 187 and 325 respectively.
+
 ### Approach
 
 1. Build synchronized adjusted-close panels from a historical US market snapshot with 12.31 million observations and a separate Mendeley benchmark with 465 companies. Use dated index membership when defining the market-wide candidate roster.

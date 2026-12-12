@@ -114,6 +114,12 @@ A separate federal subcontract benchmark froze price-only top-ten lists before o
 
 An operating-data experiment shows how a direct supply link can disappear from the aggregate outcome even when the source's output collapses. We reconstructed 3,517 physical mine-to-plant ties from fuel receipts. Across 22 held-out production collapses, aggregate delivery shortfalls recovered four documented links, a historically standardized score recovered two, and prior-quarter Pearson recovered five at the same ten-review budget per event. Among 26 comparable verified links that lost at least a tenth of focal-mine receipts, six gained enough coal from other sources to offset the entire measured focal loss. Unknown substitution therefore limits what aggregate receipts can identify. We derive sharp exposure intervals under explicit bounds on substitution and other changes. This experiment uses verified physical deliveries and quarterly production data. It supplies a mechanism for weak return signals without establishing stock-price causality. [Fuel network and exposure bounds](../fuel_network/RESULTS.md)
 
+### Public outage announcements
+
+We fixed two news dates per outage before measuring stock responses in a retrospective study of Freeport LNG and Lila Canyon. We compared two-session market-adjusted losses with each security's own earlier losses and averaged the calibrated upper-tail evidence. The two Freeport customers ranked 297th and 385th among 514 securities. The listed parent exposed to Lila Canyon through a utility subsidiary ranked 497th among 513. Sector adjustment preserved the zero-hit result. The cases and expanded roster were selected with knowledge of the documented exposures. Neither facility had a separately traded source stock.
+
+A subsequent dominance analysis established a limit for this family of methods. Any score strictly increasing in both losses must rank every candidate with at least as large a loss on each date and a strictly larger loss on one ahead of the target. Counting these competitors gives sharp best possible ranks of 96, 187 and 325 on the two raw adjusted losses. The restriction concerns the direction and timing of the assumed response. Other features or a different economic mechanism can escape it. [Event evidence, ranks and proof](../infrastructure_clocks/RESULTS.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |
