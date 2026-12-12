@@ -1,0 +1,13 @@
+{
+  "sources": {
+    "membership_intervals": "c6397dfba383aa5eee97caaf6bed2f4a84d6f94224c1988915651086fbe8dd9a",
+    "prices": "84c4a5d3347bda353387241b4622d60d27c84cbf53f97f270167ad5f48498411"
+  },
+  "files": {
+    "ranks.csv.gz": "d13492e03e139ab38216733b671aa7d303069135f4c613ff5b7e60f7b75b446c",
+    "coverage.csv": "7edca81f812152d925da15c3037ba26c823a7577014eaa1bfbd3d03424776959",
+    "rebased.npz": "22d22584535ee8a83313526a3e7c15595df500d260d07eed7a026ffafca063ce"
+  },
+  "pairs": 18892,
+  "cases": 38
+}
