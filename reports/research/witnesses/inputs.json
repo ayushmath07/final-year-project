@@ -1,0 +1,50 @@
+[
+  {
+    "file": "20241231_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/01dec2024-28feb2025.parquet",
+    "size": 127276,
+    "sha256": "f20976cab745b29e25d658ab0056e81e87e5ee5dc8380fce87de1d5264d62e4c"
+  },
+  {
+    "file": "20241231_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/01dec2024-28feb2025.parquet",
+    "size": 62521498,
+    "sha256": "9429ec5274aa47b5d9b91b7b7f004262ebfa353afa338dbf95a33d285a317221"
+  },
+  {
+    "file": "20250331_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/01mar2025-31may2025.parquet",
+    "size": 129976,
+    "sha256": "e1d7c88517cd367a25e17ba9456cdd6af2db8c5982c947f465d58f632049db6c"
+  },
+  {
+    "file": "20250331_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/01mar2025-31may2025.parquet",
+    "size": 62398001,
+    "sha256": "cb4295e80bb8df9098aa1a6691ee8e641393ade0ad0b8ee5f9c0f42f32f17adb"
+  },
+  {
+    "file": "20250630_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/01jun2025-31aug2025.parquet",
+    "size": 131392,
+    "sha256": "5ca9c54c6f38312160a4794dad4a4c8133502d5149f75078db52db960ee2cfde"
+  },
+  {
+    "file": "20250630_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/01jun2025-31aug2025.parquet",
+    "size": 61925555,
+    "sha256": "36a3e546ac3d88e6acebefe59372664eda0d05c925a1de4002cff62dc315308d"
+  },
+  {
+    "file": "20250930_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/01sep2025-30nov2025.parquet",
+    "size": 130878,
+    "sha256": "3d8f784731d48ddf619d66b7e94a8dcfe50eda5c1748e8db28322e7d53dd3e6d"
+  },
+  {
+    "file": "20250930_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/01sep2025-30nov2025.parquet",
+    "size": 61471994,
+    "sha256": "90f9a8a2a0269d58a5dc5fdbd182c93f9c535bf15cb758949f6014c9c4057fd4"
+  }
+]
