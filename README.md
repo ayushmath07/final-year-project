@@ -6,6 +6,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 **[Read the findings in plain language](reports/research/FINDINGS.md)** · [Research paper](reports/research/large_network/MANUSCRIPT.md)
 
+In the [SEC portfolio experiment](reports/research/mandates/RESULTS.md), we ranked 239,610 pairs before opening the filings. Stock reactions recovered one largest-position link versus two for Pearson. A [controlled mathematical result](reports/research/mandates/THEORY.md) establishes when sign changes hide a response from Pearson and why a long record can still reveal it.
+
 The [employee benefit-plan study](reports/research/plan_network/RESULTS.md) identified 554 documented employer–insurer relationships. A four-state price score recovered 20 versus 21 for Pearson across 4,620 reviews. We also show how a fixed list of the seven covered insurers could produce a misleading 26× result without learning anything about individual employers.
 
 In a [2025 test of physical supply links](reports/research/fuel_signatures/RESULTS.md), we froze predictions before collecting shipment records. Coal composition and supplier size identified a supplier on the first try at 101 of 245 plants. Correlation on production and consumption identified 14. Correlation using similar composition and size information identified 95, and a simpler matching rule identified 105.

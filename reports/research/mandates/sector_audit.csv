@@ -1,0 +1,7 @@
+group,pairs,origins,same_sector,largest_hits
+all,22494,46,2991,272
+paired_top10,460,46,363,1
+pearson_top10,460,46,382,2
+log_threshold,608,38,495,2
+largest,272,30,33,272
+overweight,272,30,41,123

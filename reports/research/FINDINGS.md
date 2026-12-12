@@ -4,6 +4,14 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have yet to demonstrate a tenfold improvement over correlation on real companies.**
 
+## Why two stocks can look connected
+
+We ranked every possible pair among 490 companies, then opened the SEC portfolio reports. With ten checks each for 46 reporting managers, our new score found one of the 272 largest covered positions. Correlation found two. Both tended to select other companies in the manager's industry.
+
+Picking the largest index stocks found 182. But even shuffling portfolios among managers would have produced about 180 hits with those same lists. Size helped us guess what many managers held. It told us little about what distinguished one manager from another.
+
+We also proved a result for a specific mathematical model where a shock can push a partner's price in either direction. With enough observations, pairing large and quiet days reveals the hidden response even when correlation is zero. A separate simulation with 4,000 sessions gave a 95% lower bound of 18.05× for the improvement over correlation **in that model only**. [Portfolio results](mandates/RESULTS.md) · [Proof](mandates/THEORY.md)
+
 ## What the insurance records revealed
 
 We saved predictions for 462 potential employers before opening the 2024 insurance records. We found 554 documented links to seven insurers. With ten checks per employer, our new method found 20 and ordinary correlation found 21. Each found only three links missing from the 2022 records.

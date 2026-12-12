@@ -1,0 +1,14 @@
+[
+  {
+    "file": "submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/01jun2024-31aug2024.parquet",
+    "sha256": "9bc0a68b703716a6ad9d372e298367b5fb7519a75bae57684622da01a8248c63",
+    "size": 120873
+  },
+  {
+    "file": "infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/01jun2024-31aug2024.parquet",
+    "sha256": "1c2e05900dba06b8d5ee3424c658bb6c7ee47d2c0a70669b5d6bebd2da867b65",
+    "size": 58727766
+  }
+]

@@ -1,0 +1,11 @@
+{
+  "panels": 10000,
+  "exceedances": 7115,
+  "pearson_estimate": 0.022303688618338095,
+  "hoeffding": 0.013581015157406196,
+  "paired_lower": 0.6479189848425938,
+  "pearson_upper": 0.03588470377574429,
+  "ratio_lower": 18.05557568181863,
+  "asymptotic_pearson_upper": 0.03203068032826577,
+  "asymptotic_ratio_lower": 31.220067440076846
+}
