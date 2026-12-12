@@ -160,6 +160,14 @@ Issuer documents verified all ten first choices, from 492–498 candidates per l
 
 The exact effective ratio was recovered in eight cases. Two additional high-scoring pairs reflected common ancestry, consistent with the non-identifiability of direct parentage from proportional counts alone. GE's distributions of GE HealthCare and GE Vernova implied a ratio of 3/4 between the two, which the estimator recovered. The observation distinguishes evidence of a shared transaction history from the legal direction of a transfer. [Frozen predictions and independent issuer verification](../allotments/RESULTS.md)
 
+### Anonymous transfers with absent counterparties
+
+For 8,400 managers reporting in both December 2025 and March 2026 we compared 27 vanishing and nine emerging securities against 4,216 continuing securities. We froze 151,776 rankings before decoding issuer names. For exits we tested whether increases in a candidate's share counts were proportional to prior holdings of the disappearing security. For arrivals we used contemporaneous holdings as in the distribution study. Independent transaction documents established seven eligible mergers and one distribution. Two more transfers led to securities outside the continuing set.
+
+At one check per security, split-group evidence identified seven eligible transfers. The simpler pooled interval count identified eight, ordinary Pearson two and Pearson using log positive increases six. With ten checks pooled across all cases, the respective counts were seven, eight, zero and three. Reordering the cutoff tie could reduce eight to seven. The seven merger ratios estimated by pooled counts had relative errors below 0.009% each. The split-group threshold flagged only one transfer. The limited evidence for abstention matters because 28 of 36 cases lacked a documented eligible target. [Protocol, predictions and adjudication](../conversions/RESULTS.md)
+
+Under a uniform permutation model with a hidden set of unchanged positions and known unit conversion, the optimal likelihood ranking reduces to the number of exact matches. With eight unchanged positions among 200 and 4,216 candidates it reaches 99.03% first-choice success. A constructed concentration pattern caps absolute Pearson at 4.51% on identical inputs. This separation is conditional. None of the eight verified cases passed the sufficient dominance check on their observed marginal counts. [Exact power and assumptions](../conversions/THEORY.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

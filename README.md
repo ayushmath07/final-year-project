@@ -6,6 +6,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 **[Read the findings in plain language](reports/research/FINDINGS.md)** · [Research paper](reports/research/large_network/MANUSCRIPT.md)
 
+In an [anonymous test of 151,776 pairs](reports/research/conversions/RESULTS.md), we froze every ranking before revealing company names. A simple share-ratio count found all eight eligible transfers in 36 checks, the split-group test found seven, raw correlation two and the best log-transformed correlation six. The forced lists still wasted most checks on cases without an eligible transfer.
+
 In a [test of ten corporate distributions](reports/research/allotments/RESULTS.md), share counts identified the distributing company on the first try in all ten cases among roughly 495 candidates each. Price correlation found zero. Correlation on log share counts found seven and simple ratio matching also found ten. The evidence comes from portfolios after the transfers. It does not demonstrate tenfold discovery of hidden suppliers from prices.
 
 In the [June 2025 portfolio follow-up](reports/research/sector_split/RESULTS.md), we tested whether removing sector moves reveals distinctive holdings. In 530 checks, the new score found 8 overweights, ordinary correlation 15 and the original paired method 18. Reusing earlier disclosures found 161, including 159 repeats. All methods missed the 16 comparable entrants absent from the earlier covered holdings.

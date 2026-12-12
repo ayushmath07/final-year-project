@@ -6,6 +6,7 @@ import pandas as pd
 from experiments.conversion_limit import fixed_points, rank_power, pearson_ceiling
 from experiments.conversion_concentration import dominance
 from experiments.conversion_rank import cohort, score_block
+from experiments.conversion_evidence import evaluate
 
 
 def test_exact_small_panel_power_by_exhaustion():
@@ -62,3 +63,19 @@ def test_reconstruct_changes_instead_of_total_holdings():
     entry = score_block("arrival", current[:,0]//3, prior, current, fold)
     assert entry.transfer.idxmax() == 0 and entry.at[0,"estimate"] == "1/3"
     np.testing.assert_allclose(entry.pearson, entry.levels)
+
+
+def test_sealed_rank_order_and_confirmation_budgets():
+    report, review, global_top = evaluate()
+    local = report[(report.cohort=="all") & (report.k==1)].set_index("method")
+    assert local.slots.eq(36).all() and local.targets.eq(8).all()
+    assert local.hits.to_dict() == dict(transfer=7, consensus=8, pearson=2, signed_log=5,
+                                       positive_log=6, levels=2, jaccard=6)
+    assert global_top.groupby("method").size().eq(10).all()
+    assert global_top.groupby("method").hit.sum().to_dict() == dict(
+        transfer=7, consensus=8, pearson=0, signed_log=0, positive_log=3, levels=0, jaccard=2)
+    winners = review[review.hit]
+    assert len(winners) == 8 and winners.consensus_rank.eq(1).all()
+    assert review.alert.sum() == 1 and review[review.alert].hit.all()
+    assert review[review.transfer_rank == 1].status.value_counts().to_dict() == dict(
+        cash=12, replacement=11, transfer=8, other=3, outside=2)

@@ -4,6 +4,14 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have yet to demonstrate a tenfold improvement over correlation on real companies.**
 
+## Can we identify a buyer after a stock disappears?
+
+We hid company names and compared 36 securities with 4,216 possible partners each. For example, investors who held Cadence Bank often gained about 2.475 Huntington shares per Cadence share. The [merger filing](https://www.sec.gov/Archives/edgar/data/49196/000114036126003083/ef20064500_8k.htm) confirmed that exact exchange rate.
+
+With one check per security, counting how many portfolios fit the same ratio recovered all eight eligible transfers. Our more complicated test recovered seven, ordinary correlation two, and correlation on log-transformed share increases six. The simple rule still produced 28 unsupported guesses. Many securities disappeared in cash deals or changed identifiers, and two genuine counterparties were outside the search list.
+
+With ten checks across the entire network, the simple rule recovered eight transfers versus three for the best correlation comparison. A tie could have lowered eight to seven. We have strong evidence that share counts can reveal completed transfers. The broader question of identifying hidden suppliers from price movements remains open. [Full comparison](conversions/RESULTS.md) · [When the mathematics predicts a large gain](conversions/THEORY.md)
+
 ## When the number of shares gives away a link
 
 Suppose many investors receive one share in a new company for every four shares they own in its parent. We can look for that pattern across thousands of portfolios without knowing the parent or the ratio in advance.
