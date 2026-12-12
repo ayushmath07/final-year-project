@@ -22,6 +22,7 @@ do
   python -m experiments.flow_audit "$y"
 done
 python -m experiments.flow_report
+python -m experiments.flow_budget
 ```
 
 For the stock transfer diagnostic, copy the archived stock_returns.csv.gz into the new output directory or run `python -m experiments.flow_stock prepare PATH_TO_PRICES_PARQUET` using the [quote snapshot](../state_paths/PROTOCOL.md). Then run `python -m experiments.flow_stock rank` and `python -m experiments.flow_stock evaluate`.
