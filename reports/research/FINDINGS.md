@@ -4,6 +4,12 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We observed a tenfold difference in one real comparison using share counts. A general tenfold advantage remains unproven.**
 
+## Can a fund own a lot of a stock without moving like it?
+
+Yes. [XLC reported](https://www.sec.gov/Archives/edgar/data/1064641/000175272425043825/xslFormNPORT-P_X01/primary_doc.xml) about 4.59% of its assets in AT&T. Yet over 84 trading days their correlation was −0.0104, almost zero. Correlation ranked AT&T 478th among 487 possible holdings. We asked how well the rest of the stocks could reproduce the fund's movements if we left AT&T out. Our rule ranked it sixth. It was the fifth-largest holding we could check.
+
+Across 33 funds, we used ten checks per fund and found **202 large positions versus 87 for ordinary correlation**. Standard portfolio fitting found 212. Using the fund's sector and the size of each company in the index found 274. The method can reveal exposures that correlation misses, but even a near-perfect price fit can give the wrong holdings. The trading prices and SEC holdings were collected separately. [Results, checks and limitations](fund_recovery/RESULTS.md)
+
 ## When can stock prices reveal a buyer?
 
 When a buyer promises its own shares, the value of the deal moves with the buyer's stock. We looked at 38 companies leaving a US index, with roughly 500 possible partners each. Seven qualifying deals paid shares. **Our price rule and ordinary correlation both picked the right partner first in all seven.** The other 31 guesses had no qualifying match.

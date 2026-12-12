@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[Recovering fund holdings from prices](reports/research/fund_recovery/RESULTS.md)** · In 330 checks, a price-based lower bound on required holdings found 202 large positions, compared with 87 for correlation and 212 for least squares. AT&T ranked sixth in XLC despite a correlation of −0.0104. [Mathematical conditions](reports/research/fund_recovery/THEORY.md)
+
 **[What prices reveal near a merger](reports/research/settlement/RESULTS.md)** · Among 38 index exits, our price rule and ordinary correlation each ranked all seven eligible stock deals first. In the six cases with longer histories, both found six near closing and only one when the window moved a year earlier. All seven deals had already been announced by the final window.
 
 **[Testing repeated portfolio patterns on 2022 filings](reports/research/distinct/RESULTS.md)** · In 20 checks, filtering managers with nearly proportional other holdings recovered all 10 eligible stock transfers. The unfiltered rule found nine and the strongest correlation comparison seven. Limiting each security to one guess erased the one-hit advantage over unfiltered counts. [Zero-correlation example and limits](reports/research/distinct/THEORY.md)

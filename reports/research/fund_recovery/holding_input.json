@@ -1,0 +1,6 @@
+{
+  "file": "holdings5.parquet",
+  "url": "https://huggingface.co/datasets/trader298/sec-nport/resolve/a9ace4083d364415e6e558c3514d9e6aa3519519/FUND_REPORTED_HOLDING/year=2025/quarter=1/data.parquet",
+  "sha256": "38faf2eed8f74a55d172f1a225c7f9587c6a7f7f4075a50100f34a32c4120c1f",
+  "size": 240938308
+}

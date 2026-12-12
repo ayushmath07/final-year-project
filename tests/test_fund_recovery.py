@@ -63,3 +63,32 @@ def test_projection_and_quadratic_reference():
         fit(np.eye(3),np.array([1.,2.,np.nan]))
     with pytest.raises(ValueError):
         bound(np.eye(3),v,0,np.ones(3)*2,0.)
+
+
+def test_full_historical_price_proofs_and_review_budgets():
+    import pandas as pd
+    from experiments.fund_evidence import evaluate, OUT
+    from experiments.fund_audit import matched, diagnostic
+    from experiments.fund_verify import verify
+    _,certificates = verify()
+    assert certificates.active.sum()==1864
+    primary = evaluate()
+    extended = evaluate(pd.read_csv(OUT/"additional.csv"))
+    for tables,prefix in [(primary,""),(extended,"extended_")]:
+        for name in ("results","coverage","sensitivity"):
+            expected = pd.read_csv(OUT/(prefix+name+".csv"))
+            pd.testing.assert_frame_equal(expected,tables[name],check_dtype=False)
+        assert len(tables["audit"])==16081
+        assert tables["results"].slots.eq(10).all()
+    assert primary["coverage"].targets.sum()==328
+    audit = primary["audit"]
+    att = audit[(audit.fund=="XLC") & (audit.ticker=="T")].iloc[0]
+    assert (att.filed_rank,att.floor_rank,att.pearson_rank)==(5,6,478)
+    actual = matched(audit)
+    assert actual.groupby(["bp","fund"]).slots.nunique().eq(1).all()
+    checks, examples = diagnostic(audit)
+    assert checks.forced.sum()==checks.top_ten.sum()==8
+    assert len(examples)==328
+    for name,table in (("matched",actual),("end_weights",checks),("cancellation",examples)):
+        stored = pd.read_csv(OUT/(name+".csv"),keep_default_na=False)
+        pd.testing.assert_frame_equal(stored,table,check_dtype=False)
