@@ -1,0 +1,20 @@
+[
+  {
+    "file": "wikipedia.csv",
+    "url": "https://raw.githubusercontent.com/riazarbi/sp500-scraper/ea45780d708ad279629ce2f9dd20cb86e7ba6505/wikipedia/sp500/csv/20240628.csv",
+    "sha256": "118e2de23c6c55711b74ce2f0f222043b39ac3e280aec49a2f91b7aac79025ff",
+    "size": 64799
+  },
+  {
+    "file": "ishares.csv",
+    "url": "https://raw.githubusercontent.com/riazarbi/sp500-scraper/ea45780d708ad279629ce2f9dd20cb86e7ba6505/ishares/sp500/csv/20240628.csv",
+    "sha256": "40771b261fc078b222242705cbca0ce4f9ce83bb6f7a8e27e0862dfa425e2772",
+    "size": 101719
+  },
+  {
+    "file": "tidyquant.csv",
+    "url": "https://raw.githubusercontent.com/riazarbi/sp500-scraper/ea45780d708ad279629ce2f9dd20cb86e7ba6505/tidyquant/sp500/csv/20240628.csv",
+    "sha256": "d67cd0e2cb041b738ab74641cacd8439d6a7a231b32723606a5f9e5e30f8cfc1",
+    "size": 44760
+  }
+]
