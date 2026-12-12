@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[What if we rule out known pairs?](reports/research/flow_novel/README.md)** · Of 223 later subcontract matches, 219 had already appeared in that input year's sample. After removing every input-year pair and reranking, the same screen found 13 matches in 500 checks. Activity alone found 16. A separate benchmark with access to prior partner lists found 37.
+
 **[Masked daily awards and later subcontracts](reports/research/contract_flows/README.md)** · At 250 checks in each of two historical holdouts, a correlation-free recurrence screen found 223 future matches versus two for ordinary Pearson and 192 for log Pearson requiring five shared dates. At the primary 100 per cohort the counts were 115, zero and 120 respectively. Sparse single-day ties explain much of the difference. Most hits were recurring pairs. The price-only version underperformed.
 
 **[When every pair is independent](reports/research/state_paths/README.md)** · [Proof and optimal review budget](reports/research/state_paths/THEORY.md). A joint decoder identified every planted link in 20 balanced trials with 249 sources. Its exact assumptions failed in all 18 historical panel checks. In the later supplier award test a categorical likelihood rule found three documented links in 50 reviews versus six for raw Pearson. No tenfold business-link improvement was demonstrated.

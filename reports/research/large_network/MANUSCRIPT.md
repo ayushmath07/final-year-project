@@ -202,6 +202,12 @@ Activity in 2021 and subsequent first-half 2022 evidence provided development da
 
 Single shared days produce perfect Pearson ties. At 250 per cohort, uniform tie-breaking gives 2.55 expected pooled hits. Requiring five shared dates and using log amounts gives 192 hits at this budget and 120 at the primary budget, exceeding the proposed 115. Thus the tenfold finding is specific to the conventional baseline on sparse activity. A separate price transfer experiment mapped 51 issuer-level pairs among 13 prime contractors using a historical crosswalk. Ten reviews per prime found ten pairs from repeated extreme price moves, 25 from raw Pearson and 32 from market-adjusted Pearson. The [study report](../contract_flows/README.md) includes protocols, per-pair records, tie diagnostics, exposure restrictions and group resampling. These results support masked relationship reconstruction from operating data while leaving a tenfold advantage from prices unverified.
 
+### Separating recurrence from first observation
+
+After seeing the contract results, we excluded all input-year prime–vendor edges before ranking, retaining 4,650,125 and 4,788,998 candidates. The exclusions require a history lookup for all methods. Only 943 and 1,090 eligible pairs appeared in the respective subsequent six-month samples. At 100 checks per cohort the repeat score identified five in total, the active-day product six and five-date log Pearson two. At 250 per cohort these counts became 13, 16 and three. Raw Pearson found zero at both budgets across all cutoff ties. A finite relative gain over zero cannot be estimated.
+
+Giving the scorer access to historical adjacency A changes the information set. Counting length-three walks via A Aᵀ A recovered 24 at 100 per cohort and 37 at 250 (35–41 under alternative cutoff ties). The latter exceeds historical degree product at 26. These are retrospective, overlapping-data diagnostics. First appearance in a finite sampled window cannot date the creation of an economic link. See the [opportunity sets, reviewed pairs and tie bounds](../flow_novel/README.md).
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

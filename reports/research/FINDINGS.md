@@ -4,6 +4,14 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We observed a tenfold difference in one real comparison using share counts. A general tenfold advantage remains unproven.**
 
+## Can we find a business partner we haven't seen before?
+
+We hid the partners' names and pairings in US subcontract records and looked for repeated matches in daily spending totals. The method found **223 later matches in 500 checks**, versus two for ordinary correlation and 192 for correlation on logged amounts with at least five shared dates. At the smaller, primary budget the stronger correlation rule won 120 to 115. [Original test](contract_flows/README.md)
+
+**219 of those 223 matches had already appeared in the input year.** We then removed every previously recorded pair and filled all 500 slots again. The same method found 13 matches. Simply picking the most active firms found 16. With access to past partner lists, counting indirect connections found 37. A pair missing from one year's sample could still have worked together before. [Follow-up and evidence](flow_novel/README.md)
+
+Using stock prices alone on a smaller group, our shock method found ten documented pairs in 130 checks. Ordinary correlation found 25 and market-adjusted correlation found 32. [Price comparison](contract_flows/STOCK.md)
+
 ## What happened when we could investigate only 20 pairs?
 
 We hid the names in two sets of SEC filings and ranked 236,794 possible pairs. The simple rule counted how often investors gained shares in one company in proportion to their holdings in another. With ten checks per period, it found **10 verified transfers versus one for ordinary correlation**. The strongest logarithmic correlation comparison found six. Our new probability-based method also found six.
