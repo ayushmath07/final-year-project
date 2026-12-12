@@ -1,0 +1,14 @@
+[
+  {
+    "file": "holdings2025q4.parquet",
+    "url": "https://huggingface.co/datasets/trader298/sec-nport/resolve/a9ace4083d364415e6e558c3514d9e6aa3519519/FUND_REPORTED_HOLDING/year=2025/quarter=4/data.parquet",
+    "sha256": "b43245dfc257a5761ab473960e11c3ae41d22e4db183a7a44c2719f09e868580",
+    "size": 215519046
+  },
+  {
+    "file": "identifiers2025q4.parquet",
+    "url": "https://huggingface.co/datasets/trader298/sec-nport/resolve/a9ace4083d364415e6e558c3514d9e6aa3519519/IDENTIFIERS/year=2025/quarter=4/data.parquet",
+    "sha256": "b4a89b4ba2627fd2443d8ce65b3ca54d8da455638e188128fac552fb108928ac",
+    "size": 62603423
+  }
+]

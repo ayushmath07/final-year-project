@@ -6,8 +6,8 @@ import duckdb
 import numpy as np
 import pandas as pd
 
-from experiments.partition_inputs import CACHE, ENDPOINT, OUT, digest, fetch, metadata
-from experiments.partition_rank import METHODS
+from experiments.partition_inputs import CACHE, ENDPOINT, OUT, fetch, metadata
+from experiments.partition_rank import METHODS, lock_digest
 from experiments.witness_evidence import tie_range
 
 
@@ -18,7 +18,7 @@ def locked():
     if not required.issubset(lock["files"]):
         raise ValueError("Incomplete prediction lock")
     for name, sha in lock["files"].items():
-        if digest(OUT/name) != sha:
+        if lock_digest(OUT/name) != sha:
             raise ValueError("Frozen input changed: "+name)
     funds = pd.read_csv(OUT/"funds.csv", dtype=str)
     stocks = pd.read_csv(OUT/"issuers.csv")

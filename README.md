@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[Reconstructing 22 sector funds together](reports/research/partition/RESULTS.md)** · We locked 10,802 predictions before downloading positions. Ten checks per fund found 159 large holdings versus 48 for ordinary correlation and 117 for correlation with the same fund rules. One check per fund identified the largest covered holding 19 times versus one and ten respectively. Public sector labels with fund rules also found 19. [Proofs and limits](reports/research/partition/THEORY.md)
+
 **[Recovering fund holdings from prices](reports/research/fund_recovery/RESULTS.md)** · In 330 checks, a price-based lower bound on required holdings found 202 large positions, compared with 87 for correlation and 212 for least squares. AT&T ranked sixth in XLC despite a correlation of −0.0104. [Mathematical conditions](reports/research/fund_recovery/THEORY.md)
 
 **[What prices reveal near a merger](reports/research/settlement/RESULTS.md)** · Among 38 index exits, our price rule and ordinary correlation each ranked all seven eligible stock deals first. In the six cases with longer histories, both found six near closing and only one when the window moved a year earlier. All seven deals had already been announced by the final window.

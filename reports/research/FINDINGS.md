@@ -1,8 +1,16 @@
 # What can stock prices tell us about business relationships?
 
-**Phase B findings · 12 December 2026**
+**Phase B findings · 13 December 2026**
 
-Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We observed a tenfold difference in one real comparison using share counts. A general tenfold advantage remains unproven.**
+Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have seen gains above tenfold in specific tests of share transfers, contract activity and fund holdings. A general tenfold advantage for hidden business links remains unproven.**
+
+## What changes when we know how a fund invests?
+
+Imagine putting the same amount of money into each stock. Over time, the fastest-growing stocks become the largest holdings. We used that rule to work backwards from the prices of eleven funds and 491 companies. We then used the inferred groups to analyze eleven more funds from another provider. We [saved all predictions](https://github.com/ayushmath07/final-year-project/commit/4d43340) before downloading the October 2025 holdings.
+
+With ten guesses per fund, **we identified 159 of 220 large positions**, compared with 48 for ordinary correlation. Giving correlation the same fund rules raised its score to 117. Using the companies' public sector labels and the fund rules found 208. The new approach helps most when those labels are hidden.
+
+With only one guess per fund we found the largest holding among the companies we could check **19 times out of 22**. Ordinary correlation found one, correlation with the fund rules found ten and public sector information with the rules found 19. The 19-fold difference depends on one comparison. These funds share many companies. A fund holding shares is a different relationship from a company buying goods from another. [All results and an example with almost zero correlation](partition/RESULTS.md)
 
 ## Can a fund own a lot of a stock without moving like it?
 

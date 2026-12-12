@@ -65,6 +65,32 @@ def objective(tensor,assignment):
     return float(np.abs(residual).sum()/t)
 
 
+def assignment_bounds(tensor,z,reference,tol=1e-7):
+    """Bound alternatives no worse than the reference, without trusting the optimizer.
+
+    Returns the signed dual value, an outer set of possible labels per stock,
+    and an upper bound on the Hamming distance to the supplied assignment.
+    """
+    k,n,t = tensor.shape
+    z = np.asarray(z)
+    ref = np.asarray(reference)
+    if (z.shape!=(k,t) or not np.isfinite(z).all() or np.max(abs(z))>1 or
+            not np.isfinite(tensor).all() or ref.shape!=(n,) or
+            ref.dtype.kind not in "iu" or (ref<0).any() or (ref>=k).any() or
+            not np.isfinite(tol) or tol<0):
+        raise ValueError("Invalid witness, assignment or tolerance")
+    prices = np.einsum("kit,kt->ki",tensor,z)/t
+    lower = prices.min(0).sum()
+    reduced = prices-prices.min(0)
+    budget = objective(tensor,ref)-lower+tol
+    possible = reduced<=budget
+    if not possible[ref,np.arange(n)].all():
+        raise ArithmeticError("Feasible assignment excluded")
+    reduced[ref,np.arange(n)] = np.inf
+    cumulative = np.sort(reduced.min(0)).cumsum()
+    return float(lower),possible,int((cumulative<=budget).sum())
+
+
 def descend(tensor,initial,rng,sweeps=50):
     k,n,t = tensor.shape
     choices = initial.copy()

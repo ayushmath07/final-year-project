@@ -1,4 +1,5 @@
 """Freeze joint price-only assignments and matched structural controls."""
+import hashlib
 import json
 import numpy as np
 import pandas as pd
@@ -10,6 +11,16 @@ from src.fund_recovery import fit
 
 METHODS = ("joint","soft_mode","pearson_group","floor","gap","lad","least_squares",
            "pearson","adjusted","spearman","size","drift","sector_size","sector_rule")
+
+
+def lock_digest(path):
+    """Restore the original Windows lock's line endings after Git text checkout."""
+    if path.suffix not in (".csv",".json"):
+        return digest(path)
+    content = path.read_bytes().replace(b"\r\n",b"\n")
+    if path.suffix==".json":
+        content = content.replace(b"\n",b"\r\n")
+    return hashlib.sha256(content).hexdigest()
 
 
 def tensor(paths,invesco,tickers):
@@ -67,7 +78,7 @@ def freeze():
                 compression={"method":"gzip","mtime":0})
     files = ("inputs.json","paths.csv.gz","funds.csv","issuers.csv","witness.npy",
              "controls.csv.gz","proofs.npz","search.json","ranks.csv.gz")
-    lock = dict(pairs=len(data),files={s:digest(OUT/s) for s in files})
+    lock = dict(pairs=len(data),files={s:lock_digest(OUT/s) for s in files})
     (OUT/"freeze.json").write_text(json.dumps(lock,indent=2)+"\n")
     print("Frozen",len(data),"pairs.",report["lower"],report["upper"])
 
