@@ -1,0 +1,14 @@
+origin,year,candidate,name,source
+INTC,2022,AMAT,Applied Materials,0
+INTC,2022,LRCX,Lam Research,0
+INTC,2022,KEYS,Keysight Technologies,0
+INTC,2022,SNPS,Synopsys,0
+LDOS,2022,CSCO,Cisco,1
+LDOS,2022,NOW,ServiceNow,1
+GM,2021,ADBE,Adobe,3
+GM,2021,NUE,Nucor,3
+GM,2021,CSCO,Cisco Systems,3
+GM,2021,WRK,WestRock,3
+GM,2021,ETN,Eaton Corporation,3
+GM,2021,FDX,FedEx Corporation,3
+TXN,2021,KEYS,Keysight Technologies,4
