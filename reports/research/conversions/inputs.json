@@ -1,0 +1,26 @@
+[
+  {
+    "file": "20251231_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/01dec2025-28feb2026.parquet",
+    "size": 139451,
+    "sha256": "b8ada35578297a7057f724a4d18361442ff505e8b6594424293e1025a171b5a6"
+  },
+  {
+    "file": "20251231_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/01dec2025-28feb2026.parquet",
+    "size": 65037244,
+    "sha256": "438b984c7b00ffc03117d95d272a4bcbf635f5e7cdba37006e1fd187b9bcf195"
+  },
+  {
+    "file": "20260331_submission.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/submission/01mar2026-31may2026.parquet",
+    "size": 144775,
+    "sha256": "489faeecaf04c3d075ff5fb169ae07dd9e7124d9403dfcb069d45468af07e30f"
+  },
+  {
+    "file": "20260331_infotable.parquet",
+    "url": "https://huggingface.co/datasets/syncster-data/economic-data/resolve/main/sec/form13f/infotable/01mar2026-31may2026.parquet",
+    "size": 70277022,
+    "sha256": "65c133e5f3b40d88697c9860cd60fb97cee51dcfd918fd37163fe8726168f84a"
+  }
+]
