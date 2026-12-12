@@ -12,6 +12,8 @@ A [twelve-company discovery pilot](reports/research/discovery_pilot/RESULTS.md) 
 
 The [federal subcontract holdout](reports/research/distribution_recovery/SUBAWARD_COHORT.md) independently documented 32 covered relationships while screening 494 companies. Pearson recovered ten. The nonlinear distribution and volatility methods recovered one and two. A [formal result](reports/research/distribution_recovery/IDENTIFICATION.md) describes when return data alone leave the underlying network unidentified.
 
+A [mathematical limit on reweighting](reports/research/distribution_recovery/SUBAWARD_COHORT.md#how-far-could-combining-the-two-nonlinear-scores-go) shows why the two nonlinear scores fell short. For 27 of the 32 documented ties, at least ten other candidates scored higher on both measures. Any ranking that always puts those candidates first can find at most five ties at the same budget.
+
 A physical fuel-delivery benchmark shows that replacement supply can mask a documented link in aggregate outcomes. It evaluates 22 held-out mine production collapses with 42 covered mine–plant link instances. [Fuel-network results](reports/research/fuel_network/RESULTS.md)
 
 A [public outage study](reports/research/infrastructure_clocks/RESULTS.md) tested whether stock losses after two news dates could identify customers of Freeport LNG or downstream exposure to Lila Canyon. All three documented parents missed the top ten. Even the best rule that always favors larger losses on each date could place them only at ranks 96, 187 and 325 respectively.

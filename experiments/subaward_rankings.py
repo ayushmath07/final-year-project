@@ -72,7 +72,7 @@ def predictive_scale(train, test):
     return np.divide(gain, 2*total, out=np.full_like(gain, np.nan), where=valid)
 
 
-def rank(year):
+def score_matrices(year):
     prior, full, left, right = panels(year)
     candidates = full.columns.to_numpy()
     p, f, a, b = [frame.to_numpy() for frame in (prior, full, left, right)]
@@ -85,6 +85,11 @@ def rank(year):
         "pearson_lag": pearson(np.concatenate([a[:-1], b[:-1]]), np.concatenate([a[1:], b[1:]])),
         "pearson_full": pearson(f, f),
     }
+    return candidates, methods, len(full)
+
+
+def rank(year):
+    candidates, methods, sessions = score_matrices(year)
     DEST.mkdir(parents=True, exist_ok=True)
     rows = []
     for method, scores in methods.items():
@@ -98,7 +103,7 @@ def rank(year):
     output = DEST / f"rankings_{year}.csv"
     frame.to_csv(output, index=False, float_format="%.12g", lineterminator="\n")
     manifest = {"year": year, "origins": len(candidates), "candidates_per_origin": len(candidates)-1,
-                "sessions": len(full), "budget": K, "rows": len(frame),
+                "sessions": sessions, "budget": K, "rows": len(frame),
                 "prices_sha256": digest(DATA / "prices.parquet"),
                 "membership_sha256": digest(DATA / "membership_intervals.parquet"),
                 "rankings_sha256": digest(output)}

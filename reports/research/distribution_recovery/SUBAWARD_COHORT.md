@@ -36,6 +36,23 @@ The holdout distribution score recovered RTX–Howmet Aerospace at rank six. Ful
 
 The oracle ceilings were 27 and 32 hits, equivalent to 2.45× and 3.20× the full-window benchmark. Among first-seen holdout pairs, the ceiling was 13 hits, or 4.33× Pearson's three. Covered records can establish commercial relationships present in the files. Unresolved actions, private awards and links outside this roster leave the full market network partially observed. Full-window correlation had better documented recovery in both samples. The nonlinear scores depend on changes in candidate return distributions after origin movements, and the documented subcontract link can exist without a detectable next-session response. [Development results](subawards/results_2024.csv) · [Holdout results](subawards/results_2025.csv)
 
+### How far could combining the two nonlinear scores go?
+
+We returned to the frozen data after evaluation to ask whether a poor choice of weights explained the result. Give an oracle the true labels and let it choose a separate ordering for each origin. Impose only one ordering rule. Whenever a candidate scores higher on both the distribution and volatility measures, it must precede the weaker candidate. Every positively weighted sum of the two scores satisfies this rule.
+
+| Period | Documented pairs | Best possible hits under this rule | Observed Pearson hits |
+|---|---:|---:|---:|
+| 2024 development | 27 | 1 | 11 |
+| 2025 holdout | 32 | 5 | 10 |
+
+In 2025, 27 of 32 verified pairs had at least ten competitors that beat them by more than 0.000000001 on **both** scores. None can enter a ten-name list under the rule, even with favorable tie breaking. For example, 21 candidates beat Boeing on both scores for RTX. The five feasible pairs were GE–Howmet, Huntington Ingalls–Honeywell, Lockheed Martin–RTX, Northrop Grumman–RTX and RTX–Howmet. Each has a different origin and at most eight compulsory predecessors, even under the stricter rule that an improvement on one score with equality on the other also takes precedence. Thus five is attainable with knowledge of the answers. The same reasoning leaves only Lockheed Martin–Boeing in 2024. These are upper limits on documented recovery. An actual algorithm has to choose without the answers.
+
+For the general calculation form a set for each verified candidate containing itself and every candidate scoring at least as high on both measures and strictly higher on at least one. A collection of verified candidates fits exactly when the union of these sets costs at most ten slots. Every competitor in that union must appear. Conversely, the union contains all its own compulsory predecessors, so a consistent order can list the union first. We checked all subsets of feasible verified candidates within each origin. The separate count of competitors strictly better on both dimensions confirms the same ceilings here under the weaker rule. [Proof and sensitivity](../infrastructure_clocks/RESULTS.md) · [All verified ranks and competitor counts](subawards/pair_limits.csv) · [Per-origin bounds](subawards/origin_limits.csv)
+
+This retrospective bound closes off reweighting these two fixed measures under the rule on these data. A new feature or a model in which stronger scores sometimes count against a link could change the result. There is no claim about all nonlinear algorithms, undisclosed relationships or other markets.
+
+We recomputed the original scores without changing their definitions. We retained the full candidate panels for every origin with a covered pair and matched both top-ten orders and scores to the original freeze. Origins without documented pairs contribute zero to the bound regardless of ranking. Run `python -m experiments.subaward_limits` offline against the archived [2024](subawards/limit_features_2024.csv.gz) and [2025](subawards/limit_features_2025.csv.gz) panels. Append `--rebuild` to regenerate the panels from the original price and membership snapshots after checking their hashes.
+
 ### Why the volatility score measures a different signal
 
 Let $v_g=E[Y^2\mid g]$ for an observed high- or low-magnitude source group $g$, and $w_g=P(g)$ conditional on group inclusion. For a positive variance forecast $s$, the expected zero-mean Gaussian log score is $-\tfrac12(\log(2\pi s)+E[Y^2]/s)$. It is maximized at the second moment, even if the returns are non-Gaussian. With $\bar v=\sum_g w_g v_g$, the population improvement of two forecasts over one is
