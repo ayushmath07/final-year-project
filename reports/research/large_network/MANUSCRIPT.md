@@ -112,6 +112,12 @@ Shock response alone ranked Oracle first for Paramount Skydance, whose filing re
 
 The five-name Huawei follow-up verified three previously unlabeled suppliers. Prior semiconductor affinity selected all three. The initial policy response selected one of the three and two unresolved firms with contemporaneous company-specific news. [Follow-up evidence](huawei_policy_audit.csv)
 
+### Event weighting at market scale
+
+A [controlled experiment and bound](../award_var/README.md) isolate when event weighting loses information. With 50 new simulations of localized propagation, using the true event calendar raised directed average precision from .622 to .944. Adding 100 unrelated calendars to the event detector while holding prices and graphs fixed reduced the gain to .007 (paired 95% bootstrap interval −.002 to .015). With 500 calendars every response day was flagged in every run, making the normalized objective identical to uniform weighting.
+
+Across six annual panels of 494–500 stocks, a two-session window after any absolute market residual of at least two sample standard deviations covered 1,487 of 1,492 response days. In ten previously studied buyer-years, uniform and pooled group VAR each recovered one documented supplier award in 100 slots. Buyer-only weights recovered zero and shifted buyer weights recovered one. The three-state mixture recovered five and raw Pearson seven, both spanning the same four distinct buyer–supplier pairs. The lag models exclude contemporaneous response, so the controlled weighting contrast is within the VAR family. These retrospective results narrow H3 to settings where the event calendar remains informative.
+
 ### Nonlinear distribution responses
 
 A separate experiment measured next-session changes in a candidate's return distribution conditional on large or small origin moves, using replication across two chronological blocks. In 280-firm simulations, the score recovered 145.45 out of 240 planted links at 504 evaluation sessions and 238.00 at 2,016 sessions. Pearson at the true lag recovered 22.35 and 20.65 at the same review budget. The 11.53× long-panel gain applies to a scale-response mechanism with zero population linear correlation. Across the archived H2 2025 and FY2026 real-company cohorts, the score recovered one and zero documented ties, compared with 15 and five for full-window Pearson. The covered labels cap the maximum observable gain in those cohorts at 5.07× and 6.60×. [Design and results](../distribution_recovery/RESULTS.md)
@@ -257,6 +263,16 @@ For an absent buyer–vendor pair, let P count three-edge routes between the end
 At 100 checks per period the rule found three and two pairs. Daily Pearson found zero across all cutoff ties, giving an undefined ratio. Pearson similarities between historical buyer neighborhoods found two in total, inverse-degree routes eight and shared-award votes nine. Four of five proposed matches involved an input-year name already associated with the partner under another registration. At 500 checks per period the proposed and inverse-degree counts were 33 and 34.
 
 In an exploratory analysis, registration IDs sharing an input-year name after case and punctuation normalization were linked transitively across roles. We removed previously linked group pairs. For fixed reporting groups, counting projected routes that join on exact IDs gives a sharp lower bound on distinct intermediate group pairs. Merging first gives a sharp upper bound. Of 58,126 pairs with an exact route, 194 appeared later. Of 124,898 with routes requiring an ID switch, 84 appeared later. The lower and upper rules found 42 and 30 in 1,000 checks, but ten and eleven in 200. The identity proxy and new rule require external validation. [Proof, audit and controls](../partner_prediction/RESULTS.md)
+
+### Previously unobserved pairs in procurement graphs
+
+We used historical partnership networks to test whether indirect paths help recover pairs absent from the previous six months. All rankings used the same first-half graph and eligibility rules. The learned comparisons used earlier years for fitting. With 250 checks per year, the previously selected binary screen recovered 27 and 46 pairs in second-half 2020 and 2022. Pooled counts were 73 for the primary method, 26 for ordinary three-step paths, 38 for normalized L3, 58 for a trained model and 74 for a two-sided variant. The primary advantage over the trained model was uncertain under buyer resampling (15 additional hits, percentile range −5 to +45).
+
+Of 73 confirmations, 41 had been observed before the first-half input in records since 2019. Removing all those older pairs from eligibility and refilling each list yielded 36 primary hits against 10 for three-step paths and 41 for a matching variant. These retrospective results support ranking some missing relationships from the network itself. They do not establish first-ever contracts, universal superiority or recovery from stock prices. [Protocol, coded rankings and validation](../partner_holdout/README.md)
+
+### Fixed three-year exclusion
+
+A subsequent [preregistered ranking test](../partner_windows/README.md) excluded every sampled partnership from July 2023 through June 2026. The next quarter contained 294 verified pairs among 1,654,265 eligible. In 250 checks, the development-selected turnover screen found 11 versus 11 for the previous binary method, 12 for each matching variant, 8 for a static learner and 6 for a temporal learner. Removing earlier relationships observed since January 2019 and refilling the lists reduced turnover recovery to nine. These results do not establish a gain from timing over the best network comparator. The comparison concerns operating records and does not demonstrate recovery from prices.
 
 ## 5 Evaluation of the six hypotheses
 

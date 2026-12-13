@@ -6,6 +6,12 @@ A research project that tests whether stock-price reactions to company-specific 
 
 **[Finding partners absent from a year of contracts](reports/research/partner_prediction/RESULTS.md)** · Among 3.37 million possible pairs, our rule found five later matches in 200 checks. Daily correlation found zero and shared-award votes found nine. Four of the five matches involved familiar company names under different IDs. [Why merging registrations can invent paths](reports/research/partner_prediction/THEORY.md)
 
+**[Testing the event calendar](reports/research/award_var/README.md)** · A shock somewhere in the market triggered extra weight on 1,487 of 1,492 days. At ten checks per buyer-year the market-wide and uniform lag models each retrieved one documented award, the three-state mixture five and raw Pearson seven.
+
+**[Three-year exclusion test](reports/research/partner_windows/README.md)** · In Q3 2026 the new ranking found 11 documented partners in 250 checks. The earlier binary screen found 11 and both matching variants found 12. Excluding every older sampled relationship back to 2019 and refilling the lists reduced the counts to 9, 9 and 10.
+
+**[Previously unobserved business pairs](reports/research/partner_holdout/README.md)** · In two second-half holdouts, the primary screen found 73 later subawards in 500 checks versus 26 for plain paths, 58 for a trained control and 74 for another variant. Removing older sampled relationships and refilling the lists reduced the primary count to 36. [Indian price check](reports/research/contract_validation/INDIA.md)
+
 **[Reconstructing 22 sector funds together](reports/research/partition/RESULTS.md)** · We locked 10,802 predictions before downloading positions. Ten checks per fund found 159 large holdings versus 48 for ordinary correlation and 117 for correlation with the same fund rules. One check per fund identified the largest covered holding 19 times versus one and ten respectively. Public sector labels with fund rules also found 19. [Proofs and limits](reports/research/partition/THEORY.md)
 
 **[Recovering fund holdings from prices](reports/research/fund_recovery/RESULTS.md)** · In 330 checks, a price-based lower bound on required holdings found 202 large positions, compared with 87 for correlation and 212 for least squares. AT&T ranked sixth in XLC despite a correlation of −0.0104. [Mathematical conditions](reports/research/fund_recovery/THEORY.md)
