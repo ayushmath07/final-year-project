@@ -8,6 +8,8 @@
 
 ## How the test works
 
+The [cross-branch evaluation](TRANSFER.md) applies the same rule to three additional coded networks. It also documents which historical periods the two studies share.
+
 The [earlier experiment](../contract_flows/README.md) found 223 later subcontracts in 500 checks. Of those, 219 were already visible in the activity year when the hidden partners were revealed. The [first analysis of pairs absent from that year](../flow_novel/README.md) highlighted simple three-step paths as a stronger comparison. We used the existing 2021, 2023 and 2025 panels to develop a new rule and tested it on two different historical periods.
 
 For a buyer and vendor with no sampled contract together, look for another buyer that used both a supplier of the original buyer and the candidate vendor. This provides a three-step route. Count these routes and the pairs of routes that have **no intermediate buyer or vendor in common**. Two disjoint routes mean a connection survives the loss of any one intermediary within this graph. Give a modest preference to firms with more active partners. The score uses only a binary historical graph. The [derivation](THEORY.md) covers the counting identity, the exact failure condition, a zero-correlation example and the limits of predicting future edges. No evidence establishes that a three-step route causes a contract.

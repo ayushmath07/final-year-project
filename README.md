@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[Comparing both research branches on the same contracts](reports/research/partner_prediction/TRANSFER.md)** · In 500 checks the published binary rule found 73 business partners and the open route rule found 65. Correlation between buyer profiles found six. Comparing supplier profiles instead raised that count to 16. The advantage depends on the baseline and did not repeat at tenfold in the 2026 panel.
+
 **[Finding partners absent from a year of contracts](reports/research/partner_prediction/RESULTS.md)** · Among 3.37 million possible pairs, our rule found five later matches in 200 checks. Daily correlation found zero and shared-award votes found nine. Four of the five matches involved familiar company names under different IDs. [Why merging registrations can invent paths](reports/research/partner_prediction/THEORY.md)
 
 **[Testing the event calendar](reports/research/award_var/README.md)** · A shock somewhere in the market triggered extra weight on 1,487 of 1,492 days. At ten checks per buyer-year the market-wide and uniform lag models each retrieved one documented award, the three-state mixture five and raw Pearson seven.

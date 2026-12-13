@@ -274,6 +274,12 @@ Of 73 confirmations, 41 had been observed before the first-half input in records
 
 A subsequent [preregistered ranking test](../partner_windows/README.md) excluded every sampled partnership from July 2023 through June 2026. The next quarter contained 294 verified pairs among 1,654,265 eligible. In 250 checks, the development-selected turnover screen found 11 versus 11 for the previous binary method, 12 for each matching variant, 8 for a static learner and 6 for a temporal learner. Removing earlier relationships observed since January 2019 and refilling the lists reduced turnover recovery to nine. These results do not establish a gain from timing over the best network comparator. The comparison concerns operating records and does not demonstrate recovery from prices.
 
+### Comparison on common coded networks
+
+After combining the two research branches we reran the public route rule on the published coded graphs. With 250 checks per year it recovered 18 and 47 second-half partners in 2020 and 2022. Summing absolute Pearson similarities of buyer incidence profiles over prior buyers of each candidate vendor recovered three in each cohort. The pooled 65/6 ratio of 10.83 is sensitive to the direction of comparison. Summing similarities of vendor profiles over the buyer's historical vendors yielded 16, reducing the ratio to 4.06. The largest possible ratio against that comparison across cutoff ties is 65/9. The previously published binary rule found 73. In Q3 2026, with the longer exclusion, the open rule recovered six versus three for the buyer-profile comparison and eleven for the binary rule. These are post hoc comparisons of neighborhood methods on historical contract graphs. They do not demonstrate a tenfold advantage over conventional stock-return correlation.
+
+We recounted the 92,000 published ranking slots across the two half-year tests and Q3 study. Unpublished scoring implementations and original name mappings prevent full independent regeneration of the private methods. The separate 2019 input studies share an outcome period. All ten cited confirmations in the collaborator's test matched our downloaded records on both IDs, date, award and subaward. Five also appeared in our first 250. We treat these as overlapping evidence. [Comparisons, tie intervals and reproduction](../partner_prediction/TRANSFER.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

@@ -4,6 +4,12 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have seen gains above tenfold in specific tests of share transfers, contract activity and fund holdings. A general tenfold advantage for hidden business links remains unproven.**
 
+## What did the combined research show?
+
+In the [same two contract networks](partner_prediction/TRANSFER.md), the earlier binary rule found **73 later partners in 500 checks**. The open route method found 65. Comparing buyers by their past suppliers found six, while comparing suppliers by their past buyers found 16. That changes the apparent gain from 10.8× to 4.1×. The published history check found that 41 of the 73 had appeared before the six-month input window. In a [separate 2026 test](partner_windows/README.md) with three years of prior partners excluded, the published binary and timing methods each found 11 in 250 checks, while the open route rule found six. The public lists support recounting the results. Some ranking code remains private.
+
+The [market-wide shock test](award_var/README.md) explains why extra emphasis on big price moves can fail. Somewhere among roughly 500 stocks, a big move occurred recently enough to flag **1,487 of 1,492 days**. Treating almost every day as special gave little useful separation. In 100 checks, the weighted and unweighted lag models each found one documented connection and ordinary price correlation found seven.
+
 ## Can we find a customer or supplier missing from last year's records?
 
 We removed every pair already recorded in each input year. We then looked for indirect routes through other buyers and vendors. Across two [historical tests](partner_prediction/RESULTS.md), we found **five later matches in 200 checks**. Ordinary correlation on daily spending totals found none. Counting suppliers that worked on the same awards found nine.

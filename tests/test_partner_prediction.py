@@ -121,3 +121,21 @@ def test_group_checks_exclude_past_edges_and_match_original_ids():
             table = summary[summary.year.eq(year)&summary.method.eq(method)]
             for row in table.itertuples():
                 assert g.loc[g["rank"]<=row.k,"hit"].sum()==row.hits
+
+
+def test_three_coded_networks_and_shared_2019_evidence():
+    from experiments.partner_transfer import evaluate as transfer, overlap
+    assert overlap().route_rank_top250.count()==5
+    for year,hits in [(2020,[18,3,10]),(2022,[47,3,6]),(2026,[6,3,1])]:
+        rows,checks = transfer(year)
+        assert not checks.duplicated(["method","buyer","vendor"]).any()
+        main = rows[rows.k.eq(250)].set_index("method")
+        assert main.loc[["bridge","buyer_pearson","vendor_pearson"],"hits"].tolist()==hits
+
+
+def test_vendor_correlation_control_uses_the_right_axis():
+    from experiments.partner_transfer import vendor_pearson
+    from scipy.sparse import csr_matrix
+    graph = np.array([[1.,1.,0.,0.],[0.,0.,1.,1.],[1.,0.,1.,0.]])
+    expected = graph@np.abs(np.corrcoef(graph.T))
+    np.testing.assert_allclose(vendor_pearson(csr_matrix(graph)),expected,atol=1e-12)
