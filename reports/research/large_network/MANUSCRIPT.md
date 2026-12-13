@@ -112,6 +112,12 @@ Shock response alone ranked Oracle first for Paramount Skydance, whose filing re
 
 The five-name Huawei follow-up verified three previously unlabeled suppliers. Prior semiconductor affinity selected all three. The initial policy response selected one of the three and two unresolved firms with contemporaneous company-specific news. [Follow-up evidence](huawei_policy_audit.csv)
 
+### Event weighting at market scale
+
+A [controlled experiment and bound](../award_var/README.md) isolate when event weighting loses information. With 50 new simulations of localized propagation, using the true event calendar raised directed average precision from .622 to .944. Adding 100 unrelated calendars to the event detector while holding prices and graphs fixed reduced the gain to .007 (paired 95% bootstrap interval −.002 to .015). With 500 calendars every response day was flagged in every run, making the normalized objective identical to uniform weighting.
+
+Across six annual panels of 494–500 stocks, a two-session window after any absolute market residual of at least two sample standard deviations covered 1,487 of 1,492 response days. In ten previously studied buyer-years, uniform and pooled group VAR each recovered one documented supplier award in 100 slots. Buyer-only weights recovered zero and shifted buyer weights recovered one. The three-state mixture recovered five and raw Pearson seven, both spanning the same four distinct buyer–supplier pairs. The lag models exclude contemporaneous response, so the controlled weighting contrast is within the VAR family. These retrospective results narrow H3 to settings where the event calendar remains informative.
+
 ### Nonlinear distribution responses
 
 A separate experiment measured next-session changes in a candidate's return distribution conditional on large or small origin moves, using replication across two chronological blocks. In 280-firm simulations, the score recovered 145.45 out of 240 planted links at 504 evaluation sessions and 238.00 at 2,016 sessions. Pearson at the true lag recovered 22.35 and 20.65 at the same review budget. The 11.53× long-panel gain applies to a scale-response mechanism with zero population linear correlation. Across the archived H2 2025 and FY2026 real-company cohorts, the score recovered one and zero documented ties, compared with 15 and five for full-window Pearson. The covered labels cap the maximum observable gain in those cohorts at 5.07× and 6.60×. [Design and results](../distribution_recovery/RESULTS.md)

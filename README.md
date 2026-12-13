@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[Testing the event calendar](reports/research/award_var/README.md)** · A shock somewhere in the market triggered extra weight on 1,487 of 1,492 days. At ten checks per buyer-year the market-wide and uniform lag models each retrieved one documented award, the three-state mixture five and raw Pearson seven.
+
 **[Three-year exclusion test](reports/research/partner_windows/README.md)** · In Q3 2026 the new ranking found 11 documented partners in 250 checks. The earlier binary screen found 11 and both matching variants found 12. Excluding every older sampled relationship back to 2019 and refilling the lists reduced the counts to 9, 9 and 10.
 
 **[Previously unobserved business pairs](reports/research/partner_holdout/README.md)** · In two second-half holdouts, the primary screen found 73 later subawards in 500 checks versus 26 for plain paths, 58 for a trained control and 74 for another variant. Removing older sampled relationships and refilling the lists reduced the primary count to 36. [Indian price check](reports/research/contract_validation/INDIA.md)

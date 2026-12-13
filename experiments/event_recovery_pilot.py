@@ -12,7 +12,7 @@ from src.group_var import fit_group_var
 ROOT = Path(__file__).resolve().parents[1]
 
 
-def trial(cfg, seed, localized):
+def simulate(cfg, seed, localized):
     rng = np.random.default_rng(seed)
     n, t, lags = cfg["companies"], cfg["steps"], cfg["lags"]
     # Acyclic directed graph with two-step maximum delay and signed coefficients.
@@ -42,6 +42,12 @@ def trial(cfg, seed, localized):
     masks = {"uniform": np.zeros_like(window), "aligned": window, "shifted": shifted}
     pairs = ~np.eye(n, dtype=bool)
     truth = np.any(coeff != 0, axis=0)[pairs]
+    return states, masks, pairs, truth
+
+
+def trial(cfg, seed, localized):
+    states, masks, pairs, truth = simulate(cfg, seed, localized)
+    lags = cfg["lags"]
     scores = {}
     for method, mask in masks.items():
         _, fitted = fit_group_var(states, lags, cfg["penalty"], 1 + cfg["event_bonus"] * mask)
