@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[Previously unobserved business pairs](reports/research/partner_holdout/README.md)** · In two second-half holdouts, the primary screen found 73 later subawards in 500 checks versus 26 for plain paths, 58 for a trained control and 74 for another variant. Removing older sampled relationships and refilling the lists reduced the primary count to 36. [Indian price check](reports/research/contract_validation/INDIA.md)
+
 **[Reconstructing 22 sector funds together](reports/research/partition/RESULTS.md)** · We locked 10,802 predictions before downloading positions. Ten checks per fund found 159 large holdings versus 48 for ordinary correlation and 117 for correlation with the same fund rules. One check per fund identified the largest covered holding 19 times versus one and ten respectively. Public sector labels with fund rules also found 19. [Proofs and limits](reports/research/partition/THEORY.md)
 
 **[Recovering fund holdings from prices](reports/research/fund_recovery/RESULTS.md)** · In 330 checks, a price-based lower bound on required holdings found 202 large positions, compared with 87 for correlation and 212 for least squares. AT&T ranked sixth in XLC despite a correlation of −0.0104. [Mathematical conditions](reports/research/fund_recovery/THEORY.md)

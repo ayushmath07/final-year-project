@@ -248,6 +248,12 @@ After seeing the contract results, we excluded all input-year prime–vendor edg
 
 Giving the scorer access to historical adjacency A changes the information set. Counting length-three walks via A Aᵀ A recovered 24 at 100 per cohort and 37 at 250 (35–41 under alternative cutoff ties). The latter exceeds historical degree product at 26. These are retrospective, overlapping-data diagnostics. First appearance in a finite sampled window cannot date the creation of an economic link. See the [opportunity sets, reviewed pairs and tie bounds](../flow_novel/README.md).
 
+### Previously unobserved pairs in procurement graphs
+
+We used historical partnership networks to test whether indirect paths help recover pairs absent from the previous six months. All rankings used the same first-half graph and eligibility rules. The learned comparisons used earlier years for fitting. With 250 checks per year, the previously selected binary screen recovered 27 and 46 pairs in second-half 2020 and 2022. Pooled counts were 73 for the primary method, 26 for ordinary three-step paths, 38 for normalized L3, 58 for a trained model and 74 for a two-sided variant. The primary advantage over the trained model was uncertain under buyer resampling (15 additional hits, percentile range −5 to +45).
+
+Of 73 confirmations, 41 had been observed before the first-half input in records since 2019. Removing all those older pairs from eligibility and refilling each list yielded 36 primary hits against 10 for three-step paths and 41 for a matching variant. These retrospective results support ranking some missing relationships from the network itself. They do not establish first-ever contracts, universal superiority or recovery from stock prices. [Protocol, coded rankings and validation](../partner_holdout/README.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |
