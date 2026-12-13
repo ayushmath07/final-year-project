@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[Finding partners absent from a year of contracts](reports/research/partner_prediction/RESULTS.md)** · Among 3.37 million possible pairs, our rule found five later matches in 200 checks. Daily correlation found zero and shared-award votes found nine. Four of the five matches involved familiar company names under different IDs. [Why merging registrations can invent paths](reports/research/partner_prediction/THEORY.md)
+
 **[Reconstructing 22 sector funds together](reports/research/partition/RESULTS.md)** · We locked 10,802 predictions before downloading positions. Ten checks per fund found 159 large holdings versus 48 for ordinary correlation and 117 for correlation with the same fund rules. One check per fund identified the largest covered holding 19 times versus one and ten respectively. Public sector labels with fund rules also found 19. [Proofs and limits](reports/research/partition/THEORY.md)
 
 **[Recovering fund holdings from prices](reports/research/fund_recovery/RESULTS.md)** · In 330 checks, a price-based lower bound on required holdings found 202 large positions, compared with 87 for correlation and 212 for least squares. AT&T ranked sixth in XLC despite a correlation of −0.0104. [Mathematical conditions](reports/research/fund_recovery/THEORY.md)

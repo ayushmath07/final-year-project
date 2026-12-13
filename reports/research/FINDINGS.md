@@ -4,6 +4,12 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have seen gains above tenfold in specific tests of share transfers, contract activity and fund holdings. A general tenfold advantage for hidden business links remains unproven.**
 
+## Can we find a customer or supplier missing from last year's records?
+
+We removed every pair already recorded in each input year. We then looked for indirect routes through other buyers and vendors. Across two [historical tests](partner_prediction/RESULTS.md), we found **five later matches in 200 checks**. Ordinary correlation on daily spending totals found none. Counting suppliers that worked on the same awards found nine.
+
+Four of our five matches had a familiar company name under another registration. This makes a continuing relationship look new. Combining all similar registrations can make the opposite mistake by creating a chain of companies that never dealt through the same IDs. We [proved how to bound the number of such routes](partner_prediction/THEORY.md). When we checked each step against the original IDs, a follow-up analysis found 42 matches in 1,000 checks versus 30 after combining registrations first. At 200 checks the counts were ten and eleven. That analysis still needs a separate test.
+
 ## What changes when we know how a fund invests?
 
 Imagine putting the same amount of money into each stock. Over time, the fastest-growing stocks become the largest holdings. We used that rule to work backwards from the prices of eleven funds and 491 companies. We then used the inferred groups to analyze eleven more funds from another provider. We [saved all predictions](https://github.com/ayushmath07/final-year-project/commit/4d43340) before downloading the October 2025 holdings.

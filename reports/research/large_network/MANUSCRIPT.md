@@ -248,6 +248,16 @@ After seeing the contract results, we excluded all input-year prime–vendor edg
 
 Giving the scorer access to historical adjacency A changes the information set. Counting length-three walks via A Aᵀ A recovered 24 at 100 per cohort and 37 at 250 (35–41 under alternative cutoff ties). The latter exceeds historical degree product at 26. These are retrospective, overlapping-data diagnostics. First appearance in a finite sampled window cannot date the creation of an economic link. See the [opportunity sets, reviewed pairs and tie bounds](../flow_novel/README.md).
 
+### Path redundancy and registration ambiguity
+
+We [froze 19 rankings](https://github.com/ayushmath07/final-year-project/commit/453da81) over 3,369,788 nonself pairs absent from the 2017 or 2019 input year. Reports from the next six months documented 306 and 344 eligible pairs respectively. These earlier periods were unseen during development on the 2021, 2023 and 2025 records. They share the same retrospective reporting system.
+
+For an absent buyer–vendor pair, let P count three-edge routes between the endpoints and D count unordered pairs of routes with distinct internal buyers and distinct internal vendors. With binary adjacency A, write L = AAᵀ and R = AᵀA. Then P is the corresponding entry of LA and 2D is P(P+1) minus the corresponding entries of (L ∘ L)A and A(R ∘ R), with elementwise products. For positive P, D is positive exactly when every single interior-vertex deletion leaves a route. We ranked by log(1 + P + D) times the fourth root of the endpoint degree product. The route guarantee has no implication for the likelihood of signing a contract without a formation model.
+
+At 100 checks per period the rule found three and two pairs. Daily Pearson found zero across all cutoff ties, giving an undefined ratio. Pearson similarities between historical buyer neighborhoods found two in total, inverse-degree routes eight and shared-award votes nine. Four of five proposed matches involved an input-year name already associated with the partner under another registration. At 500 checks per period the proposed and inverse-degree counts were 33 and 34.
+
+In an exploratory analysis, registration IDs sharing an input-year name after case and punctuation normalization were linked transitively across roles. We removed previously linked group pairs. For fixed reporting groups, counting projected routes that join on exact IDs gives a sharp lower bound on distinct intermediate group pairs. Merging first gives a sharp upper bound. Of 58,126 pairs with an exact route, 194 appeared later. Of 124,898 with routes requiring an ID switch, 84 appeared later. The lower and upper rules found 42 and 30 in 1,000 checks, but ten and eleven in 200. The identity proxy and new rule require external validation. [Proof, audit and controls](../partner_prediction/RESULTS.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

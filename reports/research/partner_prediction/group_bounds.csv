@@ -1,0 +1,13 @@
+year,kind,subset,candidates,hits,changed
+2017,paths,exact,29509,104,12777
+2017,paths,switch_only,56400,38,56400
+2017,paths,none,1128015,100,0
+2017,disjoint,exact,1014,25,851
+2017,disjoint,switch_only,4224,27,4224
+2017,disjoint,none,1208686,190,0
+2019,paths,exact,28617,90,13958
+2019,paths,switch_only,68498,46,68498
+2019,paths,none,1104453,116,0
+2019,disjoint,exact,1481,31,1270
+2019,disjoint,switch_only,5395,14,5395
+2019,disjoint,none,1194692,207,0
