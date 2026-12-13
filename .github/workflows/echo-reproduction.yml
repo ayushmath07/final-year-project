@@ -29,13 +29,10 @@ jobs:
         run: |
           python -m pytest -q tests/test_echo*.py
           python -m experiments.echo_bound
-      - name: Fetch independent outcomes and evaluate the precommitted rankings
+      - name: Verify the disclosed-pair extract and evaluate the precommitted rankings
         run: |
-          mkdir -p reports/_build/exposure_paths
-          curl --fail --location --silent --show-error --retry 4 --max-time 180 \
-            'https://data.mendeley.com/public-files/datasets/m8c85rdtr8/files/73e5928c-8775-4e1b-ad50-f01c0be87a07/file_downloaded' \
-            -o reports/_build/exposure_paths/baseline.dta
-          python -m experiments.echo_validation
+          python -m experiments.echo_validation --published
+          git diff --exit-code -- reports/research/echo/coverage.csv reports/research/echo/edge_ranks.csv reports/research/echo/results.csv
           python - <<'PY'
           import os
           import pandas as pd

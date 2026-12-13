@@ -1,0 +1,3 @@
+direction,origins,echo_only,both,pearson_only,neither,difference,resampled_low,resampled_high
+buyer_to_supplier,203,3,5,10,303,-7,-15,0
+supplier_to_buyer,190,6,6,17,292,-11,-21,-2

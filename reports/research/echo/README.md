@@ -1,6 +1,22 @@
 # Can price surprises reveal customers of Chinese suppliers?
 
-**Prediction checkpoint.** The [protocol](PROTOCOL.md) and [four annual prediction archives](freeze.json) specify all eleven rankings before evaluation. Only the schema of the disclosure file has been inspected at this point. The [model and proof](THEORY.md) concern a constructed market. They establish no empirical advantage for this method.
+**The primary rule found 12 documented customers versus 23 for correlation in 2,450 checks.** We published the [prediction checkpoint](https://github.com/ayushmath07/final-year-project/commit/3eb554e561c3b6a310c59c0e19a98378f46cb60d), [protocol](PROTOCOL.md) and [archive checksums](freeze.json) before reading the disclosure rows. The [model and proof](THEORY.md) and [upper bound for sparse responses](LIMIT.md) concern idealized markets.
+
+| Year | Supplier-years | Eligible links | Echo hits | Pearson hits |
+|---|---:|---:|---:|---:|
+| 2017 | 46 | 55 | 1 | 5 |
+| 2019 | 92 | 122 | 5 | 9 |
+| 2021 | 107 | 144 | 6 | 9 |
+| 2023 | No records | — | — | — |
+| Total | 245 | 321 | 12 | 23 |
+
+The 1,833 source observations end in 2021. We retained the 2023 predictions with no outcome evaluation. Of 433 records in the selected years, 321 had both endpoints in the corresponding price universe. They represent 279 distinct pairs. The primary rule found 12 distinct pairs and Pearson 21. The fixed-budget ratio was 0.52×. A perfect list could have recovered 321 links, so a tenfold improvement over 23 was arithmetically possible. We did not achieve it.
+
+Six hits overlapped, six were unique to the calendar rule and 17 were unique to Pearson. Resampling 190 suppliers with all their years gave a central 95% range of −21 to −2 for the difference in hits. Cutoff ties did not change either total. A random ordering would average 1.09. Reversing the query produced eight hits versus 15 at 2,630 checks. Of 12 documented pair-years with absolute sample correlation at most 0.05, the primary method found none.
+
+Removing same-day responses left zero hits. Counting same-day extremes alone gave 12, with a range of 10 to 17 over ties. The timing-only rule also found 12, Manhattan distance found 23 and market-adjusted Pearson found 24. The evidence is consistent with simultaneous movements, and gives no reliable basis for inferring delayed commercial transmission.
+
+[Coverage](coverage.csv) · [Pair ranks](edge_ranks.csv) · [All budgets](results.csv) · [Tie bounds](ties.csv) · [Paired comparisons](paired.csv) · [Observed coefficients](coefficients.csv)
 
 ## Data and evaluation
 
@@ -8,7 +24,9 @@ Run `python -m experiments.echo_inputs` from the repository root with Python 3.1
 
 The independent source for evaluation is [Yun Ji, Mendeley Data, version 1](https://doi.org/10.17632/m8c85rdtr8.1) (CC BY 4.0). Save [baseline.dta](https://data.mendeley.com/public-files/datasets/m8c85rdtr8/files/73e5928c-8775-4e1b-ad50-f01c0be87a07/file_downloaded) under `reports/_build/exposure_paths/`. Selection for the underlying study and limits on customer disclosures restrict coverage. An unmatched pair may still do business.
 
-The [evaluation code](../../../experiments/echo_validation.py) requires frozen top-50 predictions across every year before opening the records. The primary question is how many disclosed supplier-to-buyer links we recover at ten checks per eligible supplier-year, compared with absolute Pearson correlation at the same budget. We will report the reverse direction, other budgets, unique pairs, coverage losses and a perfect-ranking upper bound separately. This is retrospective reconstruction.
+The [evaluation code](../../../experiments/echo_validation.py) requires frozen top-50 predictions across every year before opening the records. Each eligible supplier-year receives ten checks, with every other covered stock a candidate. This is retrospective reconstruction.
+
+For an offline recount, use `python -m experiments.echo_validation --published`. The [three-column extract](disclosures.csv) is adapted from Yun Ji's [Mendeley Data v1](https://doi.org/10.17632/m8c85rdtr8.1) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). We selected the study years, retained year and company codes, normalized the codes and sorted the rows. Running without the flag also checks equality against the source file.
 
 ## Reproduction
 

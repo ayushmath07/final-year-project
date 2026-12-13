@@ -5,6 +5,7 @@ year's price universe. All other firms in that universe remain candidates.
 The pooled oracle resets the investigation budget every year. Distinct hits
 count an ordered commercial pair once if it was found in any eligible year.
 """
+import argparse
 from hashlib import sha256
 from io import BytesIO
 
@@ -15,6 +16,7 @@ from experiments.echo_inputs import CACHE, OUT, YEARS
 
 
 LABEL_SHA256 = "e8107e09c89c77d05eb9821ebb34e184754c32f7b61ef2aafdb223896a61abd5"
+EXTRACT_SHA256 = "801fb130252e894191f94ac80288ae14cd113939fde83c083285032bf1834c8b"
 BUDGETS = (1, 5, 10, 25, 50)
 PRIMARY_K = 10
 DEPTH = max(BUDGETS)
@@ -136,9 +138,23 @@ def summarize(rows, year, direction, methods):
             )
 
 
-def validate(locked, methods):
+def published_labels():
+    data = (OUT / "disclosures.csv").read_bytes().replace(b"\r\n", b"\n")
+    if sha256(data).hexdigest() != EXTRACT_SHA256:
+        raise ValueError("Published disclosure extract differs from the original study years")
+    return pd.read_csv(BytesIO(data), dtype={"s_stkcd": str, "b_stkcd": str})
+
+
+def extracted_labels(frame):
+    result = frame.loc[frame.year.isin(YEARS), ["year", "s_stkcd", "b_stkcd"]].copy()
+    for col in ("s_stkcd", "b_stkcd"):
+        result[col] = stock_codes(result[col])
+    return result.sort_values(["year", "s_stkcd", "b_stkcd"]).reset_index(drop=True)
+
+
+def validate(locked, methods, *, published=False):
     frozen = frozen_predictions(locked, methods)
-    labels = read_labels()
+    labels = published_labels() if published else read_labels()
     coverage, ranks, results = [], [], []
     for year, (ids, predictions) in frozen.items():
         record, pairs = eligible_pairs(year, labels[labels.year == year], ids)
@@ -154,10 +170,15 @@ def validate(locked, methods):
 
 
 if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--published", action="store_true", help="Use the verified three-column extract")
+    args = parser.parse_args()
     if not (OUT / "freeze.json").is_file():
         raise SystemExit("Evaluation requires a published prediction lock for every year.")
     from experiments.echo_rank import METHODS, locked
-    coverage, ranks, results = validate(locked, METHODS)
+    coverage, ranks, results = validate(locked, METHODS, published=args.published)
+    if not args.published:
+        pd.testing.assert_frame_equal(extracted_labels(read_labels()), published_labels(), check_dtype=False)
     for name, frame in (("coverage", coverage), ("edge_ranks", ranks), ("results", results)):
         frame.to_csv(OUT / f"{name}.csv", index=False, lineterminator="\n")
     print(coverage.to_string(index=False))

@@ -4,7 +4,7 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
-**[Testing recurring price surprises in China](reports/research/echo/README.md)** · Four historical A-share price panels are ready. The [mathematical model](reports/research/echo/THEORY.md) shows how a genuine response can have zero covariance. Real-world partner recovery is still untested in this study.
+**[Testing recurring price surprises in China](reports/research/echo/README.md)** · In 2,450 checks the price-calendar rule found 12 documented customers and correlation found 23. Only the 2017, 2019 and 2021 panels had disclosure records. Excluding same-day responses left zero matches.
 
 **[Comparing both research branches on the same contracts](reports/research/partner_prediction/TRANSFER.md)** · In 500 checks the published binary rule found 73 business partners and the open route rule found 65. Correlation between buyer profiles found six. Comparing supplier profiles instead raised that count to 16. The advantage depends on the baseline and did not repeat at tenfold in the 2026 panel.
 

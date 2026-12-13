@@ -280,6 +280,12 @@ After combining the two research branches we reran the public route rule on the 
 
 We recounted the 92,000 published ranking slots across the two half-year tests and Q3 study. Unpublished scoring implementations and original name mappings prevent full independent regeneration of the private methods. The separate 2019 input studies share an outcome period. All ten cited confirmations in the collaborator's test matched our downloaded records on both IDs, date, award and subaward. Five also appeared in our first 250. We treat these as overlapping evidence. [Comparisons, tie intervals and reproduction](../partner_prediction/TRANSFER.md)
 
+### Conditional event likelihood on Chinese equities
+
+We published [eleven rankings](https://github.com/ayushmath07/final-year-project/commit/3eb554e561c3b6a310c59c0e19a98378f46cb60d) across four A-share panels before reading the supplier and customer rows in [Ji's study](https://doi.org/10.17632/m8c85rdtr8.1). The [conditional calendar score](../echo/PROTOCOL.md) sums over disjoint response assignments with a shared sign tendency across two halves. The [exact cancellation example](../echo/THEORY.md) gives a large separation from signed-return Pearson under a constructed law. A [second-moment bound](../echo/LIMIT.md) quantifies how weak responses limit identification under the separate one-responder mixture.
+
+Only 2017, 2019 and 2021 had records in the downloaded file. Of 433 supplier–buyer observations, 321 passed the price screens. At ten checks each for 245 supplier-years, calendar likelihood recovered 12 and absolute Pearson 23 (0.52×). Resampling 190 supplier identities with all their years gave a central 95% range of −21 to −2 for the paired difference. Common buyers can still induce dependence across suppliers. The calendar method recovered six links missed by Pearson and missed 17 of Pearson's hits. A same-day overlap count yielded 12, while restricting responses to later sessions yielded zero. None of the 12 eligible observations with absolute Pearson at most 0.05 appeared in the primary top ten. The result weakens the case for delayed propagation as a basis for screening in this selected market. [Results and reproduction](../echo/README.md)
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

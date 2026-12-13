@@ -4,6 +4,10 @@
 
 Stock prices can help decide which companies to investigate first. They can also miss real customers and suppliers. **We have seen gains above tenfold in specific tests of share transfers, contract activity and fund holdings. A general tenfold advantage for hidden business links remains unproven.**
 
+## Did the new price rule recover customers in China?
+
+Across [three A-share years with disclosed customers](echo/README.md), our rule found **12 matches in 2,450 checks**. Pearson correlation found 23. Six customers were unique to our lists. The rule that allowed only delayed reactions found none. The theoretical example of a relationship with zero correlation remains unconfirmed here.
+
 ## What did the combined research show?
 
 In the [same two contract networks](partner_prediction/TRANSFER.md), the earlier binary rule found **73 later partners in 500 checks**. The open route method found 65. Comparing buyers by their past suppliers found six, while comparing suppliers by their past buyers found 16. That changes the apparent gain from 10.8× to 4.1×. The published history check found that 41 of the 73 had appeared before the six-month input window. In a [separate 2026 test](partner_windows/README.md) with three years of prior partners excluded, the published binary and timing methods each found 11 in 250 checks, while the open route rule found six. The public lists support recounting the results. Some ranking code remains private.

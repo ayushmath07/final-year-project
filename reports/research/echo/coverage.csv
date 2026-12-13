@@ -1,0 +1,5 @@
+year,firms,candidates_per_query,possible_directed_pairs,source_rows,invalid_codes,self_rows,duplicate_rows,distinct_pairs,suppliers,buyers,covered_suppliers,covered_buyers,supplier_only,buyer_only,neither,eligible_edges,eligible_suppliers,eligible_buyers,eligible_fraction
+2017,1819,1818,3306942,122,0,0,0,122,102,95,61,70,20,35,12,55,46,48,0.45081967213114754
+2019,3014,3013,9081182,153,0,0,0,153,110,125,97,112,12,17,2,122,92,99,0.7973856209150327
+2021,3733,3732,13931556,158,0,0,0,158,117,122,109,120,2,12,0,144,107,116,0.9113924050632911
+2023,4537,4536,20579832,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,
