@@ -1,0 +1,77 @@
+name: Reproduce A-share research
+on:
+  push:
+    branches: [phase-b]
+    paths: [.github/workflows/echo-reproduction.yml]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  reproduce:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+      OMP_NUM_THREADS: "1"
+      PYTHONUNBUFFERED: "1"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Install analysis dependencies
+        run: python -m pip install numpy==1.26.3 pandas==2.1.3 scipy==1.15.1 'duckdb>=1.4,<3' requests pytest
+      - name: Verify prediction archives and analytical checks
+        run: |
+          python -m pytest -q tests/test_echo*.py
+          python -m experiments.echo_bound
+      - name: Fetch independent outcomes and evaluate the precommitted rankings
+        run: |
+          mkdir -p reports/_build/exposure_paths
+          curl --fail --location --silent --show-error --retry 4 --max-time 180 \
+            'https://data.mendeley.com/public-files/datasets/m8c85rdtr8/files/73e5928c-8775-4e1b-ad50-f01c0be87a07/file_downloaded' \
+            -o reports/_build/exposure_paths/baseline.dta
+          python -m experiments.echo_validation
+          python - <<'PY'
+          import os
+          import pandas as pd
+          results = pd.read_csv("reports/research/echo/results.csv")
+          main = results.query("year == 'pooled' and k == 10 and direction == 'supplier_to_buyer'")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as report:
+              print("## Disclosed customers found at ten checks per supplier-year", file=report)
+              print("\n| Method | Checks | Hits | Distinct hits | Oracle |\n|---|---:|---:|---:|---:|", file=report)
+              for r in main.itertuples():
+                  print(f"| {r.method} | {r.investigations} | {r.hits} | {r.distinct_hits} | {r.oracle_hits} |", file=report)
+              print("\n[Data and sample limits](https://doi.org/10.17632/m8c85rdtr8.1) · Yun Ji, CC BY 4.0", file=report)
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-rank-counts
+          path: |
+            reports/research/echo/coverage.csv
+            reports/research/echo/edge_ranks.csv
+            reports/research/echo/results.csv
+            reports/research/echo/README.md
+            reports/research/echo/freeze.json
+          if-no-files-found: error
+          retention-days: 30
+      - name: Reconstruct four price panels from the public archive
+        run: python -m experiments.echo_inputs
+      - name: Audit ties, paired uncertainty and weak price associations
+        run: python -m experiments.echo_audit
+      - uses: actions/upload-artifact@v4
+        with:
+          name: price-audits
+          path: |
+            reports/research/echo/ties.csv
+            reports/research/echo/paired.csv
+            reports/research/echo/coefficients.csv
+            reports/research/echo/README.md
+          if-no-files-found: error
+          retention-days: 30
+      - name: Recalculate every choice from returns and compare with the lock
+        run: python -m experiments.echo_rank
