@@ -254,6 +254,10 @@ We used historical partnership networks to test whether indirect paths help reco
 
 Of 73 confirmations, 41 had been observed before the first-half input in records since 2019. Removing all those older pairs from eligibility and refilling each list yielded 36 primary hits against 10 for three-step paths and 41 for a matching variant. These retrospective results support ranking some missing relationships from the network itself. They do not establish first-ever contracts, universal superiority or recovery from stock prices. [Protocol, coded rankings and validation](../partner_holdout/README.md)
 
+### Fixed three-year exclusion
+
+A subsequent [preregistered ranking test](../partner_windows/README.md) excluded every sampled partnership from July 2023 through June 2026. The next quarter contained 294 verified pairs among 1,654,265 eligible. In 250 checks, the development-selected turnover screen found 11 versus 11 for the previous binary method, 12 for each matching variant, 8 for a static learner and 6 for a temporal learner. Removing earlier relationships observed since January 2019 and refilling the lists reduced turnover recovery to nine. These results do not establish a gain from timing over the best network comparator. The comparison concerns operating records and does not demonstrate recovery from prices.
+
 ## 5 Evaluation of the six hypotheses
 
 | Hypothesis | Answer |

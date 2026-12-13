@@ -4,6 +4,8 @@ A research project that tests whether stock-price reactions to company-specific 
 
 ## Phase B research checkpoint
 
+**[Three-year exclusion test](reports/research/partner_windows/README.md)** · In Q3 2026 the new ranking found 11 documented partners in 250 checks. The earlier binary screen found 11 and both matching variants found 12. Excluding every older sampled relationship back to 2019 and refilling the lists reduced the counts to 9, 9 and 10.
+
 **[Previously unobserved business pairs](reports/research/partner_holdout/README.md)** · In two second-half holdouts, the primary screen found 73 later subawards in 500 checks versus 26 for plain paths, 58 for a trained control and 74 for another variant. Removing older sampled relationships and refilling the lists reduced the primary count to 36. [Indian price check](reports/research/contract_validation/INDIA.md)
 
 **[Reconstructing 22 sector funds together](reports/research/partition/RESULTS.md)** · We locked 10,802 predictions before downloading positions. Ten checks per fund found 159 large holdings versus 48 for ordinary correlation and 117 for correlation with the same fund rules. One check per fund identified the largest covered holding 19 times versus one and ten respectively. Public sector labels with fund rules also found 19. [Proofs and limits](reports/research/partition/THEORY.md)
