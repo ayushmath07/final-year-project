@@ -1,0 +1,29 @@
+{
+  "years": [
+    2017,
+    2019,
+    2021,
+    2023
+  ],
+  "archive_sha256": "9e5d9d7386f695f5b255b4d44adb435aec410c5df4276f8db44be111deed0d35",
+  "methods": [
+    "echo",
+    "timing",
+    "delayed",
+    "occupied",
+    "same_day",
+    "shifted",
+    "peer_echo",
+    "l1",
+    "pearson",
+    "residual_pearson",
+    "magnitude_pearson"
+  ],
+  "primary": "echo",
+  "sha256": {
+    "ranks_2017.npz": "365e85ce6710440b1c84b8d72638bbd12f39f2b953992b5d1480850f6946182b",
+    "ranks_2019.npz": "4ecca2f55808876c17f0c2771edb25676feb86e17535b5e0f69558681cacfc3b",
+    "ranks_2021.npz": "3e0325ed9e28083f3ab453477e43b3fd2eece07fe0dcf29021b45f570bc4ca14",
+    "ranks_2023.npz": "fefbc3e42d32b90c4e462b35e545e6abcbd7a07562cf3ca6ec2969e73ec65ce0"
+  }
+}
