@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 624" width="1200" height="624" role="img" aria-labelledby="title desc">
+  <title id="title">A shock at C5 reaches its four neighbors</title>
+  <desc id="desc">Synthetic example from seed 42. The network has 12 inferred links. At step 20 the simulator applies a positive shock to C5. C2, C3, C8 and C9 all rise one step later. All five lines use the same scale.</desc>
+  <!-- Generated from reports/results/synthetic/{inferred_adjacency,events,observations}.csv, steps 16–26. -->
+  <defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1.3" fill="#d7ddda"/></pattern></defs>
+  <rect width="1200" height="624" fill="#f9f8f2"/>
+  <rect width="513" height="435" x="34" y="92" fill="url(#grid)"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#122d34">
+    <path d="M34 84H1166M34 540H1166M565 84V540" fill="none" stroke="#c5cecb" stroke-width="1.5"/>
+    <text x="44" y="55" fill="#122d34" font-size="31" font-weight="700" text-anchor="start">Inferred network</text>
+    <text x="606" y="55" fill="#122d34" font-size="31" font-weight="700" text-anchor="start">One shock, four responses</text>
+    <path d="M477 453L491 254" fill="none" stroke="#819798" stroke-width="2.5"/>
+    <path d="M477 453L233 463" fill="none" stroke="#819798" stroke-width="2.5"/>
+    <path d="M182 145L84 224" fill="none" stroke="#819798" stroke-width="2.5"/>
+    <path d="M102 357L233 258" fill="none" stroke="#00756b" stroke-width="4"/>
+    <path d="M102 357L84 224" fill="none" stroke="#819798" stroke-width="2.5"/>
+    <path d="M102 357L233 463" fill="none" stroke="#819798" stroke-width="2.5"/>
+    <path d="M355 280L233 258" fill="none" stroke="#00756b" stroke-width="4"/>
+    <path d="M355 280L369 389" fill="none" stroke="#819798" stroke-width="2.5"/>
+    <path d="M491 254L351 147" fill="none" stroke="#819798" stroke-width="2.5"/>
+    <path d="M233 258L233 463" fill="none" stroke="#00756b" stroke-width="4"/>
+    <path d="M233 258L351 147" fill="none" stroke="#00756b" stroke-width="4"/>
+    <path d="M369 389L233 463" fill="none" stroke="#819798" stroke-width="2.5"/>
+    <circle cx="477" cy="453" r="28" fill="#f9f8f2" stroke="#819798" stroke-width="2"/>
+    <text x="477" y="460.5" fill="#51666a" font-size="21" font-weight="700" text-anchor="middle">C0</text>
+    <circle cx="182" cy="145" r="28" fill="#f9f8f2" stroke="#819798" stroke-width="2"/>
+    <text x="182" y="152.5" fill="#51666a" font-size="21" font-weight="700" text-anchor="middle">C1</text>
+    <circle cx="102" cy="357" r="28" fill="#00756b" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="102" y="364.5" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">C2</text>
+    <circle cx="355" cy="280" r="28" fill="#00756b" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="355" y="287.5" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">C3</text>
+    <circle cx="491" cy="254" r="28" fill="#f9f8f2" stroke="#819798" stroke-width="2"/>
+    <text x="491" y="261.5" fill="#51666a" font-size="21" font-weight="700" text-anchor="middle">C4</text>
+    <circle cx="233" cy="258" r="47" fill="none" stroke="#efcbbc" stroke-width="2"/>
+    <circle cx="233" cy="258" r="39" fill="none" stroke="#eb997e" stroke-width="2"/>
+    <circle cx="233" cy="258" r="32" fill="#cd4724" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="233" y="265.5" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">C5</text>
+    <circle cx="369" cy="389" r="28" fill="#f9f8f2" stroke="#819798" stroke-width="2"/>
+    <text x="369" y="396.5" fill="#51666a" font-size="21" font-weight="700" text-anchor="middle">C6</text>
+    <circle cx="84" cy="224" r="28" fill="#f9f8f2" stroke="#819798" stroke-width="2"/>
+    <text x="84" y="231.5" fill="#51666a" font-size="21" font-weight="700" text-anchor="middle">C7</text>
+    <circle cx="233" cy="463" r="28" fill="#00756b" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="233" y="470.5" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">C8</text>
+    <circle cx="351" cy="147" r="28" fill="#00756b" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="351" y="154.5" fill="#fff" font-size="21" font-weight="700" text-anchor="middle">C9</text>
+    <rect x="897" y="148" width="214" height="350" fill="#e2efe8"/>
+    <text x="859" y="127" fill="#cd4724" font-size="20" font-weight="700" text-anchor="end">Shock</text>
+    <text x="1004" y="127" fill="#00756b" font-size="20" font-weight="700" text-anchor="middle">Response window</text>
+    <path d="M866 148V498" fill="none" stroke="#cd4724" stroke-width="2" stroke-dasharray="5 5"/>
+    <path d="M682 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="682" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">16</text>
+    <path d="M728 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="728" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">17</text>
+    <path d="M774 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="774" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">18</text>
+    <path d="M820 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="820" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">19</text>
+    <text x="866" y="525" fill="#cd4724" font-size="19" font-weight="700" text-anchor="middle">20</text>
+    <path d="M912 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="912" y="525" fill="#00756b" font-size="19" font-weight="700" text-anchor="middle">21</text>
+    <path d="M958 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="958" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">22</text>
+    <path d="M1004 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="1004" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">23</text>
+    <path d="M1050 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="1050" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">24</text>
+    <path d="M1096 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="1096" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">25</text>
+    <path d="M1142 148V498" fill="none" stroke="#c5cecb" stroke-width="1" stroke-dasharray="3 5"/>
+    <text x="1142" y="525" fill="#51666a" font-size="19" font-weight="400" text-anchor="middle">26</text>
+    <path d="M682 240H1142" fill="none" stroke="#96a8a7" stroke-width="1"/>
+    <text x="611" y="247" fill="#cd4724" font-size="22" font-weight="700" text-anchor="start">C5</text>
+    <path d="M682 231.75L728 232.29L774 240.19L820 238.60L866 148.85L912 216.67L958 220.23L1004 234.57L1050 234.88L1096 234.32L1142 239.99" fill="none" stroke="#cd4724" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="866" cy="148.85" r="7" fill="#cd4724" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="882" y="154.85" fill="#cd4724" font-size="19" font-weight="700" text-anchor="start" stroke="#f9f8f2" stroke-width="4" paint-order="stroke">2.40</text>
+    <path d="M682 300H1142" fill="none" stroke="#96a8a7" stroke-width="1"/>
+    <text x="611" y="307" fill="#00756b" font-size="22" font-weight="700" text-anchor="start">C2</text>
+    <path d="M682 292.85L728 301.44L774 298.18L820 297.27L866 293.64L912 281.00L958 284.69L1004 290.20L1050 300.88L1096 299.39L1142 302.44" fill="none" stroke="#00756b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="912" cy="281.00" r="7" fill="#00756b" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="928" y="271" fill="#00756b" font-size="19" font-weight="700" text-anchor="start" stroke="#e2efe8" stroke-width="4" paint-order="stroke">0.50</text>
+    <path d="M682 360H1142" fill="none" stroke="#96a8a7" stroke-width="1"/>
+    <text x="611" y="367" fill="#00756b" font-size="22" font-weight="700" text-anchor="start">C3</text>
+    <path d="M682 353.66L728 353.04L774 349.51L820 366.57L866 358.48L912 335.25L958 349.56L1004 348.05L1050 363.23L1096 357.60L1142 363.39" fill="none" stroke="#00756b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="912" cy="335.25" r="7" fill="#00756b" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="928" y="325.25" fill="#00756b" font-size="19" font-weight="700" text-anchor="start" stroke="#e2efe8" stroke-width="4" paint-order="stroke">0.65</text>
+    <path d="M682 420H1142" fill="none" stroke="#96a8a7" stroke-width="1"/>
+    <text x="611" y="427" fill="#00756b" font-size="22" font-weight="700" text-anchor="start">C8</text>
+    <path d="M682 421.58L728 414.99L774 422.53L820 428.01L866 419.52L912 400.82L958 401.70L1004 412.08L1050 414.76L1096 417.17L1142 416.95" fill="none" stroke="#00756b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="912" cy="400.82" r="7" fill="#00756b" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="928" y="390.82" fill="#00756b" font-size="19" font-weight="700" text-anchor="start" stroke="#e2efe8" stroke-width="4" paint-order="stroke">0.50</text>
+    <path d="M682 480H1142" fill="none" stroke="#96a8a7" stroke-width="1"/>
+    <text x="611" y="487" fill="#00756b" font-size="22" font-weight="700" text-anchor="start">C9</text>
+    <path d="M682 480.20L728 483.79L774 481.30L820 482.41L866 478.92L912 456.73L958 469.03L1004 467.26L1050 469.94L1096 475.26L1142 471.46" fill="none" stroke="#00756b" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <circle cx="912" cy="456.73" r="7" fill="#00756b" stroke="#f9f8f2" stroke-width="2"/>
+    <text x="928" y="446.73" fill="#00756b" font-size="19" font-weight="700" text-anchor="start" stroke="#e2efe8" stroke-width="4" paint-order="stroke">0.61</text>
+    <text x="44" y="591" fill="#51666a" font-size="21" font-weight="400" text-anchor="start">Synthetic run</text>
+    <text x="202" y="591" fill="#122d34" font-size="21" font-weight="700" text-anchor="start">Seed 42</text>
+    <text x="335" y="591" fill="#51666a" font-size="21" font-weight="400" text-anchor="start">10 nodes / 12 links</text>
+    <text x="606" y="591" fill="#51666a" font-size="21" font-weight="400" text-anchor="start">Simulated states on a shared scale</text>
+    <text x="1154" y="591" fill="#51666a" font-size="21" font-weight="400" text-anchor="end">Time step →</text>
+  </g>
+</svg>

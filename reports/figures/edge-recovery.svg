@@ -1,0 +1,100 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" width="1200" height="520" role="img" aria-labelledby="title desc">
+  <title id="title">Finding the hidden links across ten synthetic networks</title>
+  <desc id="desc">Mean F1 for each method across seeds 200 through 209. SRCS 0.951, lagged correlation 0.921, Granger-style predictive gain 0.917, Pearson 0.623 and random ranking 0.349. Higher scores indicate better recovery.</desc>
+  <!-- Source: reports/results/comparison/{method_results_raw,method_comparison_summary}.csv -->
+  <rect width="1200" height="520" fill="#f9f8f2"/>
+  <g font-family="Arial, Helvetica, sans-serif" fill="#122d34">
+    <text x="37" y="52" fill="#122d34" font-size="31" font-weight="700" text-anchor="start">Recovering hidden links</text>
+    <text x="1163" y="51" fill="#51666a" font-size="22" font-weight="400" text-anchor="end">Ten synthetic networks  /  Seeds 200–209</text>
+    <path d="M36 78H1164" fill="none" stroke="#c5cecb" stroke-width="1.5"/>
+    <path d="M272 133V436" fill="none" stroke="#c5cecb" stroke-width="1.25" stroke-dasharray="4 5"/>
+    <text x="272" y="116" fill="#51666a" font-size="20" font-weight="400" text-anchor="middle">0.0</text>
+    <path d="M400.8 133V436" fill="none" stroke="#c5cecb" stroke-width="1.25" stroke-dasharray="4 5"/>
+    <text x="400.8" y="116" fill="#51666a" font-size="20" font-weight="400" text-anchor="middle">0.2</text>
+    <path d="M529.6 133V436" fill="none" stroke="#c5cecb" stroke-width="1.25" stroke-dasharray="4 5"/>
+    <text x="529.6" y="116" fill="#51666a" font-size="20" font-weight="400" text-anchor="middle">0.4</text>
+    <path d="M658.4 133V436" fill="none" stroke="#c5cecb" stroke-width="1.25" stroke-dasharray="4 5"/>
+    <text x="658.4" y="116" fill="#51666a" font-size="20" font-weight="400" text-anchor="middle">0.6</text>
+    <path d="M787.2 133V436" fill="none" stroke="#c5cecb" stroke-width="1.25" stroke-dasharray="4 5"/>
+    <text x="787.2" y="116" fill="#51666a" font-size="20" font-weight="400" text-anchor="middle">0.8</text>
+    <path d="M916 133V436" fill="none" stroke="#c5cecb" stroke-width="1.25" stroke-dasharray="4 5"/>
+    <text x="916" y="116" fill="#51666a" font-size="20" font-weight="400" text-anchor="middle">1.0</text>
+    <text x="37" y="116" fill="#51666a" font-size="21" font-weight="700" text-anchor="start">Method</text>
+    <text x="1035" y="116" fill="#51666a" font-size="21" font-weight="700" text-anchor="end">Mean F1</text>
+    <text x="1154" y="116" fill="#51666a" font-size="21" font-weight="700" text-anchor="end">SD</text>
+    <text x="37" y="168" fill="#00756b" font-size="23" font-weight="700" text-anchor="start">SRCS</text>
+    <text x="1035" y="168" fill="#00756b" font-size="24" font-weight="700" text-anchor="end">0.951</text>
+    <text x="1154" y="168" fill="#51666a" font-size="23" font-weight="400" text-anchor="end">0.048</text>
+    <path d="M272 160H916" fill="none" stroke="#c5cecb" stroke-width="1"/>
+    <circle cx="824" cy="166" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="862.33" cy="166" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="866.46" cy="154" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="873.07" cy="178" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="873.07" cy="142" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="882.11" cy="166" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="916" cy="166" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="916" cy="154" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="916" cy="178" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <circle cx="916" cy="142" r="5.35" fill="#00756b" stroke="none" stroke-width="0"/>
+    <text x="37" y="231" fill="#122d34" font-size="23" font-weight="400" text-anchor="start">Lagged correlation</text>
+    <text x="1035" y="231" fill="#122d34" font-size="24" font-weight="700" text-anchor="end">0.921</text>
+    <text x="1154" y="231" fill="#51666a" font-size="23" font-weight="400" text-anchor="end">0.070</text>
+    <path d="M272 223H916" fill="none" stroke="#c5cecb" stroke-width="1"/>
+    <circle cx="776" cy="223" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="824" cy="223" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="832" cy="211" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="844.44" cy="223" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="873.07" cy="223" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="885.33" cy="223" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="890.24" cy="211" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="892.15" cy="235" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="916" cy="223" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="916" cy="211" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <text x="37" y="294" fill="#122d34" font-size="23" font-weight="400" text-anchor="start">Granger-style</text>
+    <text x="1035" y="294" fill="#122d34" font-size="24" font-weight="700" text-anchor="end">0.917</text>
+    <text x="1154" y="294" fill="#51666a" font-size="23" font-weight="400" text-anchor="end">0.051</text>
+    <path d="M272 286H916" fill="none" stroke="#c5cecb" stroke-width="1"/>
+    <circle cx="824" cy="292" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="824" cy="280" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="832" cy="304" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="835.5" cy="268" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="862.33" cy="292" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="866.46" cy="280" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="882.11" cy="292" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="892.15" cy="280" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="892.15" cy="304" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="916" cy="292" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <text x="37" y="357" fill="#122d34" font-size="23" font-weight="400" text-anchor="start">Pearson</text>
+    <text x="1035" y="357" fill="#122d34" font-size="24" font-weight="700" text-anchor="end">0.623</text>
+    <text x="1154" y="357" fill="#51666a" font-size="23" font-weight="400" text-anchor="end">0.050</text>
+    <path d="M272 349H916" fill="none" stroke="#c5cecb" stroke-width="1"/>
+    <circle cx="623.27" cy="349" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="640" cy="349" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="645.94" cy="337" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="650.82" cy="361" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="668.31" cy="349" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="678.74" cy="337" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="701.33" cy="349" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="701.33" cy="337" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="701.33" cy="361" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="720" cy="349" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <text x="37" y="420" fill="#122d34" font-size="23" font-weight="400" text-anchor="start">Random</text>
+    <text x="1035" y="420" fill="#122d34" font-size="24" font-weight="700" text-anchor="end">0.349</text>
+    <text x="1154" y="420" fill="#51666a" font-size="23" font-weight="400" text-anchor="end">0.096</text>
+    <path d="M272 412H916" fill="none" stroke="#c5cecb" stroke-width="1"/>
+    <circle cx="409.02" cy="418" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="429.71" cy="418" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="440" cy="406" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="448.78" cy="418" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="494.92" cy="418" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="515.02" cy="418" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="534.86" cy="418" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="540.33" cy="406" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="576.44" cy="418" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <circle cx="576.44" cy="406" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <path d="M36 448H1164" fill="none" stroke="#c5cecb" stroke-width="1.5"/>
+    <circle cx="44" cy="484" r="5.35" fill="#51666a" stroke="none" stroke-width="0"/>
+    <text x="64" y="491" fill="#51666a" font-size="21" font-weight="400" text-anchor="start">Each dot shows F1 for one test network.</text>
+    <text x="1163" y="491" fill="#51666a" font-size="21" font-weight="400" text-anchor="end">SD = standard deviation across networks</text>
+  </g>
+</svg>
